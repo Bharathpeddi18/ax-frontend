@@ -7,47 +7,47 @@ import AddOrEdit from './add-or-edit';
 
 // region Types
 export interface I_Announcement {
-  id: string;
-  title: string;
-  description: string;
-  expiryDate: string;
-  isArchived: string;
-}[]
+  id: string
+  title: string
+  description: string
+  expiry_date: Date
+  is_archived: boolean
+  created_by: string
+  modified_by: string
+  created_at: Date
+  modified_at: Date
+}
 
 import Icon from '@/assets/icons';
 import { SETTINGS_CONTENT_VIEW_MODES } from '../../../../../global-config';
-import { PopoverContext } from '@/contexts/popover-context';
+import { formatDate } from '@/global-functions';
+import { createAnnouncement, deleteAnnouncements, fetchAllAnnouncements } from './services';
 
 // region Main Component
 export default function Announcements() {
-
-  const { popoverCurrent, setPopoverCurrent } = useContext(PopoverContext);
 
   // State
   const [announcements, setAnnouncements] = useState<I_Announcement[]>([]);
   const [viewMode, setViewMode] = useState<SETTINGS_CONTENT_VIEW_MODES>(SETTINGS_CONTENT_VIEW_MODES.list);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [currentTime, setCurrentTime] = useState<number | null>(null);
 
   // region UseEffects
   useEffect(() => {
-
-    const fetchAnnouncements = async () => {
-      const response = await fetch('/sample/content/announcements.json');
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch announcements');
-      }
-
-      const data: I_Announcement[] = await response.json();
-      setAnnouncements(data);
-    }
-
     fetchAnnouncements()
   }, []);
 
+  const fetchAnnouncements = async () => {
+    const announcements = await fetchAllAnnouncements()
+    setAnnouncements(announcements);
+  }
+
   const filteredAnnouncements:I_Announcement[] = useMemo(() => {
-    return announcements.filter((item:any) => !item.isArchived)
+    if(announcements.length>0){
+      return announcements.filter((item:I_Announcement) => !item.is_archived) 
+    }
+    else{
+      return []
+    }
   }, [announcements])
 
   // Handlers
@@ -61,27 +61,11 @@ export default function Announcements() {
     setViewMode(SETTINGS_CONTENT_VIEW_MODES.edit);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
+    await deleteAnnouncements(id)
+    fetchAnnouncements()
     setEditingId(null);
     setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
-  };
-
-  const handleSave = (formData: I_Announcement) => {
-    if (viewMode === SETTINGS_CONTENT_VIEW_MODES.add) {
-      const newId = Date.now().toString();
-      setAnnouncements((prev) => [{ ...formData, id: newId }, ...prev]);
-    } else if (viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId) {
-      setAnnouncements((prev) =>
-        prev.map((a) => (a.id === editingId ? { ...formData, id: editingId } : a))
-      );
-    }
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
-    setEditingId(null);
-  };
-
-  const handleCancel = () => {
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
-    setEditingId(null);
   };
 
   return (
@@ -100,7 +84,7 @@ export default function Announcements() {
 
       {/* Conditionally render Add form at the top */}
       {viewMode === SETTINGS_CONTENT_VIEW_MODES.add && (
-        <AddOrEdit onSave={handleSave} onCancel={handleCancel} />
+        <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId}/>
       )}
 
       {/* Main Content Area / List View */}
@@ -129,7 +113,7 @@ export default function Announcements() {
                       dangerouslySetInnerHTML={{ __html: ann.description }}
                     />
                     <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
-                      <span className="ax-font-semibold">Expiry Date:</span> {ann.expiryDate}
+                      <span className="ax-font-semibold">Expiry Date:</span> {formatDate(ann.expiry_date, 'datetime')}
                     </div>
                   </div>
                 }
@@ -157,11 +141,7 @@ export default function Announcements() {
               {/* Conditionally render Edit form immediately below the card */}
               {viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId === ann.id && (
                 <div className="ax-pl-6 ax-border-l-2 ax-border-primary ax-ml-4 ax-my-2">
-                  <AddOrEdit
-                    initialData={ann}
-                    onSave={handleSave}
-                    onCancel={handleCancel}
-                  />
+                  <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId} initialData={ann} />
                 </div>
               )}
             </React.Fragment>

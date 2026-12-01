@@ -3,7 +3,7 @@ import { I_Announcement } from "./announcements";
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL
 
 export const createAnnouncement = async (data:I_Announcement) => {
-    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements/`,
+    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements`,
         {
             method: 'POST',
             headers: {

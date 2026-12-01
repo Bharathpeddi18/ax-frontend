@@ -5,23 +5,12 @@ import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import AddOrEdit from './add-or-edit';
 
-// region Types
-export interface I_Announcement {
-  id: string
-  title: string
-  description: string
-  expiry_date: Date
-  is_archived: boolean
-  created_by: string
-  modified_by: string
-  created_at: Date
-  modified_at: Date
-}
+
 
 import Icon from '@/assets/icons';
 import { SETTINGS_CONTENT_VIEW_MODES } from '../../../../../global-config';
 import { formatDate } from '@/global-functions';
-import { createAnnouncement, deleteAnnouncements, fetchAllAnnouncements } from './services';
+import { deleteAnnouncements, fetchAllAnnouncements } from './services';
 
 // region Main Component
 export default function Announcements() {

@@ -16,6 +16,7 @@ import {
 } from '../../../../../global-config';
 
 import { createAnnouncement } from './services';
+import { formatDate } from '@/global-functions';
 
 interface AddOrEditProps {
     initialData?: any;
@@ -24,25 +25,6 @@ interface AddOrEditProps {
     setEditingId: any;
 }
 
-const getInitialData = (): any => ({
-    title: '',
-    description: '',
-    expiry_date: new Date(),
-    is_archived: false
-});
-
-const formatInputDate = (value: Date | string): string => {
-    const date = new Date(value);
-
-    if (isNaN(date.getTime())) return '';
-
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-
-    return `${year}-${month}-${day}`;
-};
-
 export default function AddOrEdit({
     initialData,
     viewMode,
@@ -50,8 +32,17 @@ export default function AddOrEdit({
     setEditingId
 }: AddOrEditProps) {
 
-    const [formData, setFormData] =
-        useState<any>(getInitialData);
+    const [formData, setFormData] =useState<any>({
+        id: initialData.id ?? '',
+        title: initialData.title ?? '',
+        description: initialData.description ?? '',
+        expiry_date: initialData.expiry_date ?? '',
+        is_archived: initialData.is_archived ?? '',
+        created_by: initialData.created_by ?? '',
+        created_at: initialData.created_at ?? '',
+        modified_by: initialData.modified_by ?? '',
+        modified_at: initialData.modified_at ?? ''
+    });
 
     const [minDate, setMinDate] = useState('');
     const [isSaving, setIsSaving] = useState(false);
@@ -110,8 +101,8 @@ export default function AddOrEdit({
         }
 
         if (
-            formatInputDate(formData.expiry_date) <
-            formatInputDate(new Date())
+            formatDate(formData.expiry_date) <
+            formatDate(new Date())
         ) {
             setErrorMessage('Expiry date cannot be in the past.');
             return;

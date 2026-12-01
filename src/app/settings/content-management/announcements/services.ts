@@ -1,4 +1,4 @@
-import { I_Announcement } from "./announcements";
+import { I_Announcement } from "./types";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL
 
@@ -15,6 +15,24 @@ export const createAnnouncement = async (data:I_Announcement) => {
 
     if (!response.ok) {
         throw new Error(response?.message);
+    }
+
+    return response?.message
+}
+
+export const updateAnnouncement = async (announcementId:string, data: I_Announcement) => {
+    const response:any  = await fetch(`${BACKEND_URL}/content-management/announcements/${announcementId}`,
+        {
+            method: 'PUT',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        }
+    )
+
+    if(!response.ok){
+        throw new Error(response?.message)
     }
 
     return response?.message

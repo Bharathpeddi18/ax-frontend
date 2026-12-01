@@ -8,16 +8,17 @@ import AddOrEdit from './add-or-edit';
 
 
 import Icon from '@/assets/icons';
-import { SETTINGS_CONTENT_VIEW_MODES } from '../../../../../global-config';
+import { SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
 import { formatDate } from '@/global-functions';
 import { deleteAnnouncements, fetchAllAnnouncements } from './services';
+import { I_Announcement } from './types';
 
 // region Main Component
 export default function Announcements() {
 
   // State
   const [announcements, setAnnouncements] = useState<I_Announcement[]>([]);
-  const [viewMode, setViewMode] = useState<SETTINGS_CONTENT_VIEW_MODES>(SETTINGS_CONTENT_VIEW_MODES.list);
+  const [viewMode, setViewMode] = useState<SETTINGS_ITEM_VIEW_MODE>(SETTINGS_ITEM_VIEW_MODE.show);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   // region UseEffects
@@ -30,11 +31,11 @@ export default function Announcements() {
     setAnnouncements(announcements);
   }
 
-  const filteredAnnouncements:I_Announcement[] = useMemo(() => {
-    if(announcements.length>0){
-      return announcements.filter((item:I_Announcement) => !item.is_archived) 
+  const filteredAnnouncements: I_Announcement[] = useMemo(() => {
+    if (announcements.length > 0) {
+      return announcements.filter((item: I_Announcement) => !item.is_archived)
     }
-    else{
+    else {
       return []
     }
   }, [announcements])
@@ -42,19 +43,19 @@ export default function Announcements() {
   // Handlers
   const handleAddClick = () => {
     setEditingId(null);
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.add);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.add);
   };
 
   const handleEditClick = (id: string) => {
     setEditingId(id);
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.edit);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.edit);
   };
 
   const handleDelete = async (id: string) => {
     await deleteAnnouncements(id)
     fetchAnnouncements()
     setEditingId(null);
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
   };
 
   return (
@@ -72,8 +73,8 @@ export default function Announcements() {
       </div>
 
       {/* Conditionally render Add form at the top */}
-      {viewMode === SETTINGS_CONTENT_VIEW_MODES.add && (
-        <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId}/>
+      {viewMode === SETTINGS_ITEM_VIEW_MODE.add && (
+        <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId} />
       )}
 
       {/* Main Content Area / List View */}
@@ -88,7 +89,7 @@ export default function Announcements() {
               {/* Display Card */}
               <AXCard
                 propsSize="md"
-                propsClassName={`ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-xl ax-bg-white ax-transition-all ${viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId === ann.id ? 'ax-ring-2 ax-ring-primary ax-border-transparent' : ''}`}
+                propsClassName={`ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-xl ax-bg-white ax-transition-all ${viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === ann.id ? 'ax-ring-2 ax-ring-primary ax-border-transparent' : ''}`}
                 propsHeader={
                   <div className="ax-flex ax-items-center ax-justify-between ax-w-full">
                     <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">{ann.title}</h5>
@@ -114,7 +115,7 @@ export default function Announcements() {
                       propsSize="sm"
                       propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-3 ax-py-1"
                       onClick={() => handleEditClick(ann.id)}
-                      propsDisabled={viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId === ann.id}
+                      propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === ann.id}
                     />
                     <AXButton
                       propsLabel="Delete"
@@ -128,7 +129,7 @@ export default function Announcements() {
               />
 
               {/* Conditionally render Edit form immediately below the card */}
-              {viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId === ann.id && (
+              {viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === ann.id && (
                 <div className="ax-pl-6 ax-border-l-2 ax-border-primary ax-ml-4 ax-my-2">
                   <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId} initialData={ann} />
                 </div>

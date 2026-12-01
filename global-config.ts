@@ -26,10 +26,11 @@ export enum CALENDAR_CATEGORIES {
 }
 
 // Settings Content View Modes
-export enum SETTINGS_CONTENT_VIEW_MODES {
-  list = 'list',
+export enum SETTINGS_ITEM_VIEW_MODE {
+  show = 'show',
   add = 'add',
   edit = 'edit',
+  delete= 'delete'
 }
 
 // region Colors

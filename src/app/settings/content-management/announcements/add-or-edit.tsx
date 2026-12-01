@@ -12,7 +12,7 @@ import AxModalPopover from '@/ax-reusable-components/ax-modal-popover/ax-modal-p
 
 import {
     SELECT_YES_NO_OPTIONS,
-    SETTINGS_CONTENT_VIEW_MODES
+    SETTINGS_ITEM_VIEW_MODE
 } from '../../../../../global-config';
 
 import { createAnnouncement } from './services';
@@ -82,7 +82,7 @@ export default function AddOrEdit({
         key: K,
         value: any[K]
     ) => {
-        setFormData((prev:any) => ({
+        setFormData((prev: any) => ({
             ...prev,
             [key]: value
         }));
@@ -91,7 +91,7 @@ export default function AddOrEdit({
     const handleCancel = () => {
         if (isSaving) return;
 
-        setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
+        setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
         setEditingId(null);
     };
 
@@ -125,7 +125,7 @@ export default function AddOrEdit({
                 title: formData.title.trim()
             };
 
-            if (viewMode === SETTINGS_CONTENT_VIEW_MODES.add) {
+            if (viewMode === SETTINGS_ITEM_VIEW_MODE.add) {
                 const result = await createAnnouncement(payload);
 
                 console.log(result.message);
@@ -136,7 +136,7 @@ export default function AddOrEdit({
             }
 
             // Close only after successful API response
-            setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
+            setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
             setEditingId(null);
 
         } catch (error: unknown) {

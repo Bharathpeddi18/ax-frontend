@@ -5,7 +5,7 @@ import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import AddOrEditEvent from './add-or-edit';
 import Icon from '@/assets/icons';
-import { SETTINGS_CONTENT_VIEW_MODES } from '../../../../../global-config';
+import { SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
 import { PopoverContext } from '@/contexts/popover-context';
 
 // region Types
@@ -28,7 +28,7 @@ export default function CalendarComponents() {
   const { setPopoverCurrent } = useContext(PopoverContext);
 
   const [items, setItems] = useState<CalendarEvent[]>([]);
-  const [viewMode, setViewMode] = useState<SETTINGS_CONTENT_VIEW_MODES>(SETTINGS_CONTENT_VIEW_MODES.list);
+  const [viewMode, setViewMode] = useState<SETTINGS_ITEM_VIEW_MODE>(SETTINGS_ITEM_VIEW_MODE.show);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,23 +36,23 @@ export default function CalendarComponents() {
     fetch('/sample/content-management/calendar.json', { signal: controller.signal, cache: 'no-store' })
       .then((r) => r.json())
       .then(setItems)
-      .catch(() => {});
+      .catch(() => { });
     return () => controller.abort();
   }, []);
 
   const handleAddClick = () => {
     setPopoverCurrent('Button - Add Calendar Event');
     setEditingId(null);
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.add);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.add);
   };
 
   const handleEditClick = (id: string) => {
     setEditingId(id);
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.edit);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.edit);
   };
 
   const handleDelete = (id: string) => {
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
     setEditingId(null);
     if (window.confirm('Are you sure you want to delete this event?')) {
       setItems((prev) => prev.filter((a) => a.id !== id));
@@ -60,17 +60,17 @@ export default function CalendarComponents() {
   };
 
   const handleSave = (formData: CalendarEvent) => {
-    if (viewMode === SETTINGS_CONTENT_VIEW_MODES.add) {
+    if (viewMode === SETTINGS_ITEM_VIEW_MODE.add) {
       setItems((prev) => [{ ...formData, id: Date.now().toString() }, ...prev]);
-    } else if (viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId) {
+    } else if (viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId) {
       setItems((prev) => prev.map((a) => (a.id === editingId ? { ...formData, id: editingId } : a)));
     }
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
     setEditingId(null);
   };
 
   const handleCancel = () => {
-    setViewMode(SETTINGS_CONTENT_VIEW_MODES.list);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
     setEditingId(null);
   };
 
@@ -89,7 +89,7 @@ export default function CalendarComponents() {
         />
       </div>
 
-      {viewMode === SETTINGS_CONTENT_VIEW_MODES.add && (
+      {viewMode === SETTINGS_ITEM_VIEW_MODE.add && (
         <AddOrEditEvent onSave={handleSave} onCancel={handleCancel} />
       )}
 
@@ -103,7 +103,7 @@ export default function CalendarComponents() {
             <React.Fragment key={item.id}>
               <AXCard
                 propsSize="md"
-                propsClassName={`ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-xl ax-bg-white ax-transition-all ${viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId === item.id ? 'ax-ring-2 ax-ring-primary ax-border-transparent' : ''}`}
+                propsClassName={`ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-xl ax-bg-white ax-transition-all ${viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === item.id ? 'ax-ring-2 ax-ring-primary ax-border-transparent' : ''}`}
                 propsHeader={
                   <div className="ax-flex ax-items-start ax-justify-between ax-w-full ax-gap-4">
                     <div>
@@ -125,13 +125,13 @@ export default function CalendarComponents() {
                 propsBodyClassName="ax-px-4 ax-py-4"
                 propsFooter={
                   <div className="ax-flex ax-items-center ax-gap-2 ax-justify-end ax-w-full">
-                    <AXButton propsLabel="Edit" propsSize="sm" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-3 ax-py-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId === item.id} />
+                    <AXButton propsLabel="Edit" propsSize="sm" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-3 ax-py-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === item.id} />
                     <AXButton propsLabel="Delete" propsSize="sm" propsClassName="ax-bg-red-50 ax-text-red-600 hover:ax-bg-red-100 ax-rounded-lg ax-px-3 ax-py-1" onClick={() => handleDelete(item.id)} />
                   </div>
                 }
                 propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
               />
-              {viewMode === SETTINGS_CONTENT_VIEW_MODES.edit && editingId === item.id && (
+              {viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === item.id && (
                 <div className="ax-pl-6 ax-border-l-2 ax-border-primary ax-ml-4 ax-my-2">
                   <AddOrEditEvent initialData={item} onSave={handleSave} onCancel={handleCancel} />
                 </div>

@@ -9,7 +9,7 @@ import AXInputDate from '@/ax-reusable-components/ax-input/ax-input-date/ax-inpu
 import AXInputSelect from '@/ax-reusable-components/ax-input/ax-input-select/ax-input-select';
 import AXInputCheck from '@/ax-reusable-components/ax-input/ax-input-check/ax-input-check';
 import { CalendarEvent } from './calendar';
-import { SELECT_YES_NO_OPTIONS } from '../../../../../global-config';
+import { SELECT_DROPDOWN_YES_NO_OPTIONS } from '../../../../../global-config';
 import AxModalPopover from '@/ax-reusable-components/ax-modal-popover/ax-modal-popover';
 
 const EVENT_TYPE_OPTIONS = [
@@ -94,7 +94,7 @@ export default function AddOrEditEvent({ initialData, onSave, onCancel }: Props)
             <AXInputText id="ev-location" propsLabel="Location" propsPlaceholder="Room / Online link" propsValue={formData.location} propsOnChange={(e) => set({ location: e.target.value })} />
             <AXInputRichText propsLabel="Description" propsPlaceholder="Event details" propsValue={formData.description} propsOnChange={(v) => set({ description: v })} />
             <div className="ax-flex-1">
-              <AXInputSelect propsLabel="Is Archived" propsOptions={SELECT_YES_NO_OPTIONS} propsValue={formData.isArchived} propsOnChange={(v) => set({ isArchived: v })} />
+              <AXInputSelect propsLabel="Is Archived" propsOptions={SELECT_DROPDOWN_YES_NO_OPTIONS} propsValue={formData.isArchived} propsOnChange={(v) => set({ isArchived: v })} />
             </div>
           </div>
         }

@@ -55,6 +55,7 @@ export interface InputProps
 
 // region Main Component
 export const AXInput = ({
+  propsId,
   propsLabel,
   propsMandatory,
   propsPlaceholder,
@@ -75,7 +76,6 @@ export const AXInput = ({
   propsInputClassName = '',
   propsStyle,
   propsSize = 'md',
-  id,
   ...inputProps
 }: InputProps) => {
   const wrapperClassName = [
@@ -101,7 +101,7 @@ export const AXInput = ({
       {propsLabel && (
         <AXInputLabel
           propsLabel={propsLabel}
-          propsHtmlFor={id}
+          propsHtmlFor={propsId}
           propsMandatory={propsMandatory}
           propsCurrency={propsCurrency}
           propsBadge={propsBadge}
@@ -116,7 +116,7 @@ export const AXInput = ({
         )}
 
         <input
-          id={id}
+          id={propsId}
           className={inputClasses}
           placeholder={propsPlaceholder}
           autoComplete={propsAutoComplete}

@@ -15,14 +15,17 @@ import {
     SETTINGS_ITEM_VIEW_MODE
 } from '../../../../../global-config';
 
-import { createAnnouncement } from './services';
+import { createAnnouncement, updateAnnouncement } from './services';
 import { formatDate } from '@/global-functions';
+import { I_Announcement } from './types';
+import { randomUUID } from 'crypto';
 
 interface AddOrEditProps {
-    initialData?: any;
-    viewMode: string;
-    setViewMode: any;
-    setEditingId: any;
+    initialData?: any
+    viewMode: string
+    setViewMode: any
+    setEditingId: any
+    fetchAnnouncements: any
 }
 
 export default function AddOrEdit({
@@ -32,165 +35,54 @@ export default function AddOrEdit({
     setEditingId
 }: AddOrEditProps) {
 
-    const [formData, setFormData] =useState<any>({
-        id: initialData.id ?? '',
-        title: initialData.title ?? '',
-        description: initialData.description ?? '',
-        expiry_date: initialData.expiry_date ?? '',
-        is_archived: initialData.is_archived ?? '',
-        created_by: initialData.created_by ?? '',
-        created_at: initialData.created_at ?? '',
-        modified_by: initialData.modified_by ?? '',
-        modified_at: initialData.modified_at ?? ''
-    });
+    const [title, setTitle] = useState(initialData?.title ?? '')
+    const [description, setDescription] = useState<string>(initialData?.description ?? '')
+    const [expiryDate, setExpiryDate] = useState<string>(initialData?.expiry_date ?? '')
+    const [isArchived, setIsArchived] = useState<string>(initialData?.is_archived ?? '')
 
-    const [minDate, setMinDate] = useState('');
-    const [isSaving, setIsSaving] = useState(false);
-    const [errorMessage, setErrorMessage] = useState('');
-
-    const isEdit = !!initialData?.id;
-
-    useEffect(() => {
-        setMinDate(formatInputDate(new Date()));
-    }, []);
-
-    useEffect(() => {
-        if (initialData) {
-            setFormData({
-                title: initialData.title,
-                description: initialData.description,
-                expiry_date: new Date(initialData.expiry_date),
-                is_archived: initialData.is_archived
-            });
-        } else {
-            setFormData(getInitialData());
-        }
-
-        setErrorMessage('');
-    }, [initialData]);
-
-    const handleChange = <K extends keyof any,>(
-        key: K,
-        value: any[K]
-    ) => {
-        setFormData((prev: any) => ({
-            ...prev,
-            [key]: value
-        }));
-    };
-
-    const handleCancel = () => {
-        if (isSaving) return;
-
+    function handleCancel(){
         setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
         setEditingId(null);
-    };
+    }
 
-    const handleSave = async () => {
-        if (isSaving) return;
+    function handleSave(){
 
-        setErrorMessage('');
-
-        if (
-            !formData.title.trim() ||
-            !formData.description.trim() ||
-            isNaN(formData.expiry_date.getTime())
-        ) {
-            setErrorMessage('Please fill in all mandatory fields.');
-            return;
-        }
-
-        if (
-            formatDate(formData.expiry_date) <
-            formatDate(new Date())
-        ) {
-            setErrorMessage('Expiry date cannot be in the past.');
-            return;
-        }
-
-        try {
-            setIsSaving(true);
-
-            const payload: any = {
-                ...formData,
-                title: formData.title.trim()
-            };
-
-            if (viewMode === SETTINGS_ITEM_VIEW_MODE.add) {
-                const result = await createAnnouncement(payload);
-
-                console.log(result.message);
-
-            } else {
-                setErrorMessage('Update functionality is not implemented.');
-                return;
-            }
-
-            // Close only after successful API response
-            setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
-            setEditingId(null);
-
-        } catch (error: unknown) {
-            setErrorMessage(
-                error instanceof Error
-                    ? error.message
-                    : 'Something went wrong'
-            );
-        } finally {
-            setIsSaving(false);
-        }
-    };
-
+    }
+    
     return (
         <AxModalPopover
             propsSize="lg"
             propsOpen={true}
             propsOnClose={handleCancel}
-            propsCloseOnOutsideClick={!isSaving}
         >
             <AXCard
                 propsSize="lg"
                 propsClassName="ax-bg-transparent ax-border-none"
-
+                propsHeaderClassName="ax-border-b ax-border-gray-200 ax-px-4 ax-py-3"
+                propsBodyClassName="ax-p-4"
+                propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
                 propsHeader={
                     <h4 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">
-                        {isEdit ? 'Edit Announcement' : 'Add Announcement'}
+                        {viewMode === SETTINGS_ITEM_VIEW_MODE.edit ? 'Edit Announcement' : 'Add Announcement'}
                     </h4>
                 }
-
-                propsHeaderClassName="ax-border-b ax-border-gray-200 ax-px-4 ax-py-3"
-
                 propsBody={
                     <div className="ax-flex ax-flex-col ax-gap-4">
-
-                        {errorMessage && (
-                            <div
-                                role="alert"
-                                className="ax-text-red-600 ax-bg-red-50 ax-p-3 ax-rounded-md"
-                            >
-                                {errorMessage}
-                            </div>
-                        )}
-
                         <AXInputText
                             id="title"
                             propsLabel="Title"
                             propsMandatory
                             propsPlaceholder="Enter announcement title"
-                            propsValue={formData.title}
-                            propsOnChange={(e) =>
-                                handleChange('title', e.target.value)
-                            }
+                            propsValue={title}
+                            propsOnChange={(e) =>setTitle(e.target.value)}
                         />
 
                         <AXInputRichText
                             propsLabel="Description"
                             propsMandatory
                             propsPlaceholder="Enter detailed description"
-                            propsValue={formData.description}
-                            propsOnChange={(value) =>
-                                handleChange('description', value)
-                            }
+                            propsValue={description}
+                            propsOnChange={(e) =>setDescription(e)}
                         />
 
                         <div className="ax-flex ax-flex-col md:ax-flex-row ax-gap-4">
@@ -200,16 +92,9 @@ export default function AddOrEdit({
                                     propsId="expiryDate"
                                     propsLabel="Expiry Date"
                                     propsMandatory
-                                    propsValue={formatInputDate(
-                                        formData.expiry_date
-                                    )}
-                                    propsMinDate={minDate}
-                                    propsOnChange={(e) =>
-                                        handleChange(
-                                            'expiry_date',
-                                            new Date(`${e.target.value}T23:59:59.999`)
-                                        )
-                                    }
+                                    propsValue={String(expiryDate)}
+                                    propsMinDate={String(new Date())}
+                                    propsOnChange={(e) =>setExpiryDate(e.target.value)}
                                 />
                             </div>
 
@@ -217,24 +102,13 @@ export default function AddOrEdit({
                                 <AXInputSelect
                                     propsLabel="Is Archived"
                                     propsOptions={SELECT_YES_NO_OPTIONS}
-                                    propsValue={
-                                        formData.is_archived ? 'Yes' : 'No'
-                                    }
-                                    propsOnChange={(val) =>
-                                        handleChange(
-                                            'is_archived',
-                                            val === 'Yes'
-                                        )
-                                    }
+                                    propsValue={isArchived}
+                                    propsOnChange={(e) =>setIsArchived(e)}
                                 />
                             </div>
-
                         </div>
                     </div>
                 }
-
-                propsBodyClassName="ax-p-4"
-
                 propsFooter={
                     <div className="ax-flex ax-items-center ax-gap-3 ax-justify-end ax-w-full">
 
@@ -244,15 +118,8 @@ export default function AddOrEdit({
                             propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-4"
                             onClick={handleCancel}
                         />
-
                         <AXButton
-                            propsLabel={
-                                isSaving
-                                    ? 'Saving...'
-                                    : isEdit
-                                        ? 'Update'
-                                        : 'Submit'
-                            }
+                            propsLabel='Ok'
                             propsSize="md"
                             propsClassName="ax-bg-primary ax-text-white hover:ax-opacity-90 ax-rounded-lg ax-px-4"
                             onClick={handleSave}
@@ -260,8 +127,6 @@ export default function AddOrEdit({
 
                     </div>
                 }
-
-                propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
             />
         </AxModalPopover>
     );

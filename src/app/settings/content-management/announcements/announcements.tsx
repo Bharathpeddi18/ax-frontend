@@ -74,7 +74,7 @@ export default function Announcements() {
 
       {/* Conditionally render Add form at the top */}
       {viewMode === SETTINGS_ITEM_VIEW_MODE.add && (
-        <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId} />
+        <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId} fetchAnnouncements={fetchAnnouncements} />
       )}
 
       {/* Main Content Area / List View */}
@@ -131,7 +131,7 @@ export default function Announcements() {
               {/* Conditionally render Edit form immediately below the card */}
               {viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === ann.id && (
                 <div className="ax-pl-6 ax-border-l-2 ax-border-primary ax-ml-4 ax-my-2">
-                  <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId} initialData={ann} />
+                  <AddOrEdit viewMode={viewMode} setViewMode={setViewMode} setEditingId={setEditingId} initialData={ann} fetchAnnouncements={fetchAnnouncements}/>
                 </div>
               )}
             </React.Fragment>

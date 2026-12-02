@@ -1,5 +1,5 @@
 export interface I_Announcement {
-    id: string
+    id: number
     title: string
     description: string
     expiry_date: Date

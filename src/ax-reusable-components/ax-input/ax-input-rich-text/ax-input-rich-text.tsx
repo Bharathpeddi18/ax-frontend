@@ -8,6 +8,7 @@ import './ax-input-rich-text.css';
 const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false });
 
 export interface InputRichTextProps {
+  propsId?: string;
   propsLabel?: string;
   propsValue?: string;
   propsPlaceholder?: string;
@@ -25,7 +26,7 @@ const modules = {
     ['bold', 'italic', 'underline', 'strike'],
     [{ align: [] }],
     [{ list: 'ordered' }, { list: 'bullet' }],
-    ['blockquote', 'link'],
+    ['blockquote', 'link', 'image'],
     ['clean'],
   ],
 };
@@ -37,9 +38,11 @@ const formats = [
   'list',
   'blockquote',
   'link',
+  'image'
 ];
 
 export const AXInputRichText = ({
+  propsId,
   propsLabel,
   propsValue = '',
   propsPlaceholder = 'Start typing...',
@@ -53,7 +56,7 @@ export const AXInputRichText = ({
   return (
     <div className={`ax-rich-text ${propsClassName}`.trim()}>
       {propsLabel && (
-        <AXInputLabel propsLabel={propsLabel} propsMandatory={propsMandatory} />
+        <AXInputLabel propsHtmlFor={propsId} propsLabel={propsLabel} propsMandatory={propsMandatory} />
       )}
 
       <div
@@ -62,6 +65,7 @@ export const AXInputRichText = ({
         }`.trim()}
       >
         <ReactQuill
+          id={propsId}
           theme="snow"
           value={propsValue}
           onChange={propsOnChange}

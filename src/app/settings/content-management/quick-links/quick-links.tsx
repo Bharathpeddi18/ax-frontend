@@ -23,7 +23,7 @@ export default function QuickLinks() {
   const { setPopoverCurrent } = useContext(PopoverContext);
 
   const [items, setItems] = useState<QuickLink[]>([]);
-  const [viewMode, setViewMode] = useState<SETTINGS_ITEM_VIEW_MODE>(SETTINGS_ITEM_VIEW_MODE.show);
+  const [viewMode, setViewMode] = useState<SETTINGS_ITEM_VIEW_MODE>(SETTINGS_ITEM_VIEW_MODE.read);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -38,16 +38,16 @@ export default function QuickLinks() {
   const handleAddClick = () => {
     setPopoverCurrent('Button - Add Quick Link');
     setEditingId(null);
-    setViewMode(SETTINGS_ITEM_VIEW_MODE.add);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.create);
   };
 
   const handleEditClick = (id: string) => {
     setEditingId(id);
-    setViewMode(SETTINGS_ITEM_VIEW_MODE.edit);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.update);
   };
 
   const handleDelete = (id: string) => {
-    setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.read);
     setEditingId(null);
     if (window.confirm('Are you sure you want to delete this quick link?')) {
       setItems((prev) => prev.filter((a) => a.id !== id));
@@ -55,17 +55,17 @@ export default function QuickLinks() {
   };
 
   const handleSave = (formData: QuickLink) => {
-    if (viewMode === SETTINGS_ITEM_VIEW_MODE.add) {
+    if (viewMode === SETTINGS_ITEM_VIEW_MODE.create) {
       setItems((prev) => [{ ...formData, id: Date.now().toString() }, ...prev]);
-    } else if (viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId) {
+    } else if (viewMode === SETTINGS_ITEM_VIEW_MODE.update && editingId) {
       setItems((prev) => prev.map((a) => (a.id === editingId ? { ...formData, id: editingId } : a)));
     }
-    setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.read);
     setEditingId(null);
   };
 
   const handleCancel = () => {
-    setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
+    setViewMode(SETTINGS_ITEM_VIEW_MODE.read);
     setEditingId(null);
   };
 
@@ -84,7 +84,7 @@ export default function QuickLinks() {
         />
       </div>
 
-      {viewMode === SETTINGS_ITEM_VIEW_MODE.add && (
+      {viewMode === SETTINGS_ITEM_VIEW_MODE.create && (
         <AddOrEditQL onSave={handleSave} onCancel={handleCancel} />
       )}
 
@@ -98,7 +98,7 @@ export default function QuickLinks() {
             <React.Fragment key={item.id}>
               <AXCard
                 propsSize="md"
-                propsClassName={`ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-xl ax-bg-white ax-transition-all ${viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === item.id ? 'ax-ring-2 ax-ring-primary ax-border-transparent' : ''}`}
+                propsClassName={`ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-xl ax-bg-white ax-transition-all ${viewMode === SETTINGS_ITEM_VIEW_MODE.update && editingId === item.id ? 'ax-ring-2 ax-ring-primary ax-border-transparent' : ''}`}
                 propsHeader={
                   <div className="ax-flex ax-items-center ax-justify-between ax-w-full">
                     <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">{item.title}</h5>
@@ -119,13 +119,13 @@ export default function QuickLinks() {
                 propsBodyClassName="ax-px-4 ax-py-4"
                 propsFooter={
                   <div className="ax-flex ax-items-center ax-gap-2 ax-justify-end ax-w-full">
-                    <AXButton propsLabel="Edit" propsSize="sm" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-3 ax-py-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === item.id} />
-                    <AXButton propsLabel="Delete" propsSize="sm" propsClassName="ax-bg-red-50 ax-text-red-600 hover:ax-bg-red-100 ax-rounded-lg ax-px-3 ax-py-1" onClick={() => handleDelete(item.id)} />
+                    <AXButton propsLabel="Edit" propsSize="sm" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-3 ax-py-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editingId === item.id} />
+                    <AXButton propsLabel="Delete" propsSize="sm" propsClassName="ax-bg-red-50 ax-text-red-danger hover:ax-bg-red-100 ax-rounded-lg ax-px-3 ax-py-1" onClick={() => handleDelete(item.id)} />
                   </div>
                 }
                 propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
               />
-              {viewMode === SETTINGS_ITEM_VIEW_MODE.edit && editingId === item.id && (
+              {viewMode === SETTINGS_ITEM_VIEW_MODE.update && editingId === item.id && (
                 <div className="ax-pl-6 ax-border-l-2 ax-border-primary ax-ml-4 ax-my-2">
                   <AddOrEditQL initialData={item} onSave={handleSave} onCancel={handleCancel} />
                 </div>

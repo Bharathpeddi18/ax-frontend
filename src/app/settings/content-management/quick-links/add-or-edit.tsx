@@ -8,7 +8,7 @@ import AXInputRichText from '@/ax-reusable-components/ax-input/ax-input-rich-tex
 import AXInputDate from '@/ax-reusable-components/ax-input/ax-input-date/ax-input-date';
 import AXInputSelect from '@/ax-reusable-components/ax-input/ax-input-select/ax-input-select';
 import { QuickLink } from './quick-links';
-import { SELECT_YES_NO_OPTIONS } from '../../../../../global-config';
+import { SELECT_DROPDOWN_YES_NO_OPTIONS } from '../../../../../global-config';
 import AxModalPopover from '@/ax-reusable-components/ax-modal-popover/ax-modal-popover';
 
 interface Props {
@@ -54,7 +54,7 @@ export default function AddOrEditQL({ initialData, onSave, onCancel }: Props) {
                 <AXInputDate propsId="ql-expiry" propsLabel="Expiry Date" propsMandatory propsValue={formData.expiryDate} propsMinDate={minDate} propsOnChange={(e) => set({ expiryDate: e.target.value })} />
               </div>
               <div className="ax-flex-1">
-                <AXInputSelect propsLabel="Is Archived" propsOptions={SELECT_YES_NO_OPTIONS} propsValue={formData.isArchived} propsOnChange={(v) => set({ isArchived: v })} />
+                <AXInputSelect propsLabel="Is Archived" propsOptions={SELECT_DROPDOWN_YES_NO_OPTIONS} propsValue={formData.isArchived} propsOnChange={(v) => set({ isArchived: v })} />
               </div>
             </div>
           </div>

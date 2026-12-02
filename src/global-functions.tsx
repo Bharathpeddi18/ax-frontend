@@ -1,10 +1,8 @@
-export const formatDate = ( value: string | Date, format: 'date' | 'time' | 'datetime' = 'date'): string => {
+export const formatDateToString = ( value: string | Date, format: 'date' | 'time' | 'datetime' | 'input' = 'date'): string => {
     
     if (!value) return '';
 
     const date = new Date(value);
-
-    if (isNaN(date.getTime())) return '';
 
     switch (format) {
         case 'date':
@@ -16,7 +14,17 @@ export const formatDate = ( value: string | Date, format: 'date' | 'time' | 'dat
         case 'datetime':
             return date.toLocaleString('en-IN');
 
+        case 'input':
+            return date.toISOString().split('T')[0];
+        
         default:
             return '';
     }
+};
+
+export const formatStringToDate = (value: string): Date => {
+
+    const date = new Date(value);
+
+    return date
 };

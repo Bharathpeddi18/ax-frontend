@@ -2,7 +2,7 @@ import { I_Announcement } from "./types";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL
 
-export const createAnnouncement = async (data:I_Announcement) => {
+export const createAnnouncement = async (data:Omit<I_Announcement, 'id'>) => {
     const response:any = await fetch(`${BACKEND_URL}/content-management/announcements`,
         {
             method: 'POST',
@@ -13,14 +13,16 @@ export const createAnnouncement = async (data:I_Announcement) => {
         }
     )
 
+    const responseJSON = await response.json()
+
     if (!response.ok) {
-        throw new Error(response?.message);
+        throw new Error(responseJSON?.message);
     }
 
-    return response?.message
+    return responseJSON?.message
 }
 
-export const updateAnnouncement = async (announcementId:string, data: I_Announcement) => {
+export const updateAnnouncement = async (announcementId:number, data: Omit<I_Announcement, 'id' | 'created_at' | 'created_by'>) => {
     const response:any  = await fetch(`${BACKEND_URL}/content-management/announcements/${announcementId}`,
         {
             method: 'PUT',
@@ -31,47 +33,51 @@ export const updateAnnouncement = async (announcementId:string, data: I_Announce
         }
     )
 
-    if(!response.ok){
-        throw new Error(response?.message)
+    const responseJSON = await response.json()
+
+    if (!response.ok) {
+        throw new Error(responseJSON?.message);
     }
 
-    return response?.message
+    return responseJSON?.message
 }
 
-export const deleteAnnouncements = async (id:string) => {
+export const deleteAnnouncements = async (id:number) => {
     const response:any = await fetch(`${BACKEND_URL}/content-management/announcements/${id}`,
         {
             method: 'DELETE',
         }
     );
 
+    const responseJSON = await response.json()
+
     if (!response.ok) {
-        throw new Error(response?.message);
+        throw new Error(responseJSON?.message);
     }
 
-    return response?.message
+    return responseJSON?.message
 }
 
-export const fetchOneAnnouncement = async (id:string) => {
+export const fetchOneAnnouncement = async (id:number) => {
     const response:any = await fetch(`${BACKEND_URL}/content-management/announcements/${id}`);
 
+    const responseJSON = await response.json()
+
     if (!response.ok) {
-        throw new Error(response?.message);
+        throw new Error(responseJSON?.message);
     }
 
-    const data: I_Announcement[] = await response.json().then((res:any) => res.data);
-
-    return data
+    return responseJSON.data
 }
 
 export const fetchAllAnnouncements = async () => {
     const response:any = await fetch(`${BACKEND_URL}/content-management/announcements`);
 
+    const responseJSON = await response.json()
+
     if (!response.ok) {
-        throw new Error(response?.message);
+        throw new Error(responseJSON?.message);
     }
 
-    const data: I_Announcement[] = await response.json().then((res:any) => res.data);
-
-    return data
+    return responseJSON.data
 }

@@ -27,10 +27,16 @@ export enum CALENDAR_CATEGORIES {
 
 // Settings Content View Modes
 export enum SETTINGS_ITEM_VIEW_MODE {
-  show = 'show',
-  add = 'add',
-  edit = 'edit',
+  create = 'create',
+  read = 'read',
+  update = 'update',
   delete= 'delete'
+}
+
+// Select Options
+export enum SELECT_YES_NO_OPTIONS {
+  Yes = 'Yes',
+  No= 'No'
 }
 
 // region Colors
@@ -101,7 +107,7 @@ export const ROUTERS_PATHS = {
 // region Selects
 
 // Yes and No Options
-export const SELECT_YES_NO_OPTIONS = [
-  { label: 'Yes', value: 'Yes' },
-  { label: 'No', value: 'No' }
+export const SELECT_DROPDOWN_YES_NO_OPTIONS = [
+  { label: SELECT_YES_NO_OPTIONS.Yes, value: SELECT_YES_NO_OPTIONS.Yes },
+  { label: SELECT_YES_NO_OPTIONS.No, value: SELECT_YES_NO_OPTIONS.No}
 ]

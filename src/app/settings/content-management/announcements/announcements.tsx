@@ -33,7 +33,7 @@ export default function Announcements() {
 
   const filteredAnnouncements: I_Announcement[] = useMemo(() => {
     if (announcements.length > 0) {
-      return announcements.filter((item: I_Announcement) => !item.is_archived)
+      return announcements.filter((item: I_Announcement) => item.id)
     }
     else {
       return []

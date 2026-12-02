@@ -22,7 +22,12 @@ export function AxModalPopover(props: AxModalPopoverProps) {
   const closeOnOutside = props.propsCloseOnOutsideClick ?? true;
 
   const modalRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
   const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -33,7 +38,7 @@ export function AxModalPopover(props: AxModalPopoverProps) {
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose?.();
+      if (e.key === "Escape") onCloseRef.current?.();
     };
 
     document.addEventListener("keydown", onKeyDown);

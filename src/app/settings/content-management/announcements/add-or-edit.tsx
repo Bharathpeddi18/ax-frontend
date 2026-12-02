@@ -39,6 +39,7 @@ export default function AddOrEdit({
     const [description, setDescription] = useState<string>(initialData?.description ?? '')
     const [expiryDate, setExpiryDate] = useState<string>(initialData?.expiry_date ?? '')
     const [isArchived, setIsArchived] = useState<string>(initialData?.is_archived ?? '')
+    const [errorMessage,setErrorMessage] = useState<string>('')
 
     function handleCancel(){
         setViewMode(SETTINGS_ITEM_VIEW_MODE.show);
@@ -46,7 +47,56 @@ export default function AddOrEdit({
     }
 
     function handleSave(){
+        setErrorMessage('');
 
+        const plainDescription = description
+            .replace(/<[^>]*>/g, '')
+            .replace(/&nbsp;/g, ' ')
+            .trim();
+
+        if (!title.trim()) {
+            setErrorMessage('Title is required.');
+            return;
+        }
+
+        if (!plainDescription) {
+            setErrorMessage('Description is required.');
+            return;
+        }
+
+        if (!expiryDate) {
+            setErrorMessage('Expiry date is required.');
+            return;
+        }
+
+        if (Number.isNaN(new Date(expiryDate).getTime())) {
+            setErrorMessage('Please enter a valid expiry date.');
+            return;
+        }
+
+        if (formatDate(expiryDate) < formatDate(new Date())) {
+            setErrorMessage('Expiry date cannot be in the past.');
+            return;
+        }
+
+        if (isArchived === '' || isArchived == null) {
+            setErrorMessage('Please select Is Archived.');
+            return;
+        }
+
+        const object:I_Announcement = {
+            id: crypto.randomUUID(),
+            title: title,
+            description: description,
+            expiry_date: new Date(),
+            is_archived: isArchived === 'yes' ? true : false,
+            created_by: '00000000-0000-4000-8000-000000000001',
+            created_at: new Date(),
+            modified_by: '00000000-0000-4000-8000-000000000001',
+            modified_at: new Date()
+        }
+
+        createAnnouncement(object)
     }
     
     return (
@@ -92,7 +142,7 @@ export default function AddOrEdit({
                                     propsId="expiryDate"
                                     propsLabel="Expiry Date"
                                     propsMandatory
-                                    propsValue={String(expiryDate)}
+                                    propsValue={expiryDate}
                                     propsMinDate={String(new Date())}
                                     propsOnChange={(e) =>setExpiryDate(e.target.value)}
                                 />
@@ -111,7 +161,11 @@ export default function AddOrEdit({
                 }
                 propsFooter={
                     <div className="ax-flex ax-items-center ax-gap-3 ax-justify-end ax-w-full">
-
+                        {errorMessage && (
+                            <div className="ax-text-red-600 ax-text-sm">
+                                {errorMessage}
+                            </div>
+                        )}
                         <AXButton
                             propsLabel="Cancel"
                             propsSize="md"
@@ -124,7 +178,6 @@ export default function AddOrEdit({
                             propsClassName="ax-bg-primary ax-text-white hover:ax-opacity-90 ax-rounded-lg ax-px-4"
                             onClick={handleSave}
                         />
-
                     </div>
                 }
             />

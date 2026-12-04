@@ -13,14 +13,6 @@ import {
 import AXCard from '@/ax-reusable-components/ax-card/ax-card'
 import { DASHBOARD_COLORS } from '../../../../global-config';
 import { useEffect, useMemo, useState } from 'react';
-import { I_StudentMasterList } from '@/interfaces/student-master';
-import { I_MetadataClassList, I_MetadataSectionList } from '@/interfaces/metadata';
-
-interface I_PropsChartStudentsByClass {
-  filteredStudentData: I_StudentMasterList
-  metadataClassData: I_MetadataClassList
-  metadataSectionData: I_MetadataSectionList
-}
 
 interface I_chartClassData {
   id: string
@@ -44,34 +36,7 @@ const studentsByClass = [
   { id: 'tenth-class', class: 'Class 10th', A: 74 },
 ];
 
-export const ChartStudentsByClass = (props: I_PropsChartStudentsByClass) => {
-  const [ classList, setClassList ] = useState([])
-
-  const allClassList = useMemo(() => {
-
-    const classList = props.filteredStudentData.map(student => 
-      props.metadataClassData.find(metadata => metadata.uid === student.class_id)?.title
-    )
-
-    return [...new Set(classList)]
-
-  }, [])
-
-  const allSectionList = useMemo(() => {
-
-    const sectionList = props.filteredStudentData.map(student => 
-      props.metadataSectionData.find(metadata => metadata.uid === student.section_id)?.title
-    )
-
-    return [...new Set(sectionList)]
-
-  }, [])
-
-  useEffect(() => {
-    console.log(allClassList)
-    console.log(allSectionList)
-  }, [props.filteredStudentData]);
-
+export const ChartStudentsByClass = () => {
   function calculateWidth(count: number){
     return count * 75
   }

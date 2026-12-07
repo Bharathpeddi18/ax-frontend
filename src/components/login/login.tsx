@@ -5,15 +5,17 @@ import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import AXInputText from '@/ax-reusable-components/ax-input/ax-input-text/ax-input-text';
 import AXInputPassword from '@/ax-reusable-components/ax-input/ax-input-password/ax-input-password';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import bgLogin from '@/assets/images/bg-login.png';
 import ApplicationLogo from '../../assets/images/application-logo.png';
 import { useRouter } from 'next/navigation';
 import { serviceUserLogin } from './service';
 import { I_LoginForm } from './types';
 import { ROUTERS_PATHS } from '../../../global-config';
+import { userContext } from '@/contexts/user-context';
 
 export const Login = () => {
+  const {setUserData} = useContext(userContext)
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<I_LoginForm>({
@@ -48,7 +50,8 @@ export const Login = () => {
 
     try {
       setIsLoading(true)
-      await serviceUserLogin(trimmedFormData)
+      const userDetails = await serviceUserLogin(trimmedFormData)
+      setUserData(userDetails)
       // router.push(ROUTERS_PATHS.dashboardStudent)
     } catch (error) {
       console.error('Login failed:', error);

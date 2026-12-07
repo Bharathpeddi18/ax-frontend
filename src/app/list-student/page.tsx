@@ -36,10 +36,7 @@ export default function StudentSubmissionsPage() {
   const fetchSubmissions = async () => {
     setLoading((prev) => ({ ...prev, page: true }));
     try {
-      const response = await fetch(`${BACKEND_URL}/students`);
-      if (!response.ok) throw new Error('Failed to fetch students');
-      const result = await response.json();
-      const list: Submission[] = Array.isArray(result) ? result : (result?.data || []);
+      const list: Submission[] =[];
       setTableData(list);
     } catch (error) {
       console.error('Fetch students error:', error);
@@ -58,11 +55,6 @@ export default function StudentSubmissionsPage() {
   const handleDelete = async (id: number) => {
     setLoading((prev) => ({ ...prev, delete: true }));
     try {
-      const response = await fetch(`${BACKEND_URL}/students/${id}`, { method: 'DELETE' });
-      if (!response.ok) throw new Error('Failed to delete student');
-
-      const data = await response.json();
-      setSnackbarMessage(data.message ?? 'Student deleted successfully');
       setSnackbarOpen(true);
       setMessage('');
       await fetchSubmissions();

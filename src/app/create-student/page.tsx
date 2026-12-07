@@ -62,20 +62,6 @@ export default function CreateStudentPage() {
       if (attachments.length > 0) {
         formData.append('photo', attachments[0]);
       }
-
-      const response = await fetch(`${BACKEND_URL}/add-student`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(Object.fromEntries(formData.entries())),
-      });
-
-      if (!response.ok) throw new Error('Failed to submit form');
-
-      const data = await response.json();
-      const successMsg = data.message ?? 'Student added successfully';
-      setSnackbarMessage(successMsg);
       setSnackbarOpen(true);
       setMessage('');
       handleReset();

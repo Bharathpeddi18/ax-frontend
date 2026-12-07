@@ -1,0 +1,39 @@
+"use client"
+
+import { createContext, Dispatch, SetStateAction, useState } from "react";
+
+interface I_userDetails {
+    id: string
+    first_name: string
+    last_name: string
+    gender: string
+    email: string
+    mobile_number: string 
+    photo_url: string|null
+    is_active:  boolean,
+    is_archived: boolean,
+    created_at: Date,
+    modified_at: Date,
+    created_by: string,
+    modified_by: string
+}
+
+interface UserContextValue {
+    userData: I_userDetails | null;
+    setUserData: Dispatch<SetStateAction<''>>;
+}
+
+export const userContext = createContext<UserContextValue>({
+    userData: null,
+    setUserData: () => {},
+})
+
+export const UserContextProvider = ({ children }: { children: React.ReactNode }) => {
+    const [userData, setUserData] = useState<any>(null)
+
+    return (
+        <userContext.Provider value={{ userData, setUserData }}>
+            {children}
+        </userContext.Provider>
+    )
+}

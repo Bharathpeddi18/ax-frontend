@@ -6,6 +6,7 @@ export const createAnnouncement = async (data:Omit<I_Announcement, 'id'>) => {
     const response:any = await fetch(`${BACKEND_URL}/content-management/announcements`,
         {
             method: 'POST',
+            credentials: 'include',
             headers: {
                 'content-type': 'application/json'
             },

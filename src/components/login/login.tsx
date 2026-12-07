@@ -49,7 +49,7 @@ export const Login = () => {
     try {
       setIsLoading(true)
       await serviceUserLogin(trimmedFormData)
-      router.replace(ROUTERS_PATHS.dashboardStudent)
+      // router.push(ROUTERS_PATHS.dashboardStudent)
     } catch (error) {
       console.error('Login failed:', error);
     } finally {

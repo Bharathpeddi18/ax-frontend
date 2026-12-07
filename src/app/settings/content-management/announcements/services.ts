@@ -1,8 +1,6 @@
 import { apiFetch } from "@/services/api-fetch";
 import { I_Announcement } from "./types";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL
-
 export const createAnnouncement = async (data:Omit<I_Announcement, 'id'>) => {
     const response:any = await apiFetch('/content-management/announcements',
         {

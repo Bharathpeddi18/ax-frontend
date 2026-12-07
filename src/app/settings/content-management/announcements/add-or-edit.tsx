@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, Dispatch, SetStateAction } from 'react';
+import { useState, useEffect, Dispatch, SetStateAction, useContext } from 'react';
 
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
@@ -13,6 +13,7 @@ import { SELECT_DROPDOWN_YES_NO_OPTIONS, SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VI
 import { formatDateToString, formatStringToDate } from '@/global-functions';
 import { createAnnouncement, updateAnnouncement } from './services';
 import { I_Announcement } from './types';
+import { userContext } from '@/contexts/user-context';
 
 interface AddOrEditProps {
     propsItemData?: any
@@ -29,6 +30,7 @@ interface I_AnnouncementForm {
 }
 
 export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCancel, propsFetchAnnouncements }: AddOrEditProps) {
+    const {userData} = useContext(userContext);
 
     const [formData, setFormData] = useState<I_AnnouncementForm>({
         title: propsItemData ? propsItemData.title : '',
@@ -71,9 +73,9 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
             description: formData.description,
             expiry_date: formData.expiryDate,
             is_archived: formData.isArchived,
-            created_by: '00000000-0000-4000-8000-000000000001',
+            created_by: userData?.id ?? '',
             created_at: new Date(),
-            modified_by: '00000000-0000-4000-8000-000000000001',
+            modified_by: userData?.id ?? '',
             modified_at: new Date()
         }
 
@@ -82,7 +84,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
             description: formData.description,
             expiry_date: formData.expiryDate,
             is_archived: formData.isArchived,
-            modified_by: '00000000-0000-4000-8000-000000000001',
+            modified_by: userData?.id ?? '',
             modified_at: new Date()
         }
 

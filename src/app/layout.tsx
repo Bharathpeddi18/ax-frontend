@@ -8,6 +8,7 @@ import Footer from '@/layout/ax-footer/ax-footer';
 import Header from '@/layout/ax-header/ax-header';
 import Menu from '@/layout/ax-menu/ax-menu';
 import PageWrapper from '@/layout/ax-page-wrapper/ax-page-wrapper';
+import { UserContextProvider } from '@/contexts/user-context';
 
 
 
@@ -38,14 +39,16 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ServiceWorker />
-        <div className="ax-app-layout">
-        <Menu />
-        <Header />
-        <PageWrapper>
-          {children}
-        </PageWrapper>
-        <Footer />
-      </div>
+        <UserContextProvider>
+          <div className="ax-app-layout">
+            <Menu />
+            <Header />
+            <PageWrapper>
+              {children}
+            </PageWrapper>
+            <Footer />
+          </div>
+        </UserContextProvider>
       </body>
     </html>
   );

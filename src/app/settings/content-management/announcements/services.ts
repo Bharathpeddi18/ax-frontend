@@ -27,6 +27,7 @@ export const updateAnnouncement = async (announcementId:number, data: Omit<I_Ann
     const response:any  = await fetch(`${BACKEND_URL}/content-management/announcements/${announcementId}`,
         {
             method: 'PUT',
+            credentials: 'include',
             headers: {
                 'content-type': 'application/json'
             },
@@ -47,6 +48,7 @@ export const deleteAnnouncements = async (id:number) => {
     const response:any = await fetch(`${BACKEND_URL}/content-management/announcements/${id}`,
         {
             method: 'DELETE',
+            credentials: 'include',
         }
     );
 
@@ -60,7 +62,11 @@ export const deleteAnnouncements = async (id:number) => {
 }
 
 export const fetchOneAnnouncement = async (id:number) => {
-    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements/${id}`);
+    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements/${id}`,
+        {
+            method: 'GET',
+            credentials: 'include',
+        });
 
     const responseJSON = await response.json()
 
@@ -72,7 +78,11 @@ export const fetchOneAnnouncement = async (id:number) => {
 }
 
 export const fetchAllAnnouncements = async () => {
-    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements`);
+    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements`,
+        {
+            method: 'GET',
+            credentials: 'include',
+        });
 
     const responseJSON = await response.json()
 

@@ -18,6 +18,7 @@ export const apiFetch = async (endpoint:string, options: RequestInit) => {
         ).then(res => res.json())
 
         if (!resRegenAcToken.success) {
+            window.location.replace('/login');
             throw new Error(resRegenAcToken.message);
         }
 

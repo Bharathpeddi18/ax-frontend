@@ -52,7 +52,7 @@ export const Login = () => {
       setIsLoading(true)
       const userDetails = await serviceUserLogin(trimmedFormData)
       setUserData(userDetails)
-      // router.push(ROUTERS_PATHS.dashboardStudent)
+      router.push(ROUTERS_PATHS.dashboardStudent)
     } catch (error) {
       console.error('Login failed:', error);
     } finally {

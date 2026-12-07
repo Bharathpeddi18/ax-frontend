@@ -30,15 +30,6 @@ export default function PointsOfContacts() {
   const [viewMode, setViewMode] = useState<SETTINGS_ITEM_VIEW_MODE>(SETTINGS_ITEM_VIEW_MODE.read);
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch('/sample/content-management/points-of-contacts.json', { signal: controller.signal, cache: 'no-store' })
-      .then((r) => r.json())
-      .then(setItems)
-      .catch(() => { });
-    return () => controller.abort();
-  }, []);
-
   const handleAddClick = () => {
     setPopoverCurrent('Button - Add Point of Contact');
     setEditingId(null);

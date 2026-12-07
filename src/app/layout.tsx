@@ -4,10 +4,7 @@ import './layout.css'
 
 import type { Metadata, Viewport } from 'next';
 import ServiceWorker from '../services/service-worker';
-import Footer from '@/layout/ax-footer/ax-footer';
-import Header from '@/layout/ax-header/ax-header';
-import Menu from '@/layout/ax-menu/ax-menu';
-import PageWrapper from '@/layout/ax-page-wrapper/ax-page-wrapper';
+import AppShell from '@/layout/ax-app-shell/ax-app-shell';
 
 
 
@@ -38,15 +35,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ServiceWorker />
-        <div className="ax-app-layout">
-        
-        <Menu />
-        <Header />
-        <PageWrapper>
-          {children}
-        </PageWrapper>
-        <Footer />
-      </div>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

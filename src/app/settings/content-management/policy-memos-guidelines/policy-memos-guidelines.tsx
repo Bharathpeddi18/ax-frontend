@@ -70,15 +70,6 @@ function TreeNode({ item, allItems }: { item: PolicyItem; allItems: PolicyItem[]
 export default function PolicyMemosGuidelines() {
   const [items, setItems] = useState<PolicyItem[]>([]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch('/sample/content-management/policy-memos-guidelines.json', { signal: controller.signal, cache: 'no-store' })
-      .then((r) => r.json())
-      .then(setItems)
-      .catch(() => {});
-    return () => controller.abort();
-  }, []);
-
   const roots = buildTree(items, '0');
 
   return (

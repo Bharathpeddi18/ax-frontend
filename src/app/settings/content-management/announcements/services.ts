@@ -1,12 +1,12 @@
+import { apiFetch } from "@/services/api-fetch";
 import { I_Announcement } from "./types";
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL
 
 export const createAnnouncement = async (data:Omit<I_Announcement, 'id'>) => {
-    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements`,
+    const response:any = await apiFetch('/content-management/announcements',
         {
             method: 'POST',
-            credentials: 'include',
             headers: {
                 'content-type': 'application/json'
             },
@@ -24,10 +24,9 @@ export const createAnnouncement = async (data:Omit<I_Announcement, 'id'>) => {
 }
 
 export const updateAnnouncement = async (announcementId:number, data: Omit<I_Announcement, 'id' | 'created_at' | 'created_by'>) => {
-    const response:any  = await fetch(`${BACKEND_URL}/content-management/announcements/${announcementId}`,
+    const response:any  = await apiFetch('/content-management/announcements/${announcementId}',
         {
             method: 'PUT',
-            credentials: 'include',
             headers: {
                 'content-type': 'application/json'
             },
@@ -45,10 +44,9 @@ export const updateAnnouncement = async (announcementId:number, data: Omit<I_Ann
 }
 
 export const deleteAnnouncements = async (id:number) => {
-    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements/${id}`,
+    const response:any = await apiFetch('/content-management/announcements/${id}',
         {
             method: 'DELETE',
-            credentials: 'include',
         }
     );
 
@@ -62,10 +60,9 @@ export const deleteAnnouncements = async (id:number) => {
 }
 
 export const fetchOneAnnouncement = async (id:number) => {
-    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements/${id}`,
+    const response:any = await apiFetch('/content-management/announcements/${id}',
         {
             method: 'GET',
-            credentials: 'include',
         });
 
     const responseJSON = await response.json()
@@ -78,10 +75,9 @@ export const fetchOneAnnouncement = async (id:number) => {
 }
 
 export const fetchAllAnnouncements = async () => {
-    const response:any = await fetch(`${BACKEND_URL}/content-management/announcements`,
+    const response:any = await apiFetch('/content-management/announcements',
         {
             method: 'GET',
-            credentials: 'include',
         });
 
     const responseJSON = await response.json()

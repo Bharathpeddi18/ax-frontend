@@ -38,6 +38,19 @@ jobs:
           echo "SUCCESS: Backend API URL is available"
           npm run build
 
+            - name: Verify latest authentication code
+              run: |
+                echo "Building commit: $GITHUB_SHA"
+      
+                echo "Checking compiled frontend authentication code"
+      
+                if grep -rl "token-access-regenerate" .next/static; then
+                  echo "SUCCESS: Token regeneration code found"
+                else
+                  echo "ERROR: Token regeneration code missing"
+                  exit 1
+                fi
+
       - name: Prepare standalone deployment
         run: |
           mkdir -p deployment

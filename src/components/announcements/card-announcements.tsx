@@ -1,8 +1,6 @@
-'use client';
-
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { ROUTERS_PATHS } from '../../../global-config';
 
 const announcements = [
@@ -19,7 +17,7 @@ const formatTime = (d: string) =>
   new Date(d).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
 export const CardAnnouncements = () => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const items = announcements.filter((i) => !i.isArchived).slice(0, 3);
 
   return (
@@ -37,7 +35,7 @@ export const CardAnnouncements = () => {
               propsLabel="View All"
               propsSize="sm"
               className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap"
-              onClick={() => router.push(ROUTERS_PATHS.announcements)}
+              onClick={() => navigate(ROUTERS_PATHS.announcements)}
             />
           </div>
         </div>

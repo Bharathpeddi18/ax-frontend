@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import Icon from '@/assets/icons';
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
@@ -19,7 +17,7 @@ interface Submission {
 // endregion
 
 // region Constants
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL;
+const BACKEND_URL = import.meta.env.BACKEND_API_URL;
 
 // region Main Component
 export default function StudentSubmissionsPage() {

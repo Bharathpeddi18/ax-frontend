@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Astrax School Frontend
+
+A React.js + TypeScript web application built with **Vite** and **React Router**.
+
+## Tech Stack
+
+- **React 19** & **TypeScript**
+- **Vite** (dev server & production bundler)
+- **React Router (`react-router-dom`)** for client-side routing
+- **Recharts**, **React Select**, **TipTap**, **React Quill**
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Configure environment variables in `.env`:
+
+```env
+VITE_BACKEND_API_URL=http://localhost:5000/api
+```
+
+*(Note: `NEXT_PUBLIC_BACKEND_API_URL` is also supported via `envPrefix` in `vite.config.mts`.)*
+
+3. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start the Vite development server on port `3000`
+- `npm run build` — Run TypeScript type-checking (`tsc --noEmit`) and build the production bundle into `dist/`
+- `npm run preview` — Preview the built `dist/` bundle locally
+- `npm run start` — Serve `dist/` with Node (`server.js`) including SPA fallback routing
+- `npm run lint` — Run ESLint across the project
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `index.html` — Root HTML entry point
+- `src/main.tsx` — React DOM entry with `BrowserRouter`
+- `src/App.tsx` — Application layout shell and route definitions
+- `src/app/` — Feature pages (`dashboard-student`, `create-student`, `list-student`, `settings`)
+- `src/components/` — Reusable UI feature components (`login`, `notifications`, dashboard cards)
+- `src/ax-reusable-components/` — Design system inputs, cards, tabs, modals, and buttons
+- `src/services/` — API fetch wrapper (`api-fetch.ts`) and service worker registration
+- `server.js` — Lightweight Node static/SPA server used for Azure App Service (Linux)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment (Azure App Service - Linux)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub Actions ([`.github/workflows/main_ax-frontend.yml`](.github/workflows/main_ax-frontend.yml)) builds `dist/` on pushes to `main` and packages `dist/`, `server.js`, and `package.json` for Azure Web App (`ax-frontend`) with startup command `node server.js`.

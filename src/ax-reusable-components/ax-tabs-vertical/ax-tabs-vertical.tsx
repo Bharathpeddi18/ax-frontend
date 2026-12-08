@@ -1,5 +1,3 @@
-'use client';
-
 import { ReactNode, useState, useEffect } from 'react';
 
 // region Interfaces

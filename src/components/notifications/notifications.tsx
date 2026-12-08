@@ -1,5 +1,3 @@
-'use client';
-
 import { useState } from 'react';
 import Icon from '@/assets/icons';
 import AXPopover from '@/ax-reusable-components/ax-popover/ax-popover';

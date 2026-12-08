@@ -1,9 +1,7 @@
-'use client';
-
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import { ROUTERS_PATHS } from '../../../global-config';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 
 export enum CALENDAR_CATEGORIES {
     general = 'general',
@@ -100,7 +98,7 @@ const getDate = (date: string) => {
 };
 
 export const CardCalendar = () => {
-    const router = useRouter();
+    const navigate = useNavigate();
     const events = calendarEvents.slice(0, 3);
 
     const categories = [
@@ -126,7 +124,7 @@ export const CardCalendar = () => {
                             propsLabel="View All"
                             propsSize="sm"
                             className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-                            onClick={() => router.push(ROUTERS_PATHS.calendar)}
+                            onClick={() => navigate(ROUTERS_PATHS.calendar)}
                         />
                     </div>
                 </div>

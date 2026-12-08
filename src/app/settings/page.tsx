@@ -1,4 +1,3 @@
-'use client';
 import './settings.css'
 
 import AXTabsHorizontal from '@/ax-reusable-components/ax-tabs-horizontal/ax-tabs-horizontal';

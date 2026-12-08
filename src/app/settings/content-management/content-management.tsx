@@ -1,5 +1,3 @@
-'use client';
-
 import { AXTabsVertical } from '../../../ax-reusable-components/ax-tabs-vertical/ax-tabs-vertical';
 
 import Announcements from './announcements/announcements';

@@ -1,9 +1,7 @@
-'use client';
-
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import Icon from '@/assets/icons';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { ROUTERS_PATHS } from '../../../global-config';
 
 const pointsOfContact = [
@@ -52,7 +50,7 @@ const pointsOfContact = [
 ];
 
 export const CardPointsOfContact = () => {
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const contacts = pointsOfContact
     .filter((contact) => contact.isActive)
@@ -77,7 +75,7 @@ export const CardPointsOfContact = () => {
               propsLabel="View All"
               propsSize="sm"
               className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-              onClick={() => router.push(ROUTERS_PATHS.pointOfContacts)}
+              onClick={() => navigate(ROUTERS_PATHS.pointOfContacts)}
             />
           </div>
         </div>

@@ -1,6 +1,4 @@
-'use client';
-
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import Icon from '@/assets/icons';
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
@@ -12,12 +10,11 @@ import AxSnackbar from '@/ax-reusable-components/ax-snackbar/ax-snackbar';
 import { PopoverContext } from '@/contexts/popover-context';
 
 // region Constants
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_API_URL;
+const BACKEND_URL = import.meta.env.BACKEND_API_URL;
 
 if (!BACKEND_URL) {
   throw new Error(
-    'NEXT_PUBLIC_BACKEND_API_URL is missing from production build'
+    'BACKEND_API_URL is missing from production build'
   );
 }
 

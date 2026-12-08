@@ -1,5 +1,3 @@
-'use client';
-
 import { CSSProperties, InputHTMLAttributes, JSX } from 'react';
 import './ax-input-text.css';
 import AXInputLabel from '../ax-input-label/ax-input-label';

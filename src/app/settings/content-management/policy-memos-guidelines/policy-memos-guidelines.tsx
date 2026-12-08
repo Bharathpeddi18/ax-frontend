@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import Icon from '@/assets/icons';

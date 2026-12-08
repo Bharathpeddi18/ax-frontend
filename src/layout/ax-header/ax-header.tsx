@@ -1,5 +1,3 @@
-'use client';
-
 import Notifications from "@/components/notifications/notifications";
 
 // region Main Component

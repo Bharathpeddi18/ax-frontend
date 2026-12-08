@@ -1,5 +1,3 @@
-"use client"
-
 import { createContext, Dispatch, SetStateAction, useState } from "react";
 
 interface I_userDetails {

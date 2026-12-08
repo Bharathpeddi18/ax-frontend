@@ -1,5 +1,3 @@
-'use client';
-
 import Icon from '@/assets/icons';
 import AXPageHeader from '@/ax-reusable-components/ax-page-header/ax-page-header';
 import Kpis from './kpis/kpis';

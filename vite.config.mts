@@ -9,7 +9,7 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, 'src'),
     },
   },
-  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
+  envPrefix: 'BACKEND_',
   server: {
     port: 3000,
   },

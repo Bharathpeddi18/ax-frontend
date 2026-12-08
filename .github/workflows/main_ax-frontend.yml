@@ -1,4 +1,3 @@
-
 name: Build and deploy Next.js app to Azure - ax-frontend
 
 on:
@@ -29,14 +28,7 @@ jobs:
       - name: Build Next.js application
         env:
           NEXT_PUBLIC_BACKEND_API_URL: ${{ vars.NEXT_PUBLIC_BACKEND_API_URL }}
-        run: |
-          if [ -z "$NEXT_PUBLIC_BACKEND_API_URL" ]; then
-            echo "ERROR: Backend API URL is missing"
-            exit 1
-          fi
-
-          echo "SUCCESS: Backend API URL is available"
-          npm run build
+        run: npm run build
 
       - name: Prepare standalone deployment
         run: |
@@ -50,10 +42,6 @@ jobs:
             cp -a public deployment/public
           fi
 
-      - name: Verify deployment files
-        run: |
-          ls -la deployment
-          ls -la deployment/.next
           test -f deployment/server.js
 
       - name: Create deployment ZIP

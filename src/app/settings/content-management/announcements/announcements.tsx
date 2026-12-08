@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useContext, useEffect, useMemo, useState } from 'react';
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import AddOrEdit from './add-or-edit';
@@ -10,9 +10,11 @@ import { SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
 import { formatDateToString } from '@/global-functions';
 import { deleteAnnouncements, fetchAllAnnouncements } from './services';
 import { I_Announcement } from './types';
+import { userContext } from '@/contexts/user-context';
 
 // region Main Component
 export default function Announcements() {
+  const {userData} = useContext(userContext)
 
   // State
   const [announcements, setAnnouncements] = useState<I_Announcement[]>([]);
@@ -108,7 +110,11 @@ export default function Announcements() {
                     <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
                       <span className="ax-font-semibold">Expiry Date:</span> {formatDateToString(ann.expiry_date, 'datetime')}
                     </div>
+                    <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
+                      <span className="ax-font-semibold">Modified by:</span>{userData?.first_name} | {formatDateToString(ann.modified_at, 'datetime')}
+                    </div>
                   </div>
+                  
                 }
                 propsFooter={
                   <div className="ax-flex ax-items-center ax-gap-2 ax-justify-end ax-w-full">

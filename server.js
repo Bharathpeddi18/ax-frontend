@@ -21,23 +21,35 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
 };
 
-function sendFile(res, filePath) {
+function sendFile(req, res, filePath) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  const cacheControl =
-    ext === '.html'
-      ? 'no-cache, no-store, must-revalidate'
-      : 'public, max-age=31536000, immutable';
+  const relPath = path.relative(DIST_DIR, filePath).replace(/\\/g, '/');
+  const isHashedAsset = relPath.startsWith('assets/');
+  const cacheControl = isHashedAsset
+    ? 'public, max-age=31536000, immutable'
+    : 'no-cache, no-store, must-revalidate';
 
   res.writeHead(200, {
     'Content-Type': contentType,
     'Cache-Control': cacheControl,
   });
+
+  if (req.method === 'HEAD') {
+    return res.end();
+  }
+
   fs.createReadStream(filePath).pipe(res);
 }
 
 const server = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
+  let urlPath = '/';
+  try {
+    urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+  } catch {
+    urlPath = '/';
+  }
+
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
   const candidate = path.join(DIST_DIR, safePath);
 
@@ -46,12 +58,12 @@ const server = http.createServer((req, res) => {
     fs.existsSync(candidate) &&
     fs.statSync(candidate).isFile()
   ) {
-    return sendFile(res, candidate);
+    return sendFile(req, res, candidate);
   }
 
-  return sendFile(res, INDEX_FILE);
+  return sendFile(req, res, INDEX_FILE);
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`Server listening on port ${PORT}`);
 });

@@ -1,5 +1,3 @@
-'use client';
-
 // region Main Component
 export const Footer = () => {
   return (

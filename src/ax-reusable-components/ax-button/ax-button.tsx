@@ -1,5 +1,3 @@
-'use client';
-
 import { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';

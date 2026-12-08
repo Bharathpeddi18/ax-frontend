@@ -1,5 +1,3 @@
-'use client';
-
 import './ax-input-label.css';
 import React, { CSSProperties, ReactNode } from 'react';
 import { Icon, IconName } from '@/assets/icons';

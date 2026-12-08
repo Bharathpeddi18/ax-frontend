@@ -1,4 +1,3 @@
-'use client';
 import './login.css'
 
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';

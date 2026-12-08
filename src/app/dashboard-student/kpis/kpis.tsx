@@ -1,5 +1,3 @@
-'use client';
-
 import Icon from '@/assets/icons';
 
 export interface KpiItem {

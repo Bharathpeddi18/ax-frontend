@@ -1,5 +1,3 @@
-'use client';
-
 import { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 
 // region Types

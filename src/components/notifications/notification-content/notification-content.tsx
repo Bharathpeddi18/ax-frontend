@@ -1,5 +1,3 @@
-'use client';
-
 import { useMemo } from 'react';
 import Icon from '@/assets/icons';
 import AXTabsHorizontal from '@/ax-reusable-components/ax-tabs-horizontal/ax-tabs-horizontal';

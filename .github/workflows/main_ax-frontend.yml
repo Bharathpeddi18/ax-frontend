@@ -27,9 +27,9 @@ jobs:
 
       - name: Build React application
         env:
-          NEXT_PUBLIC_BACKEND_API_URL: ${{ vars.NEXT_PUBLIC_BACKEND_API_URL }}
+          BACKEND_API_URL: ${{ vars.BACKEND_API_URL }}
         run: |
-          if [ -z "$NEXT_PUBLIC_BACKEND_API_URL" ]; then
+          if [ -z "$BACKEND_API_URL" ]; then
             echo "ERROR: Backend API URL is missing"
             exit 1
           fi

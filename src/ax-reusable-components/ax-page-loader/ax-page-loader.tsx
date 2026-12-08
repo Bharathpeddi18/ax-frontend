@@ -1,5 +1,3 @@
-'use client';
-
 import './ax-page-loader.css';
 
 export const AXPageLoader = () => {

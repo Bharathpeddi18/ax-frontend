@@ -1,5 +1,3 @@
-'use client';
-
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXInputSelect from '@/ax-reusable-components/ax-input/ax-input-select/ax-input-select';
 import { InputSelectOption } from '@/ax-reusable-components/ax-input/ax-input-select/ax-input-select';

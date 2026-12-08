@@ -1,4 +1,4 @@
-const BACKEND_URL = import.meta.env.VITE_BACKEND_API_URL ?? import.meta.env.NEXT_PUBLIC_BACKEND_API_URL
+const BACKEND_URL = import.meta.env.BACKEND_API_URL;
 
 export const apiFetch = async (endpoint: string, options: RequestInit) => {
     const url = `${BACKEND_URL}${endpoint}`

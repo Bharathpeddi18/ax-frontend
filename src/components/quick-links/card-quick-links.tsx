@@ -1,5 +1,3 @@
-'use client';
-
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import { useNavigate } from 'react-router-dom';

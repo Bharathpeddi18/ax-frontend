@@ -44,7 +44,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## Project Structure
 
 - `index.html` — Root HTML entry point
-- `src/main.tsx` — React DOM entry with `BrowserRouter`
+- `src/index.tsx` — React DOM entry with `BrowserRouter`
 - `src/App.tsx` — Application layout shell and route definitions
 - `src/app/` — Feature pages (`dashboard-student`, `create-student`, `list-student`, `settings`)
 - `src/components/` — Reusable UI feature components (`login`, `notifications`, dashboard cards)

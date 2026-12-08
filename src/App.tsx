@@ -13,6 +13,7 @@ import DashboardStudentPage from './app/dashboard-student/page';
 import CreateStudentPage from './app/create-student/page';
 import StudentSubmissionsPage from './app/list-student/page';
 import SettingsPage from './app/settings/page';
+import Chat from './ai/chat/chat';
 
 export function App() {
   return (
@@ -34,6 +35,7 @@ export function App() {
             </Routes>
           </PageWrapper>
           <Footer />
+          <Chat />
         </div>
       </UserContextProvider>
     </>

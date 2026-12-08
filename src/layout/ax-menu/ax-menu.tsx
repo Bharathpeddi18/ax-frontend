@@ -33,7 +33,7 @@ export const Menu: React.FC<MenuProps> = ({
     >
       {/* Menu Header */}
       <div className="ax-menu-header ax-relative ax-px-4 ax-py-2 ax-border-b ax-border-gray-500 ax-flex ax-items-center">
-        <Link href="/" className="ax-flex ax-align-items-center ax-gap-2" title="AstraX - Student Management Portal">
+        <Link href="/" prefetch={false} className="ax-flex ax-align-items-center ax-gap-2" title="AstraX - Student Management Portal">
           <img
             src={ApplicationLogo.src}
             alt="AstraX Logo"
@@ -65,6 +65,7 @@ export const Menu: React.FC<MenuProps> = ({
             <li key={item.path} className={`ax-menu-item ${isActive ? 'ax-menu-item-active' : ''}`}>
               <Link
                 href={item.path}
+                prefetch={false}
                 tabIndex={0}
                 aria-label={item.label}
                 className={`ax-menu-link ${isActive ? 'ax-menu-link-active' : ''}`}

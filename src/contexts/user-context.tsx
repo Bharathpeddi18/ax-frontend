@@ -20,7 +20,7 @@ interface I_userDetails {
 
 interface UserContextValue {
     userData: I_userDetails | null;
-    setUserData: Dispatch<SetStateAction<''>>;
+    setUserData: Dispatch<SetStateAction<I_userDetails | null>>;
 }
 
 export const userContext = createContext<UserContextValue>({

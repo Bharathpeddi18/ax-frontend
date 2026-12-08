@@ -54,7 +54,7 @@ export const Login = () => {
       setUserData(userDetails)
       console.log('Login successful: ')
       console.log(userDetails)
-      router.push(ROUTERS_PATHS.dashboardStudent)
+      // router.push(ROUTERS_PATHS.dashboardStudent)
     } catch (error) {
       console.error('Login failed:', error);
     } finally {

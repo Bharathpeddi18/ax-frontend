@@ -2,7 +2,7 @@
 
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { ROUTERS_PATHS } from '../../../global-config';
 
 const knowledgeArticles = [
@@ -19,7 +19,7 @@ const formatTime = (d: string) =>
   new Date(d).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
 export const CardKnowledgeArticles = () => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const articles = knowledgeArticles.filter((a) => !a.isArchived).slice(0, 3);
 
   return (
@@ -37,7 +37,7 @@ export const CardKnowledgeArticles = () => {
               propsLabel="View All"
               propsSize="sm"
               className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-              onClick={() => router.push(ROUTERS_PATHS.knowledgeArticles)}
+              onClick={() => navigate(ROUTERS_PATHS.knowledgeArticles)}
             />
           </div>
         </div>

@@ -1,6 +1,6 @@
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL
+const BACKEND_URL = import.meta.env.VITE_BACKEND_API_URL ?? import.meta.env.NEXT_PUBLIC_BACKEND_API_URL
 
-export const apiFetch = async (endpoint:string, options: RequestInit) => {
+export const apiFetch = async (endpoint: string, options: RequestInit) => {
     const url = `${BACKEND_URL}${endpoint}`
 
     let response = await fetch(url, {
@@ -8,13 +8,13 @@ export const apiFetch = async (endpoint:string, options: RequestInit) => {
         credentials: 'include'
     })
 
-    if(response.status === 401){
+    if (response.status === 401) {
         const urlRegenAcToken = `${BACKEND_URL}/auth/token-access-regenerate`
 
-        const resRegenAcToken = await fetch(urlRegenAcToken,{
-                method: 'POST',
-                credentials: 'include'
-            }
+        const resRegenAcToken = await fetch(urlRegenAcToken, {
+            method: 'POST',
+            credentials: 'include'
+        }
         ).then(res => res.json())
 
         if (!resRegenAcToken.success) {

@@ -8,7 +8,7 @@ import AXInputPassword from '@/ax-reusable-components/ax-input/ax-input-password
 import { useContext, useState } from 'react';
 import bgLogin from '@/assets/images/bg-login.png';
 import ApplicationLogo from '../../assets/images/application-logo.png';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { serviceUserLogin } from './service';
 import { I_LoginForm } from './types';
 import { ROUTERS_PATHS } from '../../../global-config';
@@ -16,7 +16,7 @@ import { userContext } from '@/contexts/user-context';
 
 export const Login = () => {
   const {setUserData} = useContext(userContext)
-  const router = useRouter()
+  const navigate = useNavigate()
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<I_LoginForm>({
     mobileNumber: '',
@@ -54,7 +54,7 @@ export const Login = () => {
       setUserData(userDetails)
       console.log('Login successful: ')
       console.log(userDetails)
-      // router.push(ROUTERS_PATHS.dashboardStudent)
+      navigate(ROUTERS_PATHS.dashboardStudent)
     } catch (error) {
       console.error('Login failed:', error);
     } finally {
@@ -66,7 +66,7 @@ export const Login = () => {
     <main
       className="ax-h-screen ax-w-screen ax-flex ax-items-center ax-justify-center ax-p-4"
       style={{
-        backgroundImage: `url(${bgLogin.src})`,
+        backgroundImage: `url(${bgLogin})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -82,7 +82,7 @@ export const Login = () => {
             <>
               <div className="ax-flex ax-flex-col ax-gap-1 ax-items-center">
                 <img
-                  src={ApplicationLogo.src}
+                  src={ApplicationLogo}
                   alt="AstraX Logo"
                   width={60}
                   height={60}

@@ -19,7 +19,7 @@ interface Submission {
 // endregion
 
 // region Constants
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_API_URL;
+const BACKEND_URL = import.meta.env.VITE_BACKEND_API_URL ?? import.meta.env.NEXT_PUBLIC_BACKEND_API_URL;
 
 // region Main Component
 export default function StudentSubmissionsPage() {

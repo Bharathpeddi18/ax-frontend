@@ -13,7 +13,7 @@ import { PopoverContext } from '@/contexts/popover-context';
 
 // region Constants
 const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_API_URL;
+  import.meta.env.VITE_BACKEND_API_URL ?? import.meta.env.NEXT_PUBLIC_BACKEND_API_URL;
 
 if (!BACKEND_URL) {
   throw new Error(

@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { Link, useLocation } from 'react-router-dom';
 import { MenuItem, menusConfig } from './ax-menu-config';
 import ApplicationLogo from '../../assets/images/application-logo.png';
 import { Icon } from '@/assets/icons';
@@ -19,7 +18,7 @@ export const Menu: React.FC<MenuProps> = ({
   items = menusConfig,
   className = '',
 }) => {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [isCollapsed, setIsCollapsed] = useState(true);
 
   const handleToggle = () => {
@@ -33,9 +32,9 @@ export const Menu: React.FC<MenuProps> = ({
     >
       {/* Menu Header */}
       <div className="ax-menu-header ax-relative ax-px-4 ax-py-2 ax-border-b ax-border-gray-500 ax-flex ax-items-center">
-        <Link href="/" prefetch={false} className="ax-flex ax-align-items-center ax-gap-2" title="AstraX - Student Management Portal">
+        <Link to="/" className="ax-flex ax-align-items-center ax-gap-2" title="AstraX - Student Management Portal">
           <img
-            src={ApplicationLogo.src}
+            src={ApplicationLogo}
             alt="AstraX Logo"
             width={42}
             height={42}
@@ -64,8 +63,7 @@ export const Menu: React.FC<MenuProps> = ({
           return (
             <li key={item.path} className={`ax-menu-item ${isActive ? 'ax-menu-item-active' : ''}`}>
               <Link
-                href={item.path}
-                prefetch={false}
+                to={item.path}
                 tabIndex={0}
                 aria-label={item.label}
                 className={`ax-menu-link ${isActive ? 'ax-menu-link-active' : ''}`}

@@ -1,11 +1,9 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
 import AXInputLabel from '../ax-input-label/ax-input-label';
 import './ax-input-rich-text.css';
-
-const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false });
 
 export interface InputRichTextProps {
   propsId?: string;

@@ -66,24 +66,18 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     async function handleSaveUpdate() {
         if(!validateForm()) return
 
-        const objectCreate: Omit<I_Announcement, 'id'> = {
+        const objectCreate: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'> = {
             title: formData.title,
             description: formData.description,
             expiry_date: formData.expiryDate,
             is_archived: formData.isArchived,
-            created_by: userData?.id ?? '',
-            created_at: new Date(),
-            modified_by: userData?.id ?? '',
-            modified_at: new Date()
         }
 
-        const objectUpdate: Omit<I_Announcement, 'id' | 'created_at' | 'created_by'> = {
+        const objectUpdate: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'> = {
             title: formData.title,
             description: formData.description,
             expiry_date: formData.expiryDate,
             is_archived: formData.isArchived,
-            modified_by: userData?.id ?? '',
-            modified_at: new Date()
         }
 
         if (propsViewMode === SETTINGS_ITEM_VIEW_MODE.create) {

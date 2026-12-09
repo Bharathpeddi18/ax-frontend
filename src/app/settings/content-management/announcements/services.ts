@@ -1,7 +1,7 @@
 import { apiFetch } from "@/services/api-fetch";
 import { I_Announcement } from "./types";
 
-export const createAnnouncement = async (data:Omit<I_Announcement, 'id'>) => {
+export const createAnnouncement = async (data:Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'>) => {
     const response:any = await apiFetch('/content-management/announcements',
         {
             method: 'POST',
@@ -21,8 +21,8 @@ export const createAnnouncement = async (data:Omit<I_Announcement, 'id'>) => {
     return responseJSON?.message
 }
 
-export const updateAnnouncement = async (announcementId:number, data: Omit<I_Announcement, 'id' | 'created_at' | 'created_by'>) => {
-    const response:any  = await apiFetch('/content-management/announcements/${announcementId}',
+export const updateAnnouncement = async (announcementId:number, data: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'>) => {
+    const response:any  = await apiFetch(`/content-management/announcements/${announcementId}`,
         {
             method: 'PUT',
             headers: {
@@ -42,7 +42,7 @@ export const updateAnnouncement = async (announcementId:number, data: Omit<I_Ann
 }
 
 export const deleteAnnouncements = async (id:number) => {
-    const response:any = await apiFetch('/content-management/announcements/${id}',
+    const response:any = await apiFetch(`/content-management/announcements/${id}`,
         {
             method: 'DELETE',
         }
@@ -58,7 +58,7 @@ export const deleteAnnouncements = async (id:number) => {
 }
 
 export const fetchOneAnnouncement = async (id:number) => {
-    const response:any = await apiFetch('/content-management/announcements/${id}',
+    const response:any = await apiFetch(`/content-management/announcements/${id}`,
         {
             method: 'GET',
         });

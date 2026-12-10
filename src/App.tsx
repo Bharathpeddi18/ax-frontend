@@ -11,44 +11,15 @@ import AXPageLoader from './ax-reusable-components/ax-page-loader/ax-page-loader
 import Login from './components/login/login';
 
 export function App() {
-  const { userData,setUserData } = useContext(userContext)
-  const { isLoadingG, setIsLoadingG } = useContext(pageLoaderGContext)
-
-  // region Me
-  useEffect(() => {
-    const fetchCurrentUser = async () => {
-      setIsLoadingG(true)
-      try{
-        const response = await apiFetch("/auth/me", { method: "GET" })
-        const responseJSON = await response.json()
-        if (!responseJSON?.success) {
-            setUserData(null);
-        } else {
-            setUserData(responseJSON.data);
-        }
-      }
-      catch(error: unknown){
-        console.log('Failed to fetch current user: ', error)
-        setUserData(null)
-      }
-      finally{
-        setIsLoadingG(false)
-      }
-    }
-    fetchCurrentUser();
-  }, []);
+  const { isLoadingG } = useContext(pageLoaderGContext)
 
   return (
     <>
-    <ServiceWorker />
+      <ServiceWorker />
       {isLoadingG ? <AXPageLoader/> : null}
-      {!userData ? <Login/> :
-        <>
-          <div className="ax-app-layout">
-            <AppRouter />
-          </div>
-        </>
-      }
+      <div className="ax-app-layout">
+        <AppRouter />
+      </div>
     </>
   );
 }

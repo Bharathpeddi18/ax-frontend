@@ -9,8 +9,53 @@ import Menu from './layout/ax-menu/ax-menu';
 import PageWrapper from './layout/ax-page-wrapper/ax-page-wrapper';
 import Chat from './ai/chat/chat';
 import AXPageNotFound from './ax-reusable-components/ax-page-not-found';
+import { useContext, useEffect } from "react";
+import { apiFetch } from "./services/api-fetch";
+import { pageLoaderGContext } from "./contexts/pageloader-g-context";
+import { userContext } from "./contexts/user-context";
+import Login from "./components/login/login";
 
 export const AppRouter = () => {
+    const { userData, setUserData } = useContext(userContext)
+    const { isLoadingG ,setIsLoadingG } = useContext(pageLoaderGContext)
+
+
+    // region Me
+    useEffect(() => {
+        const fetchCurrentUser = async () => {
+        setIsLoadingG(true)
+        try{
+            const response = await apiFetch("/auth/me", { method: "GET" })
+            const responseJSON = await response.json()
+            if (!responseJSON?.success) {
+                setUserData(null);
+            } else {
+                setUserData(responseJSON.data);
+            }
+        }
+        catch(error: unknown){
+            console.log('Failed to fetch current user: ', error)
+            setUserData(null)
+        }
+        finally{
+            setIsLoadingG(false)
+        }
+        }
+        fetchCurrentUser();
+    }, [])
+
+
+    if(!userData){
+        return(
+            <>
+            <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="*" element={<Navigate to='/login' replace/>} />
+            </Routes>
+            </>
+        )
+    }
+
     return(
         <>
             <Menu />
@@ -22,9 +67,11 @@ export const AppRouter = () => {
                 <Route path="/create-student" element={<CreateStudentPage />} />
                 <Route path="/list-student" element={<StudentSubmissionsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
-
+                
                 <Route path='/page-not-found' element={<AXPageNotFound />} />
+                
                 <Route path="*" element={<Navigate to="/page-not-found" replace />} />
+                <Route path="/login" element={<Navigate to="/" replace />} />
             </Routes>
             </PageWrapper>
             <Footer />

@@ -73,7 +73,7 @@ export const Login = () => {
     >
       <div className="ax-w-full ax-max-w-md">
         <AXCard
-          propsClassName="ax-bg-white"
+          propsClassName="ax-bg-glass"
           propsSize="lg"
           propsHeaderClassName="ax-pb-0 ax-border-0"
           propsBodyClassName='ax-login-h'

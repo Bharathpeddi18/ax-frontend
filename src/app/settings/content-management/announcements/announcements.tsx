@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useMemo, useState } from 'react';
+import React, { useContext, useMemo, useState } from 'react';
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import AddOrEdit from './add-or-edit';
@@ -7,47 +7,60 @@ import AddOrEdit from './add-or-edit';
 
 import Icon from '@/assets/icons';
 import { SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
-import { formatDateToString } from '@/global-functions';
+import { formatDateToString } from '@/global';
 import { deleteAnnouncements, fetchAllAnnouncements } from './services';
 import { I_Announcement } from './types';
 import { userContext } from '@/contexts/user-context';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import AXPageLoader from '@/ax-reusable-components/ax-page-loader/ax-page-loader';
 
 // region Main Component
 export default function Announcements() {
   const {userData} = useContext(userContext)
 
+  // region tanstack
+  const queryClient = useQueryClient()
+  const {data: announcementAllData, isLoading, isFetching} = useQuery({
+    queryKey: ['announcements'],
+    queryFn: fetchAllAnnouncements,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+    refetchOnMount: true,
+    retry: 1
+  })
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => deleteAnnouncements(id),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({queryKey: ['announcements']})
+    },
+    onError: (error) => {
+      console.log('Unable to delete announcement:')
+      console.log(error.message)
+    }
+  })
+
   // State
-  const [announcements, setAnnouncements] = useState<I_Announcement[]>([]);
   const [viewMode, setViewMode] = useState<SETTINGS_ITEM_VIEW_MODE>(SETTINGS_ITEM_VIEW_MODE.read);
-  const [editItemId, setEditItemId] = useState<number | null>(null);
+  const [editItemId, setEditItemId] = useState<string | null>(null);
 
-  // region UseEffects
-  useEffect(() => {
-    fetchAnnouncements()
-  }, []);
-
-  // region serverCalls
   const filteredAnnouncements: I_Announcement[] = useMemo(() => {
-    if (announcements.length > 0) {
-      return announcements.filter((item: I_Announcement) => item.id)
+    if (announcementAllData && announcementAllData.length > 0) {
+      return announcementAllData.filter((item: I_Announcement) => item.id)
     }
     else {
       return []
     }
-  }, [announcements])
-
-  // Functions
-  const fetchAnnouncements = async () => {
-    const announcements = await fetchAllAnnouncements()
-    setAnnouncements(announcements);
-  }
+  }, [announcementAllData])
 
   function handleAddClick() {
     setEditItemId(null);
     setViewMode(SETTINGS_ITEM_VIEW_MODE.create);
   };
 
-  function handleEditClick(id: number) {
+  function handleEditClick(id: string) {
     setEditItemId(id);
     setViewMode(SETTINGS_ITEM_VIEW_MODE.update);
   };
@@ -57,15 +70,16 @@ export default function Announcements() {
     setEditItemId(null);
   }
 
-  async function handleDelete(id: number) {
-    await deleteAnnouncements(id)
-    fetchAnnouncements()
+  function handleDelete(id: string) {
+    deleteMutation.mutate(id)
     setEditItemId(null);
     setViewMode(SETTINGS_ITEM_VIEW_MODE.read);
   };
 
   return (
-    <div className="ax-flex ax-flex-col ax-gap-3">
+    <>
+    {(isFetching || isLoading) && <AXPageLoader/>}
+      <div className="ax-flex ax-flex-col ax-gap-3">
       {/* Header section */}
       <div className="ax-flex ax-items-center ax-justify-between">
         <h3 className="ax-text-lg ax-font-semibold ax-text-primary ax-m-0">Announcements</h3>
@@ -80,17 +94,13 @@ export default function Announcements() {
 
       {/* Conditionally render Add form at the top */}
       {viewMode === SETTINGS_ITEM_VIEW_MODE.create && (
-        <AddOrEdit propsViewMode={viewMode} propsHandleCancel={handleCancel} propsFetchAnnouncements={fetchAnnouncements} />
+        <AddOrEdit propsViewMode={viewMode} propsHandleCancel={handleCancel} />
       )}
 
       {/* Main Content Area / List View */}
       <div className="ax-flex ax-flex-col ax-gap-4">
-        {filteredAnnouncements.length === 0 ? (
-          <div className="ax-text-gray-500 ax-py-8 ax-text-center ax-bg-gray-50 ax-rounded-xl">
-            No active announcements found.
-          </div>
-        ) : (
-          filteredAnnouncements.map((ann) => (
+        {filteredAnnouncements.length>0 ? (
+          filteredAnnouncements.map((ann:I_Announcement) => (
             <React.Fragment key={ann.id}>
               {/* Display Card */}
               <AXCard
@@ -138,13 +148,18 @@ export default function Announcements() {
               {/* Conditionally render Edit form immediately below the card */}
               {viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === ann.id && (
                 <div className="ax-pl-6 ax-border-l-2 ax-border-primary ax-ml-4 ax-my-2">
-                  <AddOrEdit propsViewMode={viewMode} propsItemData={ann} propsHandleCancel={handleCancel} propsFetchAnnouncements={fetchAnnouncements} />
+                  <AddOrEdit propsViewMode={viewMode} propsItemData={ann} propsHandleCancel={handleCancel}/>
                 </div>
               )}
             </React.Fragment>
           ))
+        ) : (
+          <div className="ax-text-gray-500 ax-py-8 ax-text-center ax-bg-gray-50 ax-rounded-xl">
+            No active announcements found.
+          </div>
         )}
       </div>
     </div>
+    </>
   );
 }

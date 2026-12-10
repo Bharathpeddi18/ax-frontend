@@ -29,22 +29,6 @@ export const userContext = createContext<UserContextValue>({
 
 export const UserContextProvider = ({ children }: { children: React.ReactNode }) => {
     const [userData, setUserData] = useState<any>(null)
-
-    useEffect(() => {
-        const fetchCurrentUser = async () => {
-            const response = await apiFetch("/auth/me", { method: "GET" })
-            const responseJSON = await response.json()
-
-            if (!responseJSON?.success) {
-                setUserData(null);
-            } else {
-                setUserData(responseJSON.data);
-            }
-        }
-
-        fetchCurrentUser();
-    }, []);
-
     return (
         <userContext.Provider value={{ userData, setUserData }}>
             {children}

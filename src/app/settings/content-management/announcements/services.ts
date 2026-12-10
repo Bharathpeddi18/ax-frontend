@@ -15,13 +15,13 @@ export const createAnnouncement = async (data:Omit<I_Announcement, 'id' | 'creat
     const responseJSON = await response.json()
 
     if (!response.ok) {
-        throw new Error(responseJSON?.message);
+        console.log(responseJSON?.message);
     }
 
     return responseJSON?.message
 }
 
-export const updateAnnouncement = async (announcementId:number, data: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'>) => {
+export const updateAnnouncement = async (announcementId:string, data: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'>) => {
     const response:any  = await apiFetch(`/content-management/announcements/${announcementId}`,
         {
             method: 'PUT',
@@ -41,7 +41,7 @@ export const updateAnnouncement = async (announcementId:number, data: Omit<I_Ann
     return responseJSON?.message
 }
 
-export const deleteAnnouncements = async (id:number) => {
+export const deleteAnnouncements = async (id:string) => {
     const response:any = await apiFetch(`/content-management/announcements/${id}`,
         {
             method: 'DELETE',

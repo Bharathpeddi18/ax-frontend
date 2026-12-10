@@ -33,10 +33,10 @@ export function AXTabsVertical({
   propsContentClassName = '',
   propsOnChange,
 }: TabsVerticalProps) {
+  
   const [activeTab, setActiveTab] = useState(propsDefaultTab ?? propsTabs[0]?.id);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 1024);
 
-  // region Responsive Handler
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 1024);
     handleResize(); // Init on mount

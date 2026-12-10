@@ -1,4 +1,4 @@
-import { useState, useEffect, Dispatch, SetStateAction, useContext } from 'react';
+import { useState } from 'react';
 
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
@@ -8,40 +8,64 @@ import AXInputDate from '@/ax-reusable-components/ax-input/ax-input-date/ax-inpu
 import AXInputSelect from '@/ax-reusable-components/ax-input/ax-input-select/ax-input-select';
 import AxModalPopover from '@/ax-reusable-components/ax-modal-popover/ax-modal-popover';
 import { SELECT_DROPDOWN_YES_NO_OPTIONS, SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
-import { formatDateToString, formatStringToDate } from '@/global-functions';
+import { formatDateToString, formatStringToDate } from '@/global';
 import { createAnnouncement, updateAnnouncement } from './services';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { I_Announcement } from './types';
-import { userContext } from '@/contexts/user-context';
 
 interface AddOrEditProps {
     propsItemData?: any
     propsViewMode: string
     propsHandleCancel: any
-    propsFetchAnnouncements: any
 }
 
 interface I_AnnouncementForm {
     title: string
     description: string
-    expiryDate: Date
-    isArchived: boolean
+    expiry_date: Date
+    is_archived: boolean
 }
 
-export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCancel, propsFetchAnnouncements }: AddOrEditProps) {
-    const {userData} = useContext(userContext);
+export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCancel }: AddOrEditProps) {
+
+    // region tanStack
+    const queryClient  = useQueryClient()
+    const mutationCreate = useMutation({
+        mutationFn: ({data}:{data: I_AnnouncementForm})=> createAnnouncement(data),
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({queryKey: ['announcements']})
+            propsHandleCancel()
+        },
+        onError: (error) => {
+            console.log('Unable to create announcement:')
+            console.log(error.message)
+        }
+    })
+
+    const mutationUpdate = useMutation({
+        mutationFn: ({id,data}:{id:string,data: I_AnnouncementForm})=> updateAnnouncement(id, data),
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({queryKey: ['announcements']})
+            propsHandleCancel()
+        },
+        onError: (error) => {
+            console.log('Unable to update announcement:')
+            console.log(error.message)
+        }
+    })
 
     const [formData, setFormData] = useState<I_AnnouncementForm>({
         title: propsItemData ? propsItemData.title : '',
         description: propsItemData ? propsItemData.description : '',
-        expiryDate: propsItemData ? propsItemData.expiry_date : new Date(),
-        isArchived: propsItemData ? propsItemData.is_archived : false
+        expiry_date: propsItemData ? new Date(propsItemData.expiry_date) : new Date(),
+        is_archived: propsItemData ? propsItemData.is_archived : false
     })
 
     const [formErrorData, setFormErrorData] = useState({
         title: false,
         description: false,
-        expiryDate: false,
-        isArchived: false
+        expiry_date: false,
+        is_archived: false
     })
 
     function validateForm(){
@@ -55,8 +79,8 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
             setFormErrorData(prev => ({...prev,description: true}))
             returnValidation = false
         }
-        if(formData.expiryDate < new Date()){
-            setFormErrorData(prev => ({...prev,expiryDate: true}))
+        if(new Date(formData.expiry_date).getTime() < (new Date().setHours(0, 0, 0, 0))){
+            setFormErrorData(prev => ({...prev,expiry_date: true}))
             returnValidation = false
         }
 
@@ -66,28 +90,19 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     async function handleSaveUpdate() {
         if(!validateForm()) return
 
-        const objectCreate: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'> = {
+        const object: I_AnnouncementForm = {
             title: formData.title,
             description: formData.description,
-            expiry_date: formData.expiryDate,
-            is_archived: formData.isArchived,
-        }
-
-        const objectUpdate: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'> = {
-            title: formData.title,
-            description: formData.description,
-            expiry_date: formData.expiryDate,
-            is_archived: formData.isArchived,
+            expiry_date: formData.expiry_date,
+            is_archived: formData.is_archived,
         }
 
         if (propsViewMode === SETTINGS_ITEM_VIEW_MODE.create) {
-            await createAnnouncement(objectCreate)
+            mutationCreate.mutate({data: object})
         }
         if (propsViewMode === SETTINGS_ITEM_VIEW_MODE.update) {
-            await updateAnnouncement(propsItemData.id, objectUpdate)
+            mutationUpdate.mutate({id: propsItemData.id, data: object})
         }
-        propsHandleCancel()
-        await propsFetchAnnouncements()
     }
 
     return (
@@ -135,10 +150,10 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                                     propsId="expiryDate"
                                     propsLabel="Expiry Date"
                                     propsMandatory
-                                    propsValue={formatDateToString(formData.expiryDate, 'input')}
+                                    propsValue={formatDateToString(formData.expiry_date, 'input')}
                                     propsMinDate={formatDateToString(new Date(), 'input')}
                                     propsOnChange={(e) => setFormData(prev => ({ ...prev, expiryDate: formatStringToDate(e.target.value) }))}
-                                    propsHasError={formErrorData.expiryDate}
+                                    propsHasError={formErrorData.expiry_date}
                                 />
                             </div>
 
@@ -146,7 +161,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                                 <AXInputSelect
                                     propsLabel="Is Archived"
                                     propsOptions={SELECT_DROPDOWN_YES_NO_OPTIONS}
-                                    propsValue={formData.isArchived ? SELECT_YES_NO_OPTIONS.Yes : SELECT_YES_NO_OPTIONS.No}
+                                    propsValue={formData.is_archived ? SELECT_YES_NO_OPTIONS.Yes : SELECT_YES_NO_OPTIONS.No}
                                     propsOnChange={(v) => setFormData(prev => ({ ...prev, isArchived: v === SELECT_YES_NO_OPTIONS.Yes ? true : false }))}
                                 />
                             </div>

@@ -1,7 +1,7 @@
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
+import { ROUTER_PATHS } from '@/constants/routes';
 import { useNavigate } from 'react-router-dom';
-import { ROUTERS_PATHS } from '../../../global-config';
 
 const knowledgeArticles = [
   { id: 1, title: 'Student Attendance Guidelines', description: '<p>Student attendance should be recorded accurately during every morning and afternoon session. Teachers should verify attendance before completing the session and ensure students on approved leave are properly marked. Any incorrect attendance information should be reported and corrected through the appropriate school administration process.</p>', updatedBy: 'Harsha', updatedAt: '2026-10-03T10:30:00', isArchived: false },
@@ -35,7 +35,7 @@ export const CardKnowledgeArticles = () => {
               propsLabel="View All"
               propsSize="sm"
               className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-              onClick={() => navigate(ROUTERS_PATHS.knowledgeArticles)}
+              onClick={() => navigate(ROUTER_PATHS.KNOWLEDGE_ARTICLES)}
             />
           </div>
         </div>

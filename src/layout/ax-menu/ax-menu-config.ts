@@ -1,4 +1,5 @@
-import { ROUTERS_PATHS, USER_ROLES } from "@/../global-config";
+import { USER_ROLES } from "@/../global-config";
+import { ROUTER_PATHS } from "@/constants/routes";
 
 export type UserRole = (typeof USER_ROLES)[number];
 
@@ -14,29 +15,29 @@ export const menusConfig: MenuItem[] = [
   // {
   //   label: 'Home',
   //   icon: 'house',
-  //   path: ROUTERS_PATHS.homeStudent,
-  //   activePath: [ROUTERS_PATHS.homeStudent],
+  //   path: ROUTER_PATHS.DASHBOARD_STUDENT,
+  //   activePath: [ROUTER_PATHS.DASHBOARD_STUDENT],
   //   roles: ['student'],
   // },
   {
     label: 'Dashboard',
     icon: 'grid',
-    path: ROUTERS_PATHS.dashboardStudent,
-    activePath: [ROUTERS_PATHS.dashboardStudent],
+    path: ROUTER_PATHS.DASHBOARD_STUDENT,
+    activePath: [ROUTER_PATHS.DASHBOARD_STUDENT],
     roles: ['owner'],
   },
   {
     label: 'Create Student',
     icon: 'person-plus',
-    path: ROUTERS_PATHS.createStudent,
-    activePath: [ROUTERS_PATHS.createStudent],
+    path: ROUTER_PATHS.CREATE_STUDENT,
+    activePath: [ROUTER_PATHS.CREATE_STUDENT],
     roles: ['owner'],
   },
   {
     label: 'Students',
     icon: 'people',
-    path: ROUTERS_PATHS.listStudent,
-    activePath: [ROUTERS_PATHS.listStudent, ROUTERS_PATHS.detailsStudent],
+    path: ROUTER_PATHS.LIST_STUDENT,
+    activePath: [ROUTER_PATHS.LIST_STUDENT, ROUTER_PATHS.DETAILS_STUDENT],
     roles: ['owner'],
   },
   {
@@ -52,43 +53,43 @@ export const menusConfig: MenuItem[] = [
   {
     label: 'Announcements',
     icon: 'megaphone',
-    path: ROUTERS_PATHS.announcements,
-    activePath: [ROUTERS_PATHS.announcements],
+    path: ROUTER_PATHS.ANNOUNCEMENTS,
+    activePath: [ROUTER_PATHS.ANNOUNCEMENTS],
     roles: ['owner', 'student'],
   },
   {
     label: 'Calendar',
     icon: 'calendar-event',
-    path: ROUTERS_PATHS.calendar,
-    activePath: [ROUTERS_PATHS.calendar],
+    path: ROUTER_PATHS.CALENDAR,
+    activePath: [ROUTER_PATHS.CALENDAR],
     roles: ['owner', 'student'],
   },
   {
     label: 'Knowledge Articles',
     icon: 'book',
-    path: ROUTERS_PATHS.knowledgeArticles,
-    activePath: [ROUTERS_PATHS.knowledgeArticles],
+    path: ROUTER_PATHS.KNOWLEDGE_ARTICLES,
+    activePath: [ROUTER_PATHS.KNOWLEDGE_ARTICLES],
     roles: ['owner', 'student'],
   },
   {
     label: 'Policy Memos & Guidelines',
     icon: 'folder2',
-    path: ROUTERS_PATHS.policyGuidelines,
-    activePath: [ROUTERS_PATHS.policyGuidelines],
+    path: ROUTER_PATHS.POLICY_GUIDELINES,
+    activePath: [ROUTER_PATHS.POLICY_GUIDELINES],
     roles: ['owner', 'student'],
   },
   {
     label: 'Point of Contacts',
     icon: 'people',
-    path: ROUTERS_PATHS.pointOfContacts,
-    activePath: [ROUTERS_PATHS.pointOfContacts],
+    path: ROUTER_PATHS.POINT_OF_CONTACTS,
+    activePath: [ROUTER_PATHS.POINT_OF_CONTACTS],
     roles: ['owner', 'student'],
   },
   {
     label: 'Quick Links',
     icon: 'link-45deg',
-    path: ROUTERS_PATHS.quickLinks,
-    activePath: [ROUTERS_PATHS.quickLinks],
+    path: ROUTER_PATHS.QUICK_LINKS,
+    activePath: [ROUTER_PATHS.QUICK_LINKS],
     roles: ['owner', 'student'],
   },
 
@@ -96,8 +97,8 @@ export const menusConfig: MenuItem[] = [
   {
     label: 'Settings',
     icon: 'gear',
-    path: ROUTERS_PATHS.settings,
-    activePath: [ROUTERS_PATHS.settings],
+    path: ROUTER_PATHS.SETTINGS,
+    activePath: [ROUTER_PATHS.SETTINGS],
     roles: ['owner'],
   },
 ];

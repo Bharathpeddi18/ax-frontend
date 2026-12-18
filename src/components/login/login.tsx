@@ -10,11 +10,11 @@ import ApplicationLogo from '../../assets/images/application-logo.png';
 import { useNavigate } from 'react-router-dom';
 import { serviceUserLogin } from './service';
 import { I_LoginForm } from './types';
-import { ROUTERS_PATHS } from '../../../global-config';
 import { userContext } from '@/contexts/user-context';
+import { ROUTER_PATHS } from '@/constants/routes';
 
 export const Login = () => {
-  const {setUserData} = useContext(userContext)
+  const { setUserData } = useContext(userContext)
   const navigate = useNavigate()
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<I_LoginForm>({
@@ -26,10 +26,10 @@ export const Login = () => {
     password: false
   })
 
-  const validate = (data:I_LoginForm) => {
+  const validate = (data: I_LoginForm) => {
     const errors = {
-        mobileNumber: !/^[6-9]\d{9}$/.test(data.mobileNumber),
-        password: !data.password
+      mobileNumber: !/^[6-9]\d{9}$/.test(data.mobileNumber),
+      password: !data.password
     };
 
     setFormErrorData(errors);
@@ -53,7 +53,7 @@ export const Login = () => {
       setUserData(userDetails)
       console.log('Login successful: ')
       console.log(userDetails)
-      navigate(ROUTERS_PATHS.dashboardStudent)
+      navigate(ROUTER_PATHS.DASHBOARD_STUDENT)
     } catch (error) {
       console.error('Login failed:', error);
     } finally {
@@ -102,7 +102,7 @@ export const Login = () => {
                     propsPlaceholder="Ex: 9876543210"
                     propsClassName="ax-w-full"
                     propsValue={formData.mobileNumber}
-                    propsOnChange={(e) => setFormData(prev => ({...prev, mobileNumber: e.target.value}))}
+                    propsOnChange={(e) => setFormData(prev => ({ ...prev, mobileNumber: e.target.value }))}
                     propsHasError={formErrorData.mobileNumber}
                   />
                 </div>
@@ -113,7 +113,7 @@ export const Login = () => {
                       propsPlaceholder="Enter your password"
                       propsClassName="ax-w-full"
                       propsValue={formData.password}
-                      propsOnChange={(e) => setFormData(prev => ({...prev, password: e.target.value}))}
+                      propsOnChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))}
                       propsHasError={formErrorData.password}
                     />
                   </div>

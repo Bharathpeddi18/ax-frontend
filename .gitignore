@@ -34,3 +34,25 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# Android - Capacitor
+/android/.idea/
+/android/.gradle/
+/android/local.properties
+/android/build/
+/android/app/build/
+/android/.cxx/
+/android/app/.cxx/
+
+# Android build artifacts
+*.apk
+*.aab
+
+# Android signing credentials
+*.jks
+*.keystore
+key.properties
+keystore.properties
+
+# Allow environment variable template
+!.env.example

@@ -85,25 +85,6 @@ export const AX_CHART_COLORS = [
   '#D5874B', // Bronze
 ];
 
-// region Paths
-export const ROUTERS_PATHS = {
-  homeStudent: '/home-student',
-  dashboardStudent: '/dashboard-student',
-
-  createStudent: '/create-student',
-  listStudent: '/list-student',
-  detailsStudent: '/details-student',
-
-  announcements: '/announcements',
-  calendar: '/calendar',
-
-  knowledgeArticles: '/knowledge-articles',
-  policyGuidelines: '/policy-guidelines',
-  pointOfContacts: '/point-of-contacts',
-  quickLinks: '/quick-links',
-  settings: '/settings',
-}
-
 // region Selects
 
 // Yes and No Options

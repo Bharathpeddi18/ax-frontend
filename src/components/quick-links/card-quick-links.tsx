@@ -1,7 +1,7 @@
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
+import { ROUTER_PATHS } from '@/constants/routes';
 import { useNavigate } from 'react-router-dom';
-import { ROUTERS_PATHS } from '../../../global-config';
 
 const quickLinks = [
   {
@@ -95,7 +95,7 @@ export const CardQuickLinks = () => {
               propsLabel="View All"
               propsSize="sm"
               className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap"
-              onClick={() => navigate(ROUTERS_PATHS.quickLinks)}
+              onClick={() => navigate(ROUTER_PATHS.QUICK_LINKS)}
             />
           </div>
         </div>

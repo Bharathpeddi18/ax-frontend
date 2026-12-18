@@ -2,7 +2,7 @@ import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import Icon from '@/assets/icons';
 import { useNavigate } from 'react-router-dom';
-import { ROUTERS_PATHS } from '../../../global-config';
+import { ROUTER_PATHS } from '@/constants/routes';
 
 const pointsOfContact = [
   {
@@ -75,7 +75,7 @@ export const CardPointsOfContact = () => {
               propsLabel="View All"
               propsSize="sm"
               className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-              onClick={() => navigate(ROUTERS_PATHS.pointOfContacts)}
+              onClick={() => navigate(ROUTER_PATHS.POINT_OF_CONTACTS)}
             />
           </div>
         </div>

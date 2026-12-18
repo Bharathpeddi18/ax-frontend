@@ -130,7 +130,7 @@ export default function Announcements() {
                         <span className="ax-font-semibold">Expiry Date:</span> {formatDateToString(ann.expiry_date, 'datetime')}
                       </div>
                       <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
-                        <span className="ax-font-semibold">Modified by:</span>{userData?.first_name} | {formatDateToString(ann.modified_at, 'datetime')}
+                        <span className="ax-font-semibold">Modified by:</span> {ann.modifier?.first_name} {ann.modifier?.last_name} | {formatDateToString(ann.modified_at, 'datetime')}
                       </div>
                     </div>
 

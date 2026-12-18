@@ -11,7 +11,6 @@ import { SELECT_DROPDOWN_YES_NO_OPTIONS, SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VI
 import { formatDateToString, formatStringToDate } from '@/global';
 import { createAnnouncement, updateAnnouncement } from './services';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { I_Announcement } from './types';
 
 interface AddOrEditProps {
     propsItemData?: any

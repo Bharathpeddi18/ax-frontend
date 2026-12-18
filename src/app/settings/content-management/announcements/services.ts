@@ -1,7 +1,7 @@
 import { apiFetch } from "@/services/api-fetch";
 import { I_Announcement } from "./types";
 
-export const createAnnouncement = async (data:Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'>) => {
+export const createAnnouncement = async (data:Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'creator' | 'modified_at' | 'modified_by' | 'modifier'>) => {
     const response:any = await apiFetch('/content-management/announcements',
         {
             method: 'POST',
@@ -21,7 +21,7 @@ export const createAnnouncement = async (data:Omit<I_Announcement, 'id' | 'creat
     return responseJSON?.message
 }
 
-export const updateAnnouncement = async (announcementId:string, data: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'modified_at' | 'modified_by'>) => {
+export const updateAnnouncement = async (announcementId:string, data: Omit<I_Announcement, 'id' | 'created_at' | 'created_by' | 'creator' | 'modified_at' | 'modified_by' | 'modifier'>) => {
     const response:any  = await apiFetch(`/content-management/announcements/${announcementId}`,
         {
             method: 'PUT',

@@ -9,8 +9,9 @@ import AXInputSelect from '@/ax-reusable-components/ax-input/ax-input-select/ax-
 import AxModalPopover from '@/ax-reusable-components/ax-modal-popover/ax-modal-popover';
 import { SELECT_DROPDOWN_YES_NO_OPTIONS, SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
 import { formatDateToString, formatStringToDate } from '@/global';
-import { createAnnouncement, updateAnnouncement } from './services';
+import { createAnnouncements, updateAnnouncements } from './services';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { CACHE_KEYS_TAN_STACK } from '@/constants/cache-keys-tan-stack';
 
 interface AddOrEditProps {
     propsItemData?: any
@@ -18,7 +19,7 @@ interface AddOrEditProps {
     propsHandleCancel: any
 }
 
-interface I_AnnouncementForm {
+interface I_AnnouncementsForm {
     title: string
     description: string
     expiry_date: Date
@@ -30,21 +31,21 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     // region tanStack
     const queryClient  = useQueryClient()
     const mutationCreate = useMutation({
-        mutationFn: ({data}:{data: I_AnnouncementForm})=> createAnnouncement(data),
+        mutationFn: ({data}:{data: I_AnnouncementsForm})=> createAnnouncements(data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({queryKey: ['announcements']})
+            await queryClient.invalidateQueries({queryKey: [CACHE_KEYS_TAN_STACK.ANNOUNCEMENTS.ALL]})
             propsHandleCancel()
         },
         onError: (error) => {
-            console.log('Unable to create announcement:')
+            console.log('Unable to create Announcementd:')
             console.log(error.message)
         }
     })
 
     const mutationUpdate = useMutation({
-        mutationFn: ({id,data}:{id:string,data: I_AnnouncementForm})=> updateAnnouncement(id, data),
+        mutationFn: ({id,data}:{id:string,data: I_AnnouncementsForm})=> updateAnnouncements(id, data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({queryKey: ['announcements']})
+            await queryClient.invalidateQueries({queryKey: [CACHE_KEYS_TAN_STACK.ANNOUNCEMENTS.ALL]})
             propsHandleCancel()
         },
         onError: (error) => {
@@ -53,7 +54,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         }
     })
 
-    const [formData, setFormData] = useState<I_AnnouncementForm>({
+    const [formData, setFormData] = useState<I_AnnouncementsForm>({
         title: propsItemData ? propsItemData.title : '',
         description: propsItemData ? propsItemData.description : '',
         expiry_date: propsItemData ? new Date(propsItemData.expiry_date) : new Date(),
@@ -68,28 +69,28 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     })
 
     function validateForm(){
-        let returnValidation = true
+        let validationState = true
 
         if(formData.title.trim() === ''){
             setFormErrorData(prev => ({...prev,title: true}))
-            returnValidation = false
+            validationState = false
         }
         if(formData.description.trim() === '<p></p>'){
             setFormErrorData(prev => ({...prev,description: true}))
-            returnValidation = false
+            validationState = false
         }
         if(new Date(formData.expiry_date).getTime() < (new Date().setHours(0, 0, 0, 0))){
             setFormErrorData(prev => ({...prev,expiry_date: true}))
-            returnValidation = false
+            validationState = false
         }
 
-        return returnValidation
+        return validationState
     }
 
     async function handleSaveUpdate() {
         if(!validateForm()) return
 
-        const object: I_AnnouncementForm = {
+        const object: I_AnnouncementsForm = {
             title: formData.title,
             description: formData.description,
             expiry_date: formData.expiry_date,
@@ -151,17 +152,16 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                                     propsMandatory
                                     propsValue={formatDateToString(formData.expiry_date, 'input')}
                                     propsMinDate={formatDateToString(new Date(), 'input')}
-                                    propsOnChange={(e) => setFormData(prev => ({ ...prev, expiryDate: formatStringToDate(e.target.value) }))}
+                                    propsOnChange={(e) => setFormData(prev => ({ ...prev, expiry_date: formatStringToDate(e.target.value) }))}
                                     propsHasError={formErrorData.expiry_date}
                                 />
                             </div>
-
                             <div className="ax-flex-1">
                                 <AXInputSelect
                                     propsLabel="Is Archived"
                                     propsOptions={SELECT_DROPDOWN_YES_NO_OPTIONS}
                                     propsValue={formData.is_archived ? SELECT_YES_NO_OPTIONS.Yes : SELECT_YES_NO_OPTIONS.No}
-                                    propsOnChange={(v) => setFormData(prev => ({ ...prev, isArchived: v === SELECT_YES_NO_OPTIONS.Yes ? true : false }))}
+                                    propsOnChange={(v) => setFormData(prev => ({ ...prev, is_archived: v === SELECT_YES_NO_OPTIONS.Yes ? true : false }))}
                                 />
                             </div>
                         </div>

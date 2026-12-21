@@ -5,7 +5,7 @@ export interface I_UserReference {
     photo_url: string | null
 }
 
-export interface I_Announcement {
+export interface I_Announcements {
     id: string
     title: string
     description: string

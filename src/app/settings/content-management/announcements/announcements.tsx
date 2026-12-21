@@ -1,36 +1,32 @@
-import React, { useContext, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import AddOrEdit from './add-or-edit';
-
-
-
 import Icon from '@/assets/icons';
-import { SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
+import { SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
 import { formatDateToString } from '@/global';
-import { deleteAnnouncements, fetchAllAnnouncements } from './services';
-import { I_Announcement } from './types';
-import { userContext } from '@/contexts/user-context';
+import { deleteAnnouncements, fetchAnnouncementsAll } from './services';
+import { I_Announcements } from './types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import AXPageLoader from '@/ax-reusable-components/ax-page-loader/ax-page-loader';
 import { PERMISSIONS } from '@/constants/permissions';
 import { usePermissions } from '@/hooks/permissions';
+import AXNoResults from '@/ax-reusable-components/ax-no-results/ax-no-results';
+import { CACHE_KEYS_TAN_STACK } from '@/constants/cache-keys-tan-stack';
 
 // region Main Component
 export default function Announcements() {
-  const { userData } = useContext(userContext)
   const { hasPermission } = usePermissions()
 
-  const permitCreate = hasPermission(PERMISSIONS.ANNOUNCEMENT_CREATE)
-  const permitRead = hasPermission(PERMISSIONS.ANNOUNCEMENT_READ)
-  const permitUpdate = hasPermission(PERMISSIONS.ANNOUNCEMENT_UPDATE)
-  const permitDelete = hasPermission(PERMISSIONS.ANNOUNCEMENT_DELETE)
+  const permitCreate = hasPermission(PERMISSIONS.ANNOUNCEMENTS.CREATE)
+  const permitUpdate = hasPermission(PERMISSIONS.ANNOUNCEMENTS.UPDATE)
+  const permitDelete = hasPermission(PERMISSIONS.ANNOUNCEMENTS.DELETE)
 
   // region tanstack
   const queryClient = useQueryClient()
   const { data: announcementAllData, isLoading, isFetching } = useQuery({
-    queryKey: ['announcements'],
-    queryFn: fetchAllAnnouncements,
+    queryKey: [CACHE_KEYS_TAN_STACK.ANNOUNCEMENTS.ALL],
+    queryFn: fetchAnnouncementsAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
     refetchOnWindowFocus: true,
@@ -42,7 +38,7 @@ export default function Announcements() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deleteAnnouncements(id),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['announcements'] })
+      await queryClient.invalidateQueries({ queryKey: [CACHE_KEYS_TAN_STACK.ANNOUNCEMENTS.ALL] })
     },
     onError: (error) => {
       console.log('Unable to delete announcement:')
@@ -54,9 +50,9 @@ export default function Announcements() {
   const [viewMode, setViewMode] = useState<SETTINGS_ITEM_VIEW_MODE>(SETTINGS_ITEM_VIEW_MODE.read);
   const [editItemId, setEditItemId] = useState<string | null>(null);
 
-  const filteredAnnouncements: I_Announcement[] = useMemo(() => {
+  const filteredAnnouncements: I_Announcements[] = useMemo(() => {
     if (announcementAllData && announcementAllData.length > 0) {
-      return announcementAllData.filter((item: I_Announcement) => item.id)
+      return announcementAllData.filter((item: I_Announcements) => item.id)
     }
     else {
       return []
@@ -108,9 +104,9 @@ export default function Announcements() {
 
         {/* Main Content Area / List View */}
         <div className="ax-flex ax-flex-col ax-gap-4">
-          {permitRead && filteredAnnouncements.length > 0 ? (
-            filteredAnnouncements.map((ann: I_Announcement) => (
-              <React.Fragment key={ann.id}>
+          {filteredAnnouncements.length > 0 ? (
+            filteredAnnouncements.map((item: I_Announcements) => (
+              <React.Fragment key={item.id}>
                 {/* Display Card */}
                 <AXCard
                   propsSize="md"
@@ -120,20 +116,22 @@ export default function Announcements() {
                   propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
                   propsHeader={
                     <div className="ax-flex ax-items-center ax-justify-between ax-w-full">
-                      <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">{ann.title}</h5>
+                      <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">{item.title}</h5>
                     </div>
                   }
                   propsBody={
                     <div className="ax-flex ax-flex-col ax-gap-2">
-                      <div className="ax-text-gray-700 ax-text-sm ax-m-0" dangerouslySetInnerHTML={{ __html: ann.description }} />
+                      <div className="ax-text-gray-700 ax-text-sm ax-m-0" dangerouslySetInnerHTML={{ __html: item.description }} />
                       <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
-                        <span className="ax-font-semibold">Expiry Date:</span> {formatDateToString(ann.expiry_date, 'datetime')}
+                        <span className="ax-font-semibold">Expiry Date:</span> {formatDateToString(item.expiry_date, 'datetime')}
                       </div>
                       <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
-                        <span className="ax-font-semibold">Modified by:</span> {ann.modifier?.first_name} {ann.modifier?.last_name} | {formatDateToString(ann.modified_at, 'datetime')}
+                        <span className="ax-font-semibold">Modified by:</span> {item.modifier?.first_name} {item.modifier?.last_name} | {formatDateToString(item.modified_at, 'datetime')}
+                      </div>
+                      <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
+                        <span className="ax-font-semibold">Archived: </span> {item.is_archived ? SELECT_YES_NO_OPTIONS.Yes : SELECT_YES_NO_OPTIONS.No}
                       </div>
                     </div>
-
                   }
                   propsFooter={
                     <div className="ax-flex ax-items-center ax-gap-2 ax-justify-end ax-w-full">
@@ -141,32 +139,28 @@ export default function Announcements() {
                         propsLabel="Edit"
                         propsSize="sm"
                         propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-3 ax-py-1"
-                        onClick={() => handleEditClick(ann.id)}
-                        propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === ann.id}
+                        onClick={() => handleEditClick(item.id)}
+                        propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id}
                       />}
                       {permitDelete && <AXButton
                         propsLabel="Delete"
                         propsSize="sm"
                         propsClassName="ax-bg-red-50 ax-text-red-danger hover:ax-bg-red-100 ax-rounded-lg ax-px-3 ax-py-1"
-                        onClick={() => handleDelete(ann.id)}
+                        onClick={() => handleDelete(item.id)}
                       />}
                     </div>
                   }
                 />
 
                 {/* Conditionally render Edit form immediately below the card */}
-                {viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === ann.id && (
+                {viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id && (
                   <div className="ax-pl-6 ax-border-l-2 ax-border-primary ax-ml-4 ax-my-2">
-                    <AddOrEdit propsViewMode={viewMode} propsItemData={ann} propsHandleCancel={handleCancel} />
+                    <AddOrEdit propsViewMode={viewMode} propsItemData={item} propsHandleCancel={handleCancel} />
                   </div>
                 )}
               </React.Fragment>
             ))
-          ) : (
-            <div className="ax-text-gray-500 ax-py-8 ax-text-center ax-bg-gray-50 ax-rounded-xl">
-              No active announcements found.
-            </div>
-          )}
+          ) : (<AXNoResults/>)}
         </div>
       </div>
     </>

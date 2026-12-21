@@ -1,0 +1,14 @@
+export const API_KEYS = {
+    CONTENT_MANAGEMENT: {
+        TITLE: 'content-management',
+        ANNOUNCEMENTS: {
+            TITLE: 'announcements'
+        },
+        KNOWLEDGE_ARTICLES: {
+            TITLE: 'knowledge-articles'
+        },
+        QUESTION_AND_ANSWERS: {
+            TITLE: 'question-answers'
+        },
+    },
+}

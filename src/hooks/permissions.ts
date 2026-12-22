@@ -1,4 +1,4 @@
-import { PermissionCode } from '@/constants/permissions'
+import { PermissionCode } from '@/constants/keys-permissions'
 import { userContext } from '@/contexts/user-context'
 import { useContext } from 'react'
 

@@ -1,7 +1,7 @@
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
 import { useNavigate } from 'react-router-dom';
-import { ROUTER_PATHS } from '@/constants/routes';
+import { KEYS_ROUTER } from '@/constants/keys-routes';
 
 const announcements = [
   { id: 1, title: 'Annual Sports Day', description: 'The annual sports day will be conducted on 15 October. Students participating in events should report to their respective class teachers before the scheduled event time.', updatedBy: 'School Admin', updatedAt: '2026-10-03T10:30:00', isArchived: false },
@@ -35,7 +35,7 @@ export const CardAnnouncements = () => {
               propsLabel="View All"
               propsSize="sm"
               className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap"
-              onClick={() => navigate(ROUTER_PATHS.ANNOUNCEMENTS)}
+              onClick={() => navigate(KEYS_ROUTER.ANNOUNCEMENTS)}
             />
           </div>
         </div>

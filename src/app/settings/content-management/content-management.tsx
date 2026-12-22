@@ -1,12 +1,12 @@
 import { AXTabsVertical } from '../../../ax-reusable-components/ax-tabs-vertical/ax-tabs-vertical';
 
 import Announcements from './announcements/announcements';
-import KnowledgeArticles from './knowledge-articles/knowledge-articles';
 import QuickLinks from './quick-links/quick-links';
 import PointsOfContacts from './points-of-contacts/points-of-contacts';
-import QuestionAndAnswers from './question-and-answers/question-and-answers';
 import PolicyMemosGuidelines from './policy-memos-guidelines/policy-memos-guidelines';
 import CalendarComponents from './calendar/calendar';
+import KnowledgeArticles from './knowledge-articles/knowledge-articles';
+import QuestionAndAnswers from './question-answers/question-and-answers';
 
 export default function ContentManagement() {
   const contentTabs = [

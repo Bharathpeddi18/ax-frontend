@@ -6,6 +6,7 @@ import KnowledgeArticles from './knowledge-articles/knowledge-articles';
 import QuestionAndAnswers from './question-answers/question-and-answers';
 import QuickLinks from './quick-links/quick-links';
 import PointOfContacts from './point-of-contacts/point-of-contacts';
+import Calendar from './calendar/calendar';
 
 export default function ContentManagement() {
   const contentTabs = [
@@ -15,7 +16,7 @@ export default function ContentManagement() {
     { id: 'point-of-contacts', label: 'Point of Contacts', content: <PointOfContacts /> },
     { id: 'question-and-answers', label: 'Question and Answers', content: <QuestionAndAnswers /> },
     { id: 'policy-memos-guidelines', label: 'Policy Memos Guidelines', content: <AXNoResults /> },
-    { id: 'calendar', label: 'Calendar', content: <AXNoResults /> },
+    { id: 'calendar', label: 'Calendar', content: <Calendar /> },
   ];
 
   return (

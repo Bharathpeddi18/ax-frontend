@@ -8,7 +8,7 @@ import { useContext, useState } from 'react';
 import bgLogin from '@/assets/images/bg-login.png';
 import ApplicationLogo from '../../assets/images/application-logo.png';
 import { useNavigate } from 'react-router-dom';
-import { serviceUserLogin } from './service';
+import { sUserLogin } from './service';
 import { I_LoginForm } from './types';
 import { userContext } from '@/contexts/user-context';
 import { KEYS_ROUTER } from '@/constants/keys-routes';
@@ -49,7 +49,7 @@ export const Login = () => {
 
     try {
       setIsLoading(true)
-      const userDetails = await serviceUserLogin(trimmedFormData)
+      const userDetails = await sUserLogin(trimmedFormData)
       setUserData(userDetails)
       console.log('Login successful: ')
       console.log(userDetails)

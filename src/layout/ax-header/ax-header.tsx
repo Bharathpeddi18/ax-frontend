@@ -1,13 +1,13 @@
-import Notifications from "@/components/notifications/notifications";
+import HeaderProfile from "@/components/header-profile/header-profile";
+import HeaderNotifications from "@/components/notifications/header-notifications";
 
 // region Main Component
 export const Header = () => {
   return (
     <header className="ax-header">
       <div className="ax-header-right">
-        <div className="ax-d-flex ax-align-items-center">
-          <Notifications />
-        </div>
+          <HeaderNotifications />
+          <HeaderProfile />
       </div>
     </header>
   );

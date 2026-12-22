@@ -1,7 +1,7 @@
 import { apiFetch } from "@/services/api-fetch";
 import { I_LoginForm } from "./types";
 
-export const serviceUserLogin = async (data: I_LoginForm) => {
+export const sUserLogin = async (data: I_LoginForm) => {
 
     const response:any = await apiFetch('/auth/login', {
         method: 'POST',
@@ -21,4 +21,18 @@ export const serviceUserLogin = async (data: I_LoginForm) => {
     }
 
     return responseJSON.data
+}
+
+export const sUserLogout = async () => {
+    const response = await apiFetch('/auth/logout', {
+        method: 'POST',
+    });
+
+    const responseJSON = await response.json();
+
+    if (!response.ok) {
+        throw new Error(responseJSON?.message || 'Logout failed');
+    }
+
+    return responseJSON;
 }

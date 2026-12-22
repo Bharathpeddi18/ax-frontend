@@ -4,7 +4,7 @@ import AXPopover from '@/ax-reusable-components/ax-popover/ax-popover';
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import NotificationContent from './notification-content/notification-content';
 
-export default function Notifications() {
+export default function HeaderNotifications() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (

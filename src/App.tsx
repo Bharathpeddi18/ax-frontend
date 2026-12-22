@@ -8,7 +8,6 @@ import { useContext, useEffect } from 'react';
 import { apiFetch } from './services/api-fetch';
 import { pageLoaderGContext } from './contexts/pageloader-g-context';
 import AXPageLoader from './ax-reusable-components/ax-page-loader/ax-page-loader';
-import Login from './components/login/login';
 
 export function App() {
   const { isLoadingG } = useContext(pageLoaderGContext)

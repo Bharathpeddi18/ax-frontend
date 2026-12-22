@@ -9,40 +9,47 @@ import Menu from './layout/ax-menu/ax-menu';
 import PageWrapper from './layout/ax-page-wrapper/ax-page-wrapper';
 import Chat from './ai/chat/chat';
 import AXPageNotFound from './ax-reusable-components/ax-page-not-found';
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { apiFetch } from "./services/api-fetch";
 import { pageLoaderGContext } from "./contexts/pageloader-g-context";
 import { userContext } from "./contexts/user-context";
 import Login from "./components/login/login";
+import AppBanner from "./components/app-banner/app-banner";
 
 export const AppRouter = () => {
     const { userData, setUserData } = useContext(userContext)
-    const { isLoadingG ,setIsLoadingG } = useContext(pageLoaderGContext)
+    const { setIsLoadingG } = useContext(pageLoaderGContext)
+    const [ isAuthChecking, setIsAuthChecking ] = useState(true)
 
 
     // region Me
     useEffect(() => {
         const fetchCurrentUser = async () => {
-        setIsLoadingG(true)
-        try{
-            const response = await apiFetch("/auth/me", { method: "GET" })
-            const responseJSON = await response.json()
-            if (!responseJSON?.success) {
-                setUserData(null);
-            } else {
-                setUserData(responseJSON.data);
+            setIsLoadingG(true)
+            try{
+                const response = await apiFetch("/auth/me", { method: "GET" })
+                const responseJSON = await response.json()
+                if (!responseJSON?.success) {
+                    setUserData(null);
+                } else {
+                    setUserData(responseJSON.data);
+                }
             }
-        }
-        catch(error: unknown){
-            console.log('Failed to fetch current user: ', error)
-            setUserData(null)
-        }
-        finally{
-            setIsLoadingG(false)
-        }
+            catch(error: unknown){
+                console.log('Failed to fetch current user: ', error)
+                setUserData(null)
+            }
+            finally{
+                setIsLoadingG(false)
+                setIsAuthChecking(false)
+            }
         }
         fetchCurrentUser();
     }, [])
+
+    if(isAuthChecking){
+        return <AppBanner />
+    }
 
 
     if(!userData){

@@ -5,13 +5,14 @@ import Announcements from './announcements/announcements';
 import KnowledgeArticles from './knowledge-articles/knowledge-articles';
 import QuestionAndAnswers from './question-answers/question-and-answers';
 import QuickLinks from './quick-links/quick-links';
+import PointOfContacts from './point-of-contacts/point-of-contacts';
 
 export default function ContentManagement() {
   const contentTabs = [
     { id: 'announcements', label: 'Announcements', content: <Announcements /> },
     { id: 'knowledge-articles', label: 'Knowledge Articles', content: <KnowledgeArticles /> },
     { id: 'quick-links', label: 'Quick Links', content: <QuickLinks /> },
-    { id: 'points-of-contacts', label: 'Points of Contacts', content: <AXNoResults /> },
+    { id: 'point-of-contacts', label: 'Point of Contacts', content: <PointOfContacts /> },
     { id: 'question-and-answers', label: 'Question and Answers', content: <QuestionAndAnswers /> },
     { id: 'policy-memos-guidelines', label: 'Policy Memos Guidelines', content: <AXNoResults /> },
     { id: 'calendar', label: 'Calendar', content: <AXNoResults /> },

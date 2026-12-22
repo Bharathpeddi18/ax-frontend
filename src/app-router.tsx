@@ -33,6 +33,7 @@ export const AppRouter = () => {
                     setUserData(null);
                 } else {
                     setUserData(responseJSON.data);
+                    console.log('Me fetching successful: ', responseJSON.data)
                 }
             }
             catch(error: unknown){

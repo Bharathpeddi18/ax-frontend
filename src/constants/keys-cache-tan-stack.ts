@@ -15,4 +15,8 @@ export const KEYS_CACHE_TAN_STACK = {
         ALL: 'quick_links:all',
         BY_ID:(id:string) => `quick_links:${id}`
     },
+    POINT_OF_CONTACTS: {
+        ALL: 'point_of_contacts:all',
+        BY_ID:(id:string) => `point_of_contacts:${id}`
+    },
 }

@@ -9,8 +9,7 @@ import CardKnowledgeArticles from '@/components/knowledge-articles/card-knowledg
 import CardAnnouncements from '@/components/announcements/card-announcements';
 import CardQuickLinks from '@/components/quick-links/card-quick-links';
 import CardCalendar from '@/components/calendar/card-calendar';
-import CardPointsOfContact from '@/components/points-of-contacts/card-points-of-contacts';
-import { useEffect, useState } from 'react';
+import CardPointOfContact from '@/components/point-of-contacts/card-point-of-contacts';
 
 // region Main Component
 export default function DashboardStudentPage() {
@@ -59,7 +58,7 @@ export default function DashboardStudentPage() {
             <CardCalendar />
           </div>
           <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
-            <CardPointsOfContact />
+            <CardPointOfContact />
           </div>
         </div>
       </main>

@@ -4,7 +4,7 @@ import Icon from '@/assets/icons';
 import { useNavigate } from 'react-router-dom';
 import { KEYS_ROUTER } from '@/constants/keys-routes';
 
-const pointsOfContact = [
+const pointOfContact = [
   {
     id: 1,
     name: 'Dr. Rajesh Kumar',
@@ -49,10 +49,10 @@ const pointsOfContact = [
   },
 ];
 
-export const CardPointsOfContact = () => {
+export const CardPointOfContact = () => {
   const navigate = useNavigate();
 
-  const contacts = pointsOfContact
+  const contacts = pointOfContact
     .filter((contact) => contact.isActive)
     .slice(0, 4);
 
@@ -67,7 +67,7 @@ export const CardPointsOfContact = () => {
             className="ax-text-md ax-font-semibold ax-title-border ax-title-border-primary"
             tabIndex={0}
           >
-            Points of Contact
+            Point of Contact
           </h3>
 
           <div className="ax-flex ax-items-center ax-ms-auto">
@@ -127,4 +127,4 @@ export const CardPointsOfContact = () => {
   );
 };
 
-export default CardPointsOfContact;
+export default CardPointOfContact;

@@ -1,5 +1,5 @@
 import { USER_ROLES } from "@/../global-config";
-import { ROUTER_PATHS } from "@/constants/routes";
+import { KEYS_ROUTER } from "@/constants/keys-routes";
 
 export type UserRole = (typeof USER_ROLES)[number];
 
@@ -15,29 +15,29 @@ export const menusConfig: MenuItem[] = [
   // {
   //   label: 'Home',
   //   icon: 'house',
-  //   path: ROUTER_PATHS.DASHBOARD_STUDENT,
-  //   activePath: [ROUTER_PATHS.DASHBOARD_STUDENT],
+  //   path: KEYS_ROUTER.DASHBOARD_STUDENT,
+  //   activePath: [KEYS_ROUTER.DASHBOARD_STUDENT],
   //   roles: ['student'],
   // },
   {
     label: 'Dashboard',
     icon: 'grid',
-    path: ROUTER_PATHS.DASHBOARD_STUDENT,
-    activePath: [ROUTER_PATHS.DASHBOARD_STUDENT],
+    path: KEYS_ROUTER.DASHBOARD_STUDENT,
+    activePath: [KEYS_ROUTER.DASHBOARD_STUDENT],
     roles: ['owner'],
   },
   {
     label: 'Create Student',
     icon: 'person-plus',
-    path: ROUTER_PATHS.CREATE_STUDENT,
-    activePath: [ROUTER_PATHS.CREATE_STUDENT],
+    path: KEYS_ROUTER.CREATE_STUDENT,
+    activePath: [KEYS_ROUTER.CREATE_STUDENT],
     roles: ['owner'],
   },
   {
     label: 'Students',
     icon: 'people',
-    path: ROUTER_PATHS.LIST_STUDENT,
-    activePath: [ROUTER_PATHS.LIST_STUDENT, ROUTER_PATHS.DETAILS_STUDENT],
+    path: KEYS_ROUTER.LIST_STUDENT,
+    activePath: [KEYS_ROUTER.LIST_STUDENT, KEYS_ROUTER.DETAILS_STUDENT],
     roles: ['owner'],
   },
   {
@@ -53,43 +53,43 @@ export const menusConfig: MenuItem[] = [
   {
     label: 'Announcements',
     icon: 'megaphone',
-    path: ROUTER_PATHS.ANNOUNCEMENTS,
-    activePath: [ROUTER_PATHS.ANNOUNCEMENTS],
+    path: KEYS_ROUTER.ANNOUNCEMENTS,
+    activePath: [KEYS_ROUTER.ANNOUNCEMENTS],
     roles: ['owner', 'student'],
   },
   {
     label: 'Calendar',
     icon: 'calendar-event',
-    path: ROUTER_PATHS.CALENDAR,
-    activePath: [ROUTER_PATHS.CALENDAR],
+    path: KEYS_ROUTER.CALENDAR,
+    activePath: [KEYS_ROUTER.CALENDAR],
     roles: ['owner', 'student'],
   },
   {
     label: 'Knowledge Articles',
     icon: 'book',
-    path: ROUTER_PATHS.KNOWLEDGE_ARTICLES,
-    activePath: [ROUTER_PATHS.KNOWLEDGE_ARTICLES],
+    path: KEYS_ROUTER.KNOWLEDGE_ARTICLES,
+    activePath: [KEYS_ROUTER.KNOWLEDGE_ARTICLES],
     roles: ['owner', 'student'],
   },
   {
     label: 'Policy Memos & Guidelines',
     icon: 'folder2',
-    path: ROUTER_PATHS.POLICY_GUIDELINES,
-    activePath: [ROUTER_PATHS.POLICY_GUIDELINES],
+    path: KEYS_ROUTER.POLICY_GUIDELINES,
+    activePath: [KEYS_ROUTER.POLICY_GUIDELINES],
     roles: ['owner', 'student'],
   },
   {
     label: 'Point of Contacts',
     icon: 'people',
-    path: ROUTER_PATHS.POINT_OF_CONTACTS,
-    activePath: [ROUTER_PATHS.POINT_OF_CONTACTS],
+    path: KEYS_ROUTER.POINT_OF_CONTACTS,
+    activePath: [KEYS_ROUTER.POINT_OF_CONTACTS],
     roles: ['owner', 'student'],
   },
   {
     label: 'Quick Links',
     icon: 'link-45deg',
-    path: ROUTER_PATHS.QUICK_LINKS,
-    activePath: [ROUTER_PATHS.QUICK_LINKS],
+    path: KEYS_ROUTER.QUICK_LINKS,
+    activePath: [KEYS_ROUTER.QUICK_LINKS],
     roles: ['owner', 'student'],
   },
 
@@ -97,8 +97,8 @@ export const menusConfig: MenuItem[] = [
   {
     label: 'Settings',
     icon: 'gear',
-    path: ROUTER_PATHS.SETTINGS,
-    activePath: [ROUTER_PATHS.SETTINGS],
+    path: KEYS_ROUTER.SETTINGS,
+    activePath: [KEYS_ROUTER.SETTINGS],
     roles: ['owner'],
   },
 ];

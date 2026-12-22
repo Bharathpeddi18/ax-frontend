@@ -9,23 +9,23 @@ import { deleteKnowledgeArticles, fetchKnowledgeArticlesAll } from './services';
 import { I_KnowledgeArticles } from './types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import AXPageLoader from '@/ax-reusable-components/ax-page-loader/ax-page-loader';
-import { PERMISSIONS } from '@/constants/permissions';
+import { KEYS_PERMISSIONS } from '@/constants/keys-permissions';
 import { usePermissions } from '@/hooks/permissions';
 import AXNoResults from '@/ax-reusable-components/ax-no-results/ax-no-results';
-import { CACHE_KEYS_TAN_STACK } from '@/constants/cache-keys-tan-stack';
+import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
 
 // region Main Component
 export default function KnowledgeArticles() {
   const { hasPermission } = usePermissions()
 
-  const permitCreate = hasPermission(PERMISSIONS.KNOWLEDGE_ARTICLES.CREATE)
-  const permitUpdate = hasPermission(PERMISSIONS.KNOWLEDGE_ARTICLES.UPDATE)
-  const permitDelete = hasPermission(PERMISSIONS.KNOWLEDGE_ARTICLES.DELETE)
+  const permitCreate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.CREATE)
+  const permitUpdate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.UPDATE)
+  const permitDelete = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.DELETE)
 
   // region tanstack
   const queryClient = useQueryClient()
   const { data: knowledgeArticlesAllData, isLoading, isFetching } = useQuery({
-    queryKey: [CACHE_KEYS_TAN_STACK.KNOWLEDGE_ARTICLES.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.KNOWLEDGE_ARTICLES.ALL],
     queryFn: fetchKnowledgeArticlesAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -38,7 +38,7 @@ export default function KnowledgeArticles() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deleteKnowledgeArticles(id),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: [CACHE_KEYS_TAN_STACK.KNOWLEDGE_ARTICLES.ALL] })
+      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.KNOWLEDGE_ARTICLES.ALL] })
     },
     onError: (error) => {
       console.log('Unable to delete Knowledge Articles')
@@ -157,7 +157,7 @@ export default function KnowledgeArticles() {
                 )}
               </React.Fragment>
             ))
-          ) : (<AXNoResults/>)}
+          ) : (<AXNoResults />)}
         </div>
       </div>
     </>

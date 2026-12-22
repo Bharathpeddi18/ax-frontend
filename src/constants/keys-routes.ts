@@ -1,4 +1,4 @@
-export const ROUTER_PATHS = {
+export const KEYS_ROUTER = {
     HOME_STUDENT: '/home-student',
     DASHBOARD_STUDENT: '/dashboard-student',
 

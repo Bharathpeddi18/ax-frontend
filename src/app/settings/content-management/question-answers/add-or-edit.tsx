@@ -9,7 +9,7 @@ import AxModalPopover from '@/ax-reusable-components/ax-modal-popover/ax-modal-p
 import { SELECT_DROPDOWN_YES_NO_OPTIONS, SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VIEW_MODE } from '../../../../../global-config';
 import { createQuestionAndAnswers, updateQuestionAndAnswers } from './services';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { CACHE_KEYS_TAN_STACK } from '@/constants/cache-keys-tan-stack';
+import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
 
 interface AddOrEditProps {
     propsItemData?: any
@@ -26,11 +26,11 @@ interface I_QuestionAnswersForm {
 export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCancel }: AddOrEditProps) {
 
     // region tanStack
-    const queryClient  = useQueryClient()
+    const queryClient = useQueryClient()
     const mutationCreate = useMutation({
-        mutationFn: ({data}:{data: I_QuestionAnswersForm})=> createQuestionAndAnswers(data),
+        mutationFn: ({ data }: { data: I_QuestionAnswersForm }) => createQuestionAndAnswers(data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({queryKey: [CACHE_KEYS_TAN_STACK.QUESTION_AND_ANSWERS.ALL]})
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.QUESTION_AND_ANSWERS.ALL] })
             propsHandleCancel()
         },
         onError: (error) => {
@@ -40,9 +40,9 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     })
 
     const mutationUpdate = useMutation({
-        mutationFn: ({id,data}:{id:string,data: I_QuestionAnswersForm})=> updateQuestionAndAnswers(id, data),
+        mutationFn: ({ id, data }: { id: string, data: I_QuestionAnswersForm }) => updateQuestionAndAnswers(id, data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({queryKey: [CACHE_KEYS_TAN_STACK.QUESTION_AND_ANSWERS.ALL]})
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.QUESTION_AND_ANSWERS.ALL] })
             propsHandleCancel()
         },
         onError: (error) => {
@@ -63,15 +63,15 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         is_archived: false
     })
 
-    function validateForm(){
+    function validateForm() {
         let validationState = true
 
-        if(formData.question.trim() === ''){
-            setFormErrorData(prev => ({...prev,question: true}))
+        if (formData.question.trim() === '') {
+            setFormErrorData(prev => ({ ...prev, question: true }))
             validationState = false
         }
-        if(formData.answer.trim() === '<p></p>'){
-            setFormErrorData(prev => ({...prev,answer: true}))
+        if (formData.answer.trim() === '<p></p>') {
+            setFormErrorData(prev => ({ ...prev, answer: true }))
             validationState = false
         }
 
@@ -79,7 +79,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     }
 
     async function handleSaveUpdate() {
-        if(!validateForm()) return
+        if (!validateForm()) return
 
         const object: I_QuestionAnswersForm = {
             question: formData.question,
@@ -88,10 +88,10 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         }
 
         if (propsViewMode === SETTINGS_ITEM_VIEW_MODE.create) {
-            mutationCreate.mutate({data: object})
+            mutationCreate.mutate({ data: object })
         }
         if (propsViewMode === SETTINGS_ITEM_VIEW_MODE.update) {
-            mutationUpdate.mutate({id: propsItemData.id, data: object})
+            mutationUpdate.mutate({ id: propsItemData.id, data: object })
         }
     }
 

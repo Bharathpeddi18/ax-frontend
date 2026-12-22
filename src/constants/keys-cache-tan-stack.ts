@@ -1,0 +1,18 @@
+export const KEYS_CACHE_TAN_STACK = {
+    ANNOUNCEMENTS: {
+        ALL: 'announcements:all',
+        BY_ID:(id:string) => `announcements:${id}`
+    },
+    KNOWLEDGE_ARTICLES: {
+        ALL: 'knowledge_articles:all',
+        BY_ID:(id:string) => `knowledge_articles:${id}`
+    },
+    QUESTION_AND_ANSWERS: {
+        ALL: 'question_and_answers:all',
+        BY_ID:(id:string) => `question_and_answers:${id}`
+    },
+    QUICK_LINKS: {
+        ALL: 'quick_links:all',
+        BY_ID:(id:string) => `quick_links:${id}`
+    },
+}

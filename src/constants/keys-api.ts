@@ -10,5 +10,8 @@ export const API_KEYS = {
         QUESTION_AND_ANSWERS: {
             TITLE: 'question-answers'
         },
+        QUICK_LINKS: {
+            TITLE: 'quick-links'
+        },
     },
 }

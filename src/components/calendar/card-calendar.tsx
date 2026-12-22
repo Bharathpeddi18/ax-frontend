@@ -1,6 +1,6 @@
 import AXButton from '@/ax-reusable-components/ax-button/ax-button';
 import AXCard from '@/ax-reusable-components/ax-card/ax-card';
-import { ROUTER_PATHS } from '@/constants/routes';
+import { KEYS_ROUTER } from '@/constants/keys-routes';
 import { useNavigate } from 'react-router-dom';
 
 export enum CALENDAR_CATEGORIES {
@@ -124,7 +124,7 @@ export const CardCalendar = () => {
                             propsLabel="View All"
                             propsSize="sm"
                             className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-                            onClick={() => navigate(ROUTER_PATHS.CALENDAR)}
+                            onClick={() => navigate(KEYS_ROUTER.CALENDAR)}
                         />
                     </div>
                 </div>

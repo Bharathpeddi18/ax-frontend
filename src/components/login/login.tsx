@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { serviceUserLogin } from './service';
 import { I_LoginForm } from './types';
 import { userContext } from '@/contexts/user-context';
-import { ROUTER_PATHS } from '@/constants/routes';
+import { KEYS_ROUTER } from '@/constants/keys-routes';
 
 export const Login = () => {
   const { setUserData } = useContext(userContext)
@@ -53,7 +53,7 @@ export const Login = () => {
       setUserData(userDetails)
       console.log('Login successful: ')
       console.log(userDetails)
-      navigate(ROUTER_PATHS.DASHBOARD_STUDENT)
+      navigate(KEYS_ROUTER.DASHBOARD_STUDENT)
     } catch (error) {
       console.error('Login failed:', error);
     } finally {

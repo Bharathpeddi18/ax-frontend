@@ -9,23 +9,23 @@ import { deleteQuestionAndAnswers, fetchQuestionAndAnswersAll } from './services
 import { I_QuestionAndAnswers } from './types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import AXPageLoader from '@/ax-reusable-components/ax-page-loader/ax-page-loader';
-import { PERMISSIONS } from '@/constants/permissions';
+import { KEYS_PERMISSIONS } from '@/constants/keys-permissions';
 import { usePermissions } from '@/hooks/permissions';
 import AXNoResults from '@/ax-reusable-components/ax-no-results/ax-no-results';
-import { CACHE_KEYS_TAN_STACK } from '@/constants/cache-keys-tan-stack';
+import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
 
 // region Main Component
 export default function QuestionAndAnswers() {
   const { hasPermission } = usePermissions()
 
-  const permitCreate = hasPermission(PERMISSIONS.QUESTION_AND_ANSWERS.CREATE)
-  const permitUpdate = hasPermission(PERMISSIONS.QUESTION_AND_ANSWERS.UPDATE)
-  const permitDelete = hasPermission(PERMISSIONS.QUESTION_AND_ANSWERS.DELETE)
+  const permitCreate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.CREATE)
+  const permitUpdate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.UPDATE)
+  const permitDelete = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.DELETE)
 
   // region tanstack
   const queryClient = useQueryClient()
   const { data: questionAndAnswersAllData, isLoading, isFetching } = useQuery({
-    queryKey: [CACHE_KEYS_TAN_STACK.QUESTION_AND_ANSWERS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.QUESTION_AND_ANSWERS.ALL],
     queryFn: fetchQuestionAndAnswersAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -38,7 +38,7 @@ export default function QuestionAndAnswers() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deleteQuestionAndAnswers(id),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: [CACHE_KEYS_TAN_STACK.QUESTION_AND_ANSWERS.ALL] })
+      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.QUESTION_AND_ANSWERS.ALL] })
     },
     onError: (error) => {
       console.log('Unable to delete Question and Answers')
@@ -157,7 +157,7 @@ export default function QuestionAndAnswers() {
                 )}
               </React.Fragment>
             ))
-          ) : (<AXNoResults/>)}
+          ) : (<AXNoResults />)}
         </div>
       </div>
     </>

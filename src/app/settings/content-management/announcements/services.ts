@@ -1,6 +1,6 @@
 import { apiFetch } from "@/services/api-fetch";
 import { I_Announcements } from "./types";
-import { API_KEYS } from "@/constants/api";
+import { API_KEYS } from "@/constants/keys-api";
 
 export const createAnnouncements = async (data:Omit<I_Announcements, 'id' | 'created_at' | 'created_by' | 'creator' | 'modified_at' | 'modified_by' | 'modifier'>) => {
     const response:any = await apiFetch(`/${API_KEYS.CONTENT_MANAGEMENT.TITLE}/${API_KEYS.CONTENT_MANAGEMENT.ANNOUNCEMENTS.TITLE}`,

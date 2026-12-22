@@ -17,6 +17,7 @@ interface I_userDetails {
     photo_url: string | null
     is_active: boolean
     is_archived: boolean
+    designation: string
 
     group: I_userGroup
     permissions: string[]

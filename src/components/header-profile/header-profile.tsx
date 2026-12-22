@@ -72,11 +72,9 @@ export default function HeaderProfile() {
                   <span className="ax-font-semibold ax-text-gray-900 ax-truncate">
                     {userData?.first_name}  {userData?.last_name}
                   </span>
-                  {userData?.group?.title && (
-                    <span className="ax-text-gray-600 ax-truncate">
-                      {userData.group.title}
-                    </span>
-                  )}
+                  <span className="ax-text-gray-600 ax-truncate">
+                    {userData?.designation}
+                  </span>
                 </div>
               </div>
               <div className="ax-px-2 ax-text-md ax-flex ax-items-center ax-gap-2 ax-text-gray-600 ax-min-w-0">

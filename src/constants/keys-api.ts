@@ -8,7 +8,7 @@ export const API_KEYS = {
             TITLE: 'knowledge-articles'
         },
         QUESTION_AND_ANSWERS: {
-            TITLE: 'question-answers'
+            TITLE: 'question-and-answers'
         },
         QUICK_LINKS: {
             TITLE: 'quick-links'

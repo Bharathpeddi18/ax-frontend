@@ -1,4 +1,4 @@
-import { I_userDetails } from "@/contexts/user-context"
+import { I_userDetails } from "@/shared/types";
 
 export interface I_QuestionAndAnswers {
     id: string

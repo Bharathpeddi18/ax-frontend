@@ -57,8 +57,8 @@ export const menusConfig: MenuItem[] = [
   {
     label: 'Policy Memos & Guidelines',
     icon: 'folder2',
-    path: KEYS_ROUTER.POLICY_MEMOS_GUIDELINES,
-    activePath: [KEYS_ROUTER.POLICY_MEMOS_GUIDELINES],
+    path: KEYS_ROUTER.POLICY_MEMOS_AND_GUIDELINES,
+    activePath: [KEYS_ROUTER.POLICY_MEMOS_AND_GUIDELINES],
     roles: ['owner', 'student'],
   },
   {

@@ -1,8 +1,7 @@
-import PagePointsOfContacts from "@/components/point-of-contacts/page-points-of-contacts"
-import AXNoResults from "@/reusables/ax-no-results/ax-no-results"
+import PagePolicyMemosGuidelines from "@/components/policy-memos-and-guidelines/page-policy-memos-and-guidelines"
 
 export const PolicyMemosGuidelines = () => {
     return(
-        <><AXNoResults /></>
+        <><PagePolicyMemosGuidelines /></>
     )
 }

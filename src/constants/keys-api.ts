@@ -16,5 +16,8 @@ export const API_KEYS = {
         POINT_OF_CONTACTS: {
             TITLE: 'point-of-contacts'
         },
+        POLICY_MEMOS_AND_GUIDELINES: {
+            TITLE: 'policy-memos-and-guidelines'
+        },
     },
 }

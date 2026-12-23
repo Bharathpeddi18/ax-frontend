@@ -17,7 +17,7 @@ export const KEYS_ROUTER = {
     ANNOUNCEMENTS: '/announcements',
     CALENDAR: '/calendar',
     KNOWLEDGE_ARTICLES: '/knowledge-articles',
-    POLICY_MEMOS_GUIDELINES: '/policy-memos-guidelines',
+    POLICY_MEMOS_AND_GUIDELINES: '/policy-memos-and-guidelines',
     POINT_OF_CONTACTS: '/point-of-contacts',
     QUICK_LINKS: '/quick-links',
     QUESTION_AND_ANSWERS: '/question-and-answers',

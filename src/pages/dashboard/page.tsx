@@ -9,7 +9,8 @@ import CardQuickLinks from '@/components/quick-links/card-quick-links';
 import CardCalendar from '@/components/calendar/card-calendar';
 import CardPointOfContact from '@/components/point-of-contacts/card-point-of-contacts';
 import AXPageHeader from '@/reusables/ax-page-header/ax-page-header';
-import CardAnnouncements from '@/components/announcements/card-announcements';
+import CardAnnouncements from '@/components/announcements/card-announcements';import CardQuestionsAnswers from '@/components/question-and-answers/card-question-and-answers';
+import CardPolicyMemosGuidelines from '@/components/policy-memos-and-guidelines/card-policy-memos-and-guidelines';
 
 // region Main Component
 export const Dashboard = () => {
@@ -46,19 +47,25 @@ export const Dashboard = () => {
             <ChartStudentsByGrade />
           </div>
           <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
-            <CardKnowledgeArticles />
-          </div>
-          <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
             <CardAnnouncements />
-          </div>
-          <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
-            <CardQuickLinks />
           </div>
           <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
             <CardCalendar />
           </div>
           <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
+            <CardKnowledgeArticles />
+          </div>
+          <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
             <CardPointOfContact />
+          </div>
+          <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
+            <CardPolicyMemosGuidelines />
+          </div>
+          <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
+            <CardQuestionsAnswers />
+          </div>
+          <div className="ax-col-span-12 md:ax-col-span-6 xl:ax-col-span-4">
+            <CardQuickLinks />
           </div>
         </div>
       </main>

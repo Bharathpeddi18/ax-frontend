@@ -1,5 +1,12 @@
 /* ==========================================================================
    Main CSS Entry Point (Statically Bundled, Zero FOUC / Zero Blinking)
+   Cascade Order (Low -> High Specificity / Override Priority):
+     1. Design Tokens        (:root variables, zero rendered rules)
+     2. Reset                (universal & element resets)
+     3. Base Styles          (html, body, typography & focus defaults)
+     4. Layout & Components  (app shell, reusables, composite add-ons)
+     5. Atomic Utilities     (composite -> single-property overrides)
+     6. States & Responsive  (pseudo-classes & breakpoint overrides)
    ========================================================================== */
 
 /* 1. Design Tokens */
@@ -21,50 +28,89 @@
 @import "./base/typography.css";
 @import "./base/accessibility.css";
 
-/* 4. Unified Component & Layout Styles (Bundled statically to prevent route flashing) */
+/* 4. Layout, Reusable Components & Feature Add-ons
+   (Loaded before utilities so utility classes can override component defaults) */
 @import "../../layout/ax-menu/ax-menu.css";
 @import "../../layout/ax-header/ax-header.css";
 @import "../../layout/ax-footer/ax-footer.css";
 @import "../../layout/ax-page-wrapper/ax-page-wrapper.css";
-@import "../../ax-reusable-components/ax-page-header/ax-page-header.css";
-@import "../../ax-reusable-components/ax-input/ax-input.css";
-@import "../../ax-reusable-components/ax-button/ax-button.css";
-@import "../../ax-reusable-components/ax-card/ax-card.css";
-@import "../../ax-reusable-components/ax-popover/ax-popover.css";
-@import "../../ax-reusable-components/ax-tabs-horizontal/ax-tabs-horizontal.css";
-@import "../../ax-reusable-components/ax-tabs-vertical/ax-tabs-vertical.css";
-@import "../../ax-reusable-components/ax-modal-popover/ax-modal-popover.css";
-@import "../../ax-reusable-components/ax-snackbar/ax-snackbar.css";
 
+@import "../../reusables/ax-page-header/ax-page-header.css";
+@import "../../reusables/ax-card/ax-card.css";
+@import "../../reusables/ax-button/ax-button.css";
+@import "../../reusables/ax-input/ax-input.css";
+@import "../../reusables/ax-popover/ax-popover.css";
+@import "../../reusables/ax-modal-popover/ax-modal-popover.css";
+@import "../../reusables/ax-tabs-horizontal/ax-tabs-horizontal.css";
+@import "../../reusables/ax-tabs-vertical/ax-tabs-vertical.css";
+@import "../../reusables/ax-snackbar/ax-snackbar.css";
 
-/* 5. Utilities */
 @import "./utility/kpi.css";
+@import "./utility/legends.css";
+
+/* 5. Atomic Utilities */
+/* 5a. Layout, Grid & Positioning (container first so spacing/sizing utilities can override it) */
+@import "./utility/container.css";
 @import "./utility/display.css";
 @import "./utility/flex.css";
 @import "./utility/grid.css";
 @import "./utility/order.css";
+@import "./utility/columns.css";
+@import "./utility/columns-break.css";
+@import "./utility/table.css";
 @import "./utility/positions.css";
+@import "./utility/z-index.css";
+@import "./utility/isolation.css";
+
+/* 5b. Spacing & Sizing */
 @import "./utility/spacing.css";
 @import "./utility/sizing.css";
+
+/* 5c. Typography (composite typography first, granular overrides after) */
 @import "./utility/typography.css";
-@import "./utility/spacing.css";
 @import "./utility/font-style.css";
 @import "./utility/font-variants.css";
+@import "./utility/line-height.css";
+@import "./utility/letter-spacing.css";
+@import "./utility/text-align.css";
 @import "./utility/vertical-align.css";
+@import "./utility/text-transform.css";
+@import "./utility/text-overflow.css";
+@import "./utility/text-wrap.css";
+@import "./utility/white-space.css";
+@import "./utility/word-break.css";
+@import "./utility/line-clamp.css";
+@import "./utility/decoration.css";
+@import "./utility/list.css";
+
+/* 5d. Colors, Backgrounds, Borders & Effects */
 @import "./utility/colors.css";
 @import "./utility/background.css";
 @import "./utility/borders.css";
 @import "./utility/divide.css";
 @import "./utility/ring.css";
+@import "./utility/outline.css";
 @import "./utility/shadows.css";
 @import "./utility/opacity.css";
 @import "./utility/filter.css";
 @import "./utility/mix-blend.css";
+
+/* 5e. Media, Overflow & Visibility */
 @import "./utility/aspect-ratio.css";
 @import "./utility/object.css";
 @import "./utility/overflow.css";
 @import "./utility/visibility.css";
-@import "./utility/z-index.css";
+@import "./utility/svg.css";
+@import "./utility/content.css";
+
+/* 5f. Forms & Controls */
+@import "./utility/forms.css";
+@import "./utility/accent.css";
+@import "./utility/appearance.css";
+@import "./utility/caret.css";
+@import "./utility/field-sizing.css";
+
+/* 5g. Interaction, Transitions & Motion */
 @import "./utility/cursor.css";
 @import "./utility/pointer-events.css";
 @import "./utility/user-select.css";
@@ -74,39 +120,14 @@
 @import "./utility/transition.css";
 @import "./utility/transform.css";
 @import "./utility/animation.css";
-@import "./utility/forms.css";
-@import "./utility/table.css";
-@import "./utility/columns.css";
-@import "./utility/columns-break.css";
-@import "./utility/field-sizing.css";
-@import "./utility/decoration.css";
-@import "./utility/text-align.css";
-@import "./utility/text-transform.css";
-@import "./utility/text-overflow.css";
-@import "./utility/text-wrap.css";
-@import "./utility/line-clamp.css";
-@import "./utility/line-height.css";
-@import "./utility/letter-spacing.css";
-@import "./utility/white-space.css";
-@import "./utility/word-break.css";
-@import "./utility/list.css";
-@import "./utility/accent.css";
-@import "./utility/appearance.css";
-@import "./utility/caret.css";
-@import "./utility/outline.css";
-@import "./utility/svg.css";
-@import "./utility/content.css";
-@import "./utility/isolation.css";
-@import "./utility/container.css";
 @import "./utility/will-change.css";
 @import "./utility/motion.css";
+
+/* 5h. Directionality, Accessibility & Print Overrides */
 @import "./utility/rtl.css";
-@import "./utility/print.css";
 @import "./utility/accessibility.css";
+@import "./utility/print.css";
 
-/* Add-ons */
-@import "./utility/legends.css";
-
-/* 6. States & Responsive */
+/* 6. States & Responsive (highest override priority) */
 @import "./utility/states.css";
 @import "./responsive/responsive.css";

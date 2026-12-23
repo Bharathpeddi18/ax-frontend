@@ -1,13 +1,11 @@
 import './assets/css/index.css';
-import './app/layout.css';
+import './pages/layout.css';
 
 import ServiceWorker from './services/service-worker';
-import { userContext } from './contexts/user-context';
 import { AppRouter } from './app-router';
-import { useContext, useEffect } from 'react';
-import { apiFetch } from './services/api-fetch';
+import { useContext } from 'react';
 import { pageLoaderGContext } from './contexts/pageloader-g-context';
-import AXPageLoader from './ax-reusable-components/ax-page-loader/ax-page-loader';
+import AXPageLoader from './reusables/ax-page-loader/ax-page-loader';
 
 export function App() {
   const { isLoadingG } = useContext(pageLoaderGContext)

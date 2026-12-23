@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
+import App from './app';
 import { UserContextProvider } from './contexts/user-context';
 import { PageLoaderGContextProvider } from './contexts/pageloader-g-context';
 import { BrowserRouter } from 'react-router-dom';

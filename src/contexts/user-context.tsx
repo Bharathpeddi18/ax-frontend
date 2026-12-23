@@ -7,7 +7,7 @@ interface I_userGroup {
     code: string
 }
 
-interface I_userDetails {
+export interface I_userDetails {
     id: string
     first_name: string
     last_name: string | null

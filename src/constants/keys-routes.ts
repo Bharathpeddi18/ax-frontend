@@ -1,5 +1,11 @@
 export const KEYS_ROUTER = {
+    HOME: '/',
+
+    // Auth
+    LOGIN: '/auth/login',
+
     HOME_STUDENT: '/home-student',
+    
     DASHBOARD_STUDENT: '/dashboard-student',
 
     CREATE_STUDENT: '/create-student',
@@ -11,9 +17,13 @@ export const KEYS_ROUTER = {
     ANNOUNCEMENTS: '/announcements',
     CALENDAR: '/calendar',
     KNOWLEDGE_ARTICLES: '/knowledge-articles',
-    POLICY_GUIDELINES: '/policy-guidelines',
+    POLICY_MEMOS_GUIDELINES: '/policy-memos-guidelines',
     POINT_OF_CONTACTS: '/point-of-contacts',
     QUICK_LINKS: '/quick-links',
+    QUESTION_AND_ANSWERS: '/question-and-answers',
 
     SETTINGS: '/settings',
+
+    UNKNOWN: '*',
+    PAGE_NOT_FOUND: '/page-not-found'
 }

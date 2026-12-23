@@ -2,12 +2,12 @@ import { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import Icon from '@/assets/icons'
-import AXButton from '@/ax-reusable-components/ax-button/ax-button'
-import AXPopover from '@/ax-reusable-components/ax-popover/ax-popover'
+import AXButton from '@/reusables/ax-button/ax-button'
+import AXPopover from '@/reusables/ax-popover/ax-popover'
 import { sUserLogout } from '@/components/login/service'
 import { userContext } from '@/contexts/user-context'
-import AXCard from '@/ax-reusable-components/ax-card/ax-card'
-import AXBadge from '@/ax-reusable-components/ax-mini-components/ax-badge/ax-badge'
+import AXCard from '@/reusables/ax-card/ax-card'
+import AXBadge from '@/reusables/ax-mini-components/ax-badge/ax-badge'
 
 
 export default function HeaderProfile() {

@@ -1,120 +1,70 @@
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
-import AXCard from '@/ax-reusable-components/ax-card/ax-card';
+import { Link, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import AXButton from '@/reusables/ax-button/ax-button';
+import AXCard from '@/reusables/ax-card/ax-card';
+import AXNoResults from '@/reusables/ax-no-results/ax-no-results';
 import { KEYS_ROUTER } from '@/constants/keys-routes';
-import { useNavigate } from 'react-router-dom';
-
-const quickLinks = [
-  {
-    id: 1,
-    title: 'CBSE Results',
-    description: 'Check CBSE examination results and related updates.',
-    url: 'https://results.cbse.nic.in',
-    isActive: true,
-  },
-  {
-    id: 2,
-    title: 'National Scholarship Portal',
-    description: 'Access scholarship applications, status and eligibility details.',
-    url: 'https://scholarships.gov.in',
-    isActive: true,
-  },
-  {
-    id: 3,
-    title: 'Education News',
-    description: 'View the latest education news, exams and academic updates.',
-    url: 'https://www.thehindu.com/education/',
-    isActive: true,
-  },
-  {
-    id: 4,
-    title: 'Previous Results Portal',
-    description: 'Access previous examination results.',
-    url: 'https://example.com',
-    isActive: true,
-  },
-  {
-    id: 5,
-    title: 'CBSE Academic',
-    description: 'Access CBSE curriculum, circulars, academic resources and updates.',
-    url: 'https://cbseacademic.nic.in',
-    isActive: true,
-  },
-  {
-    id: 6,
-    title: 'NCERT',
-    description: 'Access NCERT textbooks, publications and educational resources.',
-    url: 'https://ncert.nic.in',
-    isActive: true,
-  },
-  {
-    id: 7,
-    title: 'DIKSHA',
-    description: 'Explore digital learning resources for students and teachers.',
-    url: 'https://diksha.gov.in',
-    isActive: true,
-  },
-  {
-    id: 8,
-    title: 'National Testing Agency',
-    description: 'View examination notifications, registrations and results.',
-    url: 'https://nta.ac.in',
-    isActive: true,
-  },
-  {
-    id: 9,
-    title: 'DigiLocker',
-    description: 'Access digital academic certificates, marksheets and documents.',
-    url: 'https://www.digilocker.gov.in',
-    isActive: true,
-  },
-  {
-    id: 10,
-    title: 'SWAYAM',
-    description: 'Access online courses and learning resources across subjects.',
-    url: 'https://swayam.gov.in',
-    isActive: true,
-  },
-];
+import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
+import { fetchQuickLinksAll } from './services';
+import { I_QuickLinks } from './types';
+import { useMemo } from 'react';
 
 export const CardQuickLinks = () => {
   const navigate = useNavigate();
-  const items = quickLinks.filter((i) => i.isActive).slice(0, 10);
+
+  const { data: quickLinksAllData } = useQuery({
+    queryKey: [KEYS_CACHE_TAN_STACK.QUICK_LINKS.ALL],
+    queryFn: fetchQuickLinksAll,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+    refetchOnMount: true,
+    retry: 1,
+  });
+
+  const filteredQuickLinks: I_QuickLinks[] = useMemo(() => {
+    if (quickLinksAllData && quickLinksAllData.length > 0) {
+      return quickLinksAllData
+        .filter((item: I_QuickLinks) => !item.is_archived)
+        .slice(0, 3);
+    } else {
+      return [];
+    }
+  }, [quickLinksAllData]);
 
   return (
     <AXCard
       propsSize="lg"
       propsHeaderClassName="ax-pt-2 ax-pb-0"
-      propsBodyClassName="ax-py-0"
+      propsBodyClassName="ax-py-0 ax-divide-y ax-divide-gray-300"
       propsHeader={
         <div className="ax-flex ax-items-center ax-gap-1">
           <h3 className="ax-text-md ax-font-semibold ax-title-border ax-title-border-primary" tabIndex={0}>
             Quick Links
           </h3>
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <AXButton
-              propsLabel="View All"
-              propsSize="sm"
-              className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap"
-              onClick={() => navigate(KEYS_ROUTER.QUICK_LINKS)}
-            />
+            <Link to={KEYS_ROUTER.QUICK_LINKS} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
           </div>
         </div>
       }
       propsBody={
-        <div className="ax-flex ax-flex-col">
-          {items.map(({ id, url, title, description }) => (
-            <div key={id} className="ax-py-1">
+        filteredQuickLinks.length > 0 ? (
+          filteredQuickLinks.map((item: I_QuickLinks) => (
+            <div key={item.id} className="ax-flex ax-flex-col ax-py-3">
               <a
-                href={url}
+                href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ax-inline-block ax-text-sm ax-font-semibold ax-text-primary ax-no-underline hover:ax-underline"
+                className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary hover:ax-underline"
               >
-                {title}
+                {item.title}
               </a>
             </div>
-          ))}
-        </div>
+          ))
+        ) : (
+          <AXNoResults />
+        )
       }
     />
   );

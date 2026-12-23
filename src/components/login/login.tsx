@@ -1,9 +1,9 @@
 import './login.css'
 
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
-import AXCard from '@/ax-reusable-components/ax-card/ax-card';
-import AXInputText from '@/ax-reusable-components/ax-input/ax-input-text/ax-input-text';
-import AXInputPassword from '@/ax-reusable-components/ax-input/ax-input-password/ax-input-password';
+import AXButton from '@/reusables/ax-button/ax-button';
+import AXCard from '@/reusables/ax-card/ax-card';
+import AXInputText from '@/reusables/ax-input/ax-input-text/ax-input-text';
+import AXInputPassword from '@/reusables/ax-input/ax-input-password/ax-input-password';
 import { useContext, useState } from 'react';
 import bgLogin from '@/assets/images/bg-login.png';
 import ApplicationLogo from '../../assets/images/application-logo.png';
@@ -73,7 +73,6 @@ export const Login = () => {
     >
       <div className="ax-w-full ax-max-w-md">
         <AXCard
-          propsClassName="ax-bg-glass"
           propsSize="lg"
           propsHeaderClassName="ax-pb-0 ax-border-0"
           propsBodyClassName='ax-login-h'

@@ -1,64 +1,64 @@
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
-import AXCard from '@/ax-reusable-components/ax-card/ax-card';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import AXButton from '@/reusables/ax-button/ax-button';
+import AXCard from '@/reusables/ax-card/ax-card';
+import AXNoResults from '@/reusables/ax-no-results/ax-no-results';
 import { KEYS_ROUTER } from '@/constants/keys-routes';
-
-const announcements = [
-  { id: 1, title: 'Annual Sports Day', description: 'The annual sports day will be conducted on 15 October. Students participating in events should report to their respective class teachers before the scheduled event time.', updatedBy: 'School Admin', updatedAt: '2026-10-03T10:30:00', isArchived: false },
-  { id: 2, title: 'Parent Teacher Meeting', description: 'The parent teacher meeting for all classes is scheduled for this Saturday. Parents are requested to attend and discuss student academic progress with the respective teachers.', updatedBy: 'Principal', updatedAt: '2026-10-02T14:20:00', isArchived: false },
-  { id: 3, title: 'School Holiday Notice', description: 'The school will remain closed on Monday due to the public holiday. Regular classes and other academic activities will resume from Tuesday as per the normal schedule.', updatedBy: 'School Admin', updatedAt: '2026-10-01T09:15:00', isArchived: false },
-  { id: 4, title: 'Old Announcement', description: 'This announcement has been archived.', updatedBy: 'Admin', updatedAt: '2026-09-10T09:00:00', isArchived: true },
-];
-
-const formatDate = (d: string) =>
-  new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-
-const formatTime = (d: string) =>
-  new Date(d).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
+import { fetchAnnouncementsAll } from './services';
+import { I_Announcements } from './types';
+import { formatDateToString } from '@/global';
+import { useMemo } from 'react';
 
 export const CardAnnouncements = () => {
   const navigate = useNavigate();
-  const items = announcements.filter((i) => !i.isArchived).slice(0, 3);
+
+  const { data: announcementAllData } = useQuery({
+    queryKey: [KEYS_CACHE_TAN_STACK.ANNOUNCEMENTS.ALL],
+    queryFn: fetchAnnouncementsAll,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+    refetchOnMount: true,
+    retry: 1,
+  });
+
+  const filteredAnnouncements: I_Announcements[] = useMemo(() => {
+    if (announcementAllData && announcementAllData.length > 0) {
+      return announcementAllData.filter((item: I_Announcements) => !item.is_archived).slice(0, 3)
+    }
+    else {
+      return []
+    }
+  }, [announcementAllData])
 
   return (
     <AXCard
       propsSize="lg"
       propsHeaderClassName="ax-pt-2 ax-pb-0"
-      propsBodyClassName="ax-py-0"
+      propsBodyClassName="ax-py-0 ax-divide-y ax-divide-gray-300"
       propsHeader={
         <div className="ax-flex ax-items-center ax-gap-1">
           <h3 className="ax-text-md ax-font-semibold ax-title-border ax-title-border-primary" tabIndex={0}>
             Announcements
           </h3>
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <AXButton
-              propsLabel="View All"
-              propsSize="sm"
-              className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap"
-              onClick={() => navigate(KEYS_ROUTER.ANNOUNCEMENTS)}
-            />
+            <Link to={KEYS_ROUTER.ANNOUNCEMENTS} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
           </div>
         </div>
       }
       propsBody={
-        <div className="ax-flex ax-flex-col ax-divide-y ax-divide-gray-300">
-          {items.map(({ id, title, description, updatedBy, updatedAt }) => (
-            <div key={id} className="ax-py-3">
-              <h2 className="ax-text-sm ax-font-semibold ax-text-primary ax-mb-1">{title}</h2>
-              <div
-                className="ax-line-clamp-2 ax-text-sm ax-font-normal ax-text-base ax-m-0"
-                dangerouslySetInnerHTML={{ __html: description }}
-              />
-              <div className="ax-flex ax-flex-wrap ax-items-center ax-gap-1 ax-mt-1 ax-text-xs ax-text-gray-500 ax-line-clamp-1">
-                <span>Updated by <span className="ax-font-medium ax-text-gray-700">{updatedBy}</span></span>
-                <span>|</span>
-                <span>{formatDate(updatedAt)}</span>
-                <span>|</span>
-                <span>{formatTime(updatedAt)}</span>
-              </div>
+        filteredAnnouncements.length > 0 ? 
+        filteredAnnouncements.map((item: I_Announcements) => (
+          <div className="ax-flex ax-flex-col ax-py-3">
+            <h2 className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</h2>
+            <div className="ax-line-clamp-3 ax-text-break ax-text-sm ax-font-normal" dangerouslySetInnerHTML={{ __html: item.description }}/>
+            <div className="ax-line-clamp-1 ax-text-xs ax-text-gray-500">
+              Updated by {item.modifier.first_name} {item.modifier?.last_name} | {formatDateToString(item.modified_at, 'datetime')}
             </div>
-          ))}
-        </div>
+          </div>))
+        : <AXNoResults/>
       }
     />
   );

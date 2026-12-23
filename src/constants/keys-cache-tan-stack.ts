@@ -19,4 +19,8 @@ export const KEYS_CACHE_TAN_STACK = {
         ALL: 'point_of_contacts:all',
         BY_ID:(id:string) => `point_of_contacts:${id}`
     },
+    POLICY_MEMOS_AND_GUIDELINES: {
+        ALL: 'policy_memos_and_guidelines:all',
+        BY_ID:(id:string) => `policy_memos_and_guidelines:${id}`
+    },
 }

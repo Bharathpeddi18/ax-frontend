@@ -92,7 +92,7 @@ export const AppRouter = () => {
                 <Route path={KEYS_ROUTER.CALENDAR} element={<Calendar />} />
                 <Route path={KEYS_ROUTER.KNOWLEDGE_ARTICLES} element={<KnowledgeArticles />} />
                 <Route path={KEYS_ROUTER.POINT_OF_CONTACTS} element={<PointsOfContacts />} />
-                <Route path={KEYS_ROUTER.POLICY_MEMOS_GUIDELINES} element={<PolicyMemosGuidelines />} />
+                <Route path={KEYS_ROUTER.POLICY_MEMOS_AND_GUIDELINES} element={<PolicyMemosGuidelines />} />
                 <Route path={KEYS_ROUTER.QUICK_LINKS} element={<QuickLinks/>} />
                 <Route path={KEYS_ROUTER.QUESTION_AND_ANSWERS} element={<QuestionAndAnswers/>} />
 

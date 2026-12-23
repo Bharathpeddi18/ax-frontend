@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import Icon from '@/assets/icons';
-import AXTabsHorizontal from '@/ax-reusable-components/ax-tabs-horizontal/ax-tabs-horizontal';
-import AXBadge from '@/ax-reusable-components/ax-mini-components/ax-badge/ax-badge';
+import AXTabsHorizontal from '@/reusables/ax-tabs-horizontal/ax-tabs-horizontal';
+import AXBadge from '@/reusables/ax-mini-components/ax-badge/ax-badge';
 import { NOTIFICATION_TYPE } from '@/../global-config';
 import { SAMPLE_NOTIFICATIONS, type NotificationItem } from '../sample-data';
 import './notification-content.css';

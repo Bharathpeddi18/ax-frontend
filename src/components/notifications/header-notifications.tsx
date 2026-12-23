@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Icon from '@/assets/icons';
-import AXPopover from '@/ax-reusable-components/ax-popover/ax-popover';
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
+import AXPopover from '@/reusables/ax-popover/ax-popover';
+import AXButton from '@/reusables/ax-button/ax-button';
 import NotificationContent from './notification-content/notification-content';
 
 export default function HeaderNotifications() {

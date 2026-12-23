@@ -1,20 +1,28 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
-import DashboardStudentPage from './app/dashboard-student/page';
-import CreateStudentPage from './app/create-student/page';
-import StudentSubmissionsPage from './app/list-student/page';
-import SettingsPage from './app/settings/page';
+import { Navigate, Route, Routes } from "react-router-dom"
 import Footer from './layout/ax-footer/ax-footer';
 import Header from './layout/ax-header/ax-header';
 import Menu from './layout/ax-menu/ax-menu';
 import PageWrapper from './layout/ax-page-wrapper/ax-page-wrapper';
 import Chat from './ai/chat/chat';
-import AXPageNotFound from './ax-reusable-components/ax-page-not-found';
 import { useContext, useEffect, useState } from "react";
 import { apiFetch } from "./services/api-fetch";
 import { pageLoaderGContext } from "./contexts/pageloader-g-context";
 import { userContext } from "./contexts/user-context";
 import Login from "./components/login/login";
 import AppBanner from "./components/app-banner/app-banner";
+import AXPageNotFound from "./reusables/ax-page-not-found";
+import { Dashboard } from "./pages/dashboard/page";
+import { Create } from "./pages/create/page";
+import { List } from "./pages/list/page";
+import { Settings } from "./pages/settings/page";
+import { KEYS_ROUTER } from "./constants/keys-routes";
+import { Announcements } from "./pages/announcements/page";
+import { Calendar } from "./pages/calendar/calendar";
+import { KnowledgeArticles } from "./pages/knowledge-articles/page";
+import { PointsOfContacts } from "./pages/point-of-contacts/page";
+import { PolicyMemosGuidelines } from "./pages/policy-memos-guidelines/page";
+import { QuickLinks } from "./pages/quick-links/page";
+import { QuestionAndAnswers } from "./pages/question-and-answers/page";
 
 export const AppRouter = () => {
     const { userData, setUserData } = useContext(userContext)
@@ -57,8 +65,8 @@ export const AppRouter = () => {
         return(
             <>
             <Routes>
-                <Route path="/login" element={<Login />} />
-                <Route path="*" element={<Navigate to='/login' replace/>} />
+                <Route path={KEYS_ROUTER.LOGIN} element={<Login />} />
+                <Route path={KEYS_ROUTER.UNKNOWN} element={<Navigate to={KEYS_ROUTER.LOGIN} replace/>} />
             </Routes>
             </>
         )
@@ -70,16 +78,27 @@ export const AppRouter = () => {
             <Header />
             <PageWrapper>
             <Routes>
-                <Route path="/" element={<DashboardStudentPage />} />
-                <Route path="/dashboard-student" element={<DashboardStudentPage />} />
-                <Route path="/create-student" element={<CreateStudentPage />} />
-                <Route path="/list-student" element={<StudentSubmissionsPage />} />
-                <Route path="/settings" element={<SettingsPage />} />
+
+                <Route path={KEYS_ROUTER.UNKNOWN} element={<Navigate to={KEYS_ROUTER.PAGE_NOT_FOUND} replace />} />
+                <Route path={KEYS_ROUTER.LOGIN} element={<Navigate to={KEYS_ROUTER.HOME} replace />} />
+
+                <Route path={KEYS_ROUTER.HOME} element={<Dashboard />} />
+                <Route path={KEYS_ROUTER.HOME_STUDENT} element={<Dashboard />} />
+                <Route path={KEYS_ROUTER.DASHBOARD_STUDENT} element={<Dashboard />} />
+                <Route path={KEYS_ROUTER.CREATE_STUDENT} element={<Create />} />
+                <Route path={KEYS_ROUTER.LIST_STUDENT} element={<List />} />
                 
-                <Route path='/page-not-found' element={<AXPageNotFound />} />
+                <Route path={KEYS_ROUTER.ANNOUNCEMENTS} element={<Announcements />} />
+                <Route path={KEYS_ROUTER.CALENDAR} element={<Calendar />} />
+                <Route path={KEYS_ROUTER.KNOWLEDGE_ARTICLES} element={<KnowledgeArticles />} />
+                <Route path={KEYS_ROUTER.POINT_OF_CONTACTS} element={<PointsOfContacts />} />
+                <Route path={KEYS_ROUTER.POLICY_MEMOS_GUIDELINES} element={<PolicyMemosGuidelines />} />
+                <Route path={KEYS_ROUTER.QUICK_LINKS} element={<QuickLinks/>} />
+                <Route path={KEYS_ROUTER.QUESTION_AND_ANSWERS} element={<QuestionAndAnswers/>} />
+
+                <Route path={KEYS_ROUTER.SETTINGS} element={<Settings />} />
                 
-                <Route path="*" element={<Navigate to="/page-not-found" replace />} />
-                <Route path="/login" element={<Navigate to="/" replace />} />
+                <Route path={KEYS_ROUTER.PAGE_NOT_FOUND} element={<AXPageNotFound />} />
             </Routes>
             </PageWrapper>
             <Footer />

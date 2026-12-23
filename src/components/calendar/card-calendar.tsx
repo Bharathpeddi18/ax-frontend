@@ -1,7 +1,7 @@
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
-import AXCard from '@/ax-reusable-components/ax-card/ax-card';
+import AXButton from '@/reusables/ax-button/ax-button';
+import AXCard from '@/reusables/ax-card/ax-card';
 import { KEYS_ROUTER } from '@/constants/keys-routes';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export enum CALENDAR_CATEGORIES {
     general = 'general',
@@ -112,20 +112,11 @@ export const CardCalendar = () => {
             propsBodyClassName="ax-pt-0"
             propsHeader={
                 <div className="ax-flex ax-items-center ax-gap-1">
-                    <h3
-                        className="ax-text-md ax-font-semibold ax-title-border ax-title-border-primary"
-                        tabIndex={0}
-                    >
+                    <h3 className="ax-text-md ax-font-semibold ax-title-border ax-title-border-primary" tabIndex={0}>
                         Upcoming Events
                     </h3>
-
                     <div className="ax-flex ax-items-center ax-ms-auto">
-                        <AXButton
-                            propsLabel="View All"
-                            propsSize="sm"
-                            className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-                            onClick={() => navigate(KEYS_ROUTER.CALENDAR)}
-                        />
+                        <Link to={KEYS_ROUTER.CALENDAR} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
                     </div>
                 </div>
             }

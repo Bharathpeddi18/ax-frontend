@@ -12,13 +12,6 @@ export interface MenuItem {
 }
 
 export const menusConfig: MenuItem[] = [
-  // {
-  //   label: 'Home',
-  //   icon: 'house',
-  //   path: KEYS_ROUTER.DASHBOARD_STUDENT,
-  //   activePath: [KEYS_ROUTER.DASHBOARD_STUDENT],
-  //   roles: ['student'],
-  // },
   {
     label: 'Dashboard',
     icon: 'grid',
@@ -40,16 +33,6 @@ export const menusConfig: MenuItem[] = [
     activePath: [KEYS_ROUTER.LIST_STUDENT, KEYS_ROUTER.DETAILS_STUDENT],
     roles: ['owner'],
   },
-  {
-    label: 'Learn',
-    icon: 'book',
-    path: '/learn',
-    activePath: ['/learn'],
-    roles: ['owner'],
-  },
-
-
-  // Shared
   {
     label: 'Announcements',
     icon: 'megaphone',
@@ -74,8 +57,8 @@ export const menusConfig: MenuItem[] = [
   {
     label: 'Policy Memos & Guidelines',
     icon: 'folder2',
-    path: KEYS_ROUTER.POLICY_GUIDELINES,
-    activePath: [KEYS_ROUTER.POLICY_GUIDELINES],
+    path: KEYS_ROUTER.POLICY_MEMOS_GUIDELINES,
+    activePath: [KEYS_ROUTER.POLICY_MEMOS_GUIDELINES],
     roles: ['owner', 'student'],
   },
   {
@@ -86,14 +69,19 @@ export const menusConfig: MenuItem[] = [
     roles: ['owner', 'student'],
   },
   {
+    label: 'Question & Answers',
+    icon: 'question-octagon',
+    path: KEYS_ROUTER.QUESTION_AND_ANSWERS,
+    activePath: [KEYS_ROUTER.QUESTION_AND_ANSWERS],
+    roles: ['owner', 'student'],
+  },
+  {
     label: 'Quick Links',
     icon: 'link-45deg',
     path: KEYS_ROUTER.QUICK_LINKS,
     activePath: [KEYS_ROUTER.QUICK_LINKS],
     roles: ['owner', 'student'],
   },
-
-  // Owner only
   {
     label: 'Settings',
     icon: 'gear',

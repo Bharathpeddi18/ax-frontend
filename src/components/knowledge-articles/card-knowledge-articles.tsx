@@ -1,64 +1,74 @@
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
-import AXCard from '@/ax-reusable-components/ax-card/ax-card';
+import { Link, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import AXButton from '@/reusables/ax-button/ax-button';
+import AXCard from '@/reusables/ax-card/ax-card';
+import AXNoResults from '@/reusables/ax-no-results/ax-no-results';
 import { KEYS_ROUTER } from '@/constants/keys-routes';
-import { useNavigate } from 'react-router-dom';
-
-const knowledgeArticles = [
-  { id: 1, title: 'Student Attendance Guidelines', description: '<p>Student attendance should be recorded accurately during every morning and afternoon session. Teachers should verify attendance before completing the session and ensure students on approved leave are properly marked. Any incorrect attendance information should be reported and corrected through the appropriate school administration process.</p>', updatedBy: 'Harsha', updatedAt: '2026-10-03T10:30:00', isArchived: false },
-  { id: 2, title: 'Academic Year Configuration', description: '<p>The academic year configuration determines the currently active academic period throughout the application. Student classes, sections, teachers, attendance and other academic information are associated with the active academic year to maintain historical information correctly.</p>', updatedBy: 'Bharath', updatedAt: '2026-10-02T15:45:00', isArchived: false },
-  { id: 3, title: 'Student Profile Management', description: '<p>Student profiles contain personal information, parent details, academic information, documents and school-related information. Administrators should ensure all required details are completed and verified during admission before the student\'s profile becomes active.</p>', updatedBy: 'Admin', updatedAt: '2026-10-01T09:15:00', isArchived: false },
-  { id: 4, title: 'Previous Admission Guidelines', description: '<p>Archived article.</p>', updatedBy: 'Admin', updatedAt: '2026-09-15T09:00:00', isArchived: true },
-];
-
-const formatDate = (d: string) =>
-  new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-
-const formatTime = (d: string) =>
-  new Date(d).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
+import { fetchKnowledgeArticlesAll } from './services';
+import { formatDateToString } from '@/global';
+import { useMemo } from 'react';
+import { I_KnowledgeArticles } from './types';
 
 export const CardKnowledgeArticles = () => {
   const navigate = useNavigate();
-  const articles = knowledgeArticles.filter((a) => !a.isArchived).slice(0, 3);
+
+  const { data: knowledgeArticlesAllData } = useQuery({
+    queryKey: [KEYS_CACHE_TAN_STACK.KNOWLEDGE_ARTICLES.ALL],
+    queryFn: fetchKnowledgeArticlesAll,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+    refetchOnMount: true,
+    retry: 1,
+  });
+
+  const filteredKnowledgeArticles: I_KnowledgeArticles[] = useMemo(() => {
+    if (knowledgeArticlesAllData && knowledgeArticlesAllData.length > 0) {
+      return knowledgeArticlesAllData
+        .filter((item: I_KnowledgeArticles) => !item.is_archived)
+        .slice(0, 3);
+    } else {
+      return [];
+    }
+  }, [knowledgeArticlesAllData]);
 
   return (
     <AXCard
       propsSize="lg"
       propsHeaderClassName="ax-pt-2 ax-pb-0"
-      propsBodyClassName="ax-py-0"
+      propsBodyClassName="ax-py-0 ax-divide-y ax-divide-gray-300"
       propsHeader={
         <div className="ax-flex ax-items-center ax-gap-1">
           <h3 className="ax-text-md ax-font-semibold ax-title-border ax-title-border-primary" tabIndex={0}>
             Knowledge Articles
           </h3>
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <AXButton
-              propsLabel="View All"
-              propsSize="sm"
-              className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-              onClick={() => navigate(KEYS_ROUTER.KNOWLEDGE_ARTICLES)}
-            />
+            <Link to={KEYS_ROUTER.KNOWLEDGE_ARTICLES} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
           </div>
         </div>
       }
       propsBody={
-        <div className="ax-flex ax-flex-col ax-divide-y ax-divide-gray-300">
-          {articles.map(({ id, title, description, updatedBy, updatedAt }) => (
-            <div key={id} className="ax-py-3 ax-line-clamp-2">
-              <h2 className="ax-text-sm ax-font-semibold ax-text-primary ax-mb-1">{title}</h2>
+        filteredKnowledgeArticles.length > 0 ? (
+          filteredKnowledgeArticles.map((item: I_KnowledgeArticles) => (
+            <div key={item.id} className="ax-flex ax-flex-col ax-py-3">
+              <h2 className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">
+                {item.title}
+              </h2>
               <div
-                className="ax-line-clamp-2 ax-text-sm ax-font-normal ax-text-base"
-                dangerouslySetInnerHTML={{ __html: description }}
+                className="ax-line-clamp-3 ax-text-break ax-text-sm ax-font-normal"
+                dangerouslySetInnerHTML={{ __html: item.description }}
               />
-              <div className="ax-flex ax-flex-wrap ax-items-center ax-gap-1 ax-mt-1 ax-text-xs ax-text-gray-500 ax-line-clamp-1">
-                <span>Updated by <span className="ax-font-medium ax-text-gray-700">{updatedBy}</span></span>
-                <span>|</span>
-                <span>{formatDate(updatedAt)}</span>
-                <span>|</span>
-                <span>{formatTime(updatedAt)}</span>
+              <div className="ax-line-clamp-1 ax-text-xs ax-text-gray-500">
+                Updated by {item.modifier.first_name} {item.modifier?.last_name} |{' '}
+                {formatDateToString(item.modified_at, 'datetime')}
               </div>
             </div>
-          ))}
-        </div>
+          ))
+        ) : (
+          <AXNoResults />
+        )
       }
     />
   );

@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { MenuItem, menusConfig } from './ax-menu-config';
 import ApplicationLogo from '../../assets/images/application-logo.png';
 import { Icon } from '@/assets/icons';
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
+import AXButton from '@/reusables/ax-button/ax-button';
+import { KEYS_ROUTER } from '@/constants/keys-routes';
 
 // region Interfaces
 export interface MenuProps {
@@ -30,7 +31,7 @@ export const Menu: React.FC<MenuProps> = ({
     >
       {/* Menu Header */}
       <div className="ax-menu-header ax-relative ax-px-4 ax-py-2 ax-border-b ax-border-gray-500 ax-flex ax-items-center">
-        <Link to="/" className="ax-flex ax-align-items-center ax-gap-2" title="AstraX - Student Management Portal">
+        <Link to={KEYS_ROUTER.HOME} className="ax-flex ax-align-items-center ax-gap-2" title="AstraX - Student Management Portal">
           <img
             src={ApplicationLogo}
             alt="AstraX Logo"

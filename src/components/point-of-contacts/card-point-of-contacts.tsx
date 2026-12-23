@@ -1,66 +1,44 @@
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
-import AXCard from '@/ax-reusable-components/ax-card/ax-card';
+import { Link, useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import AXButton from '@/reusables/ax-button/ax-button';
+import AXCard from '@/reusables/ax-card/ax-card';
+import AXNoResults from '@/reusables/ax-no-results/ax-no-results';
 import Icon from '@/assets/icons';
-import { useNavigate } from 'react-router-dom';
 import { KEYS_ROUTER } from '@/constants/keys-routes';
-
-const pointOfContact = [
-  {
-    id: 1,
-    name: 'Dr. Rajesh Kumar',
-    designation: 'Principal',
-    email: 'principal@school.edu.in',
-    isActive: true,
-  },
-  {
-    id: 2,
-    name: 'Anitha Reddy',
-    designation: 'Academic Coordinator',
-    email: 'academics@school.edu.in',
-    isActive: true,
-  },
-  {
-    id: 3,
-    name: 'Suresh Babu',
-    designation: 'Administration Officer',
-    email: 'admin@school.edu.in',
-    isActive: true,
-  },
-  {
-    id: 4,
-    name: 'Priya Sharma',
-    designation: 'Student Welfare Coordinator',
-    email: 'studentwelfare@school.edu.in',
-    isActive: true,
-  },
-  {
-    id: 5,
-    name: 'Arun Kumar',
-    designation: 'Examination Coordinator',
-    email: 'exams@school.edu.in',
-    isActive: true,
-  },
-  {
-    id: 6,
-    name: 'Lakshmi Devi',
-    designation: 'Parent Relations Coordinator',
-    email: 'parents@school.edu.in',
-    isActive: true,
-  },
-];
+import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
+import { fetchPointOfContactsAll } from './services';
+import { I_PointOfContacts } from './types';
+import { useMemo } from 'react';
 
 export const CardPointOfContact = () => {
   const navigate = useNavigate();
 
-  const contacts = pointOfContact
-    .filter((contact) => contact.isActive)
-    .slice(0, 4);
+  const { data: pointsOfContactAllData } = useQuery({
+    queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL],
+    queryFn: fetchPointOfContactsAll,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+    refetchOnMount: true,
+    retry: 1,
+  });
+
+  const filteredPointsOfContact: I_PointOfContacts[] = useMemo(() => {
+    if (pointsOfContactAllData && pointsOfContactAllData.length > 0) {
+      return pointsOfContactAllData
+        .filter((item: I_PointOfContacts) => !item.is_archived)
+        .slice(0, 4);
+    } else {
+      return [];
+    }
+  }, [pointsOfContactAllData]);
 
   return (
     <AXCard
       propsSize="lg"
       propsHeaderClassName="ax-pt-2 ax-pb-0"
-      propsBodyClassName="ax-py-0"
+      propsBodyClassName="ax-py-0 ax-divide-y ax-divide-gray-300"
       propsHeader={
         <div className="ax-flex ax-items-center ax-gap-1">
           <h3
@@ -69,25 +47,18 @@ export const CardPointOfContact = () => {
           >
             Point of Contact
           </h3>
-
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <AXButton
-              propsLabel="View All"
-              propsSize="sm"
-              className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline ax-whitespace-nowrap ax-cursor-pointer"
-              onClick={() => navigate(KEYS_ROUTER.POINT_OF_CONTACTS)}
-            />
+            <Link to={KEYS_ROUTER.POINT_OF_CONTACTS} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
           </div>
         </div>
       }
       propsBody={
-        <div className="ax-flex ax-flex-col ax-divide-y ax-divide-gray-300">
-          {contacts.map(({ id, name, designation, email }) => (
+        filteredPointsOfContact.length > 0 ? (
+          filteredPointsOfContact.map((item: I_PointOfContacts) => (
             <div
-              key={id}
+              key={item.id}
               className="ax-flex ax-items-center ax-gap-4 ax-py-3"
             >
-              {/* Avatar */}
               <div className="ax-flex ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-full ax-bg-primary-light ax-flex-shrink-0">
                 <Icon
                   name="person"
@@ -96,32 +67,41 @@ export const CardPointOfContact = () => {
                 />
               </div>
 
-              {/* Contact Details */}
               <div className="ax-flex ax-flex-col ax-min-w-0 ax-gap-0.5">
                 <h2 className="ax-m-0 ax-text-sm ax-font-semibold ax-text-base ax-truncate">
-                  {name}
+                  {item.user.first_name} {item.user.last_name}
                 </h2>
 
                 <div className="ax-flex ax-items-center ax-gap-1-5">
-                  <Icon name="briefcase" size={12} className="ax-text-gray-500 ax-flex-shrink-0" />
+                  <Icon
+                    name="briefcase"
+                    size={12}
+                    className="ax-text-gray-500 ax-flex-shrink-0"
+                  />
                   <span className="ax-text-xs ax-font-medium ax-text-gray-500 ax-truncate">
-                    {designation}
+                    {item.user.designation}
                   </span>
                 </div>
 
                 <div className="ax-flex ax-items-center ax-gap-1-5">
-                  <Icon name="envelope" size={12} className="ax-text-primary ax-flex-shrink-0" />
+                  <Icon
+                    name="envelope"
+                    size={12}
+                    className="ax-text-primary ax-flex-shrink-0"
+                  />
                   <a
-                    href={`mailto:${email}`}
+                    href={`mailto:${item.user.email}`}
                     className="ax-text-xs ax-font-medium ax-text-primary ax-no-underline hover:ax-underline ax-truncate"
                   >
-                    {email}
+                    {item.user.email}
                   </a>
                 </div>
               </div>
             </div>
-          ))}
-        </div>
+          ))
+        ) : (
+          <AXNoResults />
+        )
       }
     />
   );

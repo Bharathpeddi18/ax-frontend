@@ -1,8 +1,8 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import Icon from '@/assets/icons';
-import AXButton from '@/ax-reusable-components/ax-button/ax-button';
-import AXCard from '@/ax-reusable-components/ax-card/ax-card';
-import AXInputText from '@/ax-reusable-components/ax-input/ax-input-text/ax-input-text';
+import AXButton from '@/reusables/ax-button/ax-button';
+import AXCard from '@/reusables/ax-card/ax-card';
+import AXInputText from '@/reusables/ax-input/ax-input-text/ax-input-text';
 import { serviceAskAi } from './service';
 import { ChatMessage } from './types';
 import './chat.css';

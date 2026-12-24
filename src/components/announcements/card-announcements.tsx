@@ -51,7 +51,7 @@ export const CardAnnouncements = () => {
       propsBody={
         filteredAnnouncements.length > 0 ? 
         filteredAnnouncements.map((item: I_Announcements) => (
-          <div className="ax-flex ax-flex-col ax-py-3">
+          <div className="ax-flex ax-flex-col ax-py-3" key={item.id}>
             <h2 className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</h2>
             <div className="ax-line-clamp-3 ax-text-break ax-text-sm ax-font-normal" dangerouslySetInnerHTML={{ __html: item.description }}/>
             <div className="ax-line-clamp-1 ax-text-xs ax-text-gray-500">

@@ -1,0 +1,48 @@
+.ax-calendar {
+    --fc-breezy-primary: var(--ax-color-primary)
+}
+
+.ax-calendar .fc-breezy-yg7{
+    outline-color: var(--ax-color-focus);
+}
+
+
+.ax-calendar .fc-breezy-OEz{
+    padding: 8px 12px;
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0px;
+    z-index: 4;
+    background-color: var(--ax-color-primary);
+    --fc-breezy-strong-foreground: var(--ax-color-white);
+    --fc-breezy-secondary-over: var(--ax-color-white)
+}
+
+.ax-calendar .fc-breezy-Pms [role="tablist"]{
+    --fc-breezy-selected:var(--ax-color-white);
+    --fc-breezy-strong-foreground: var(--ax-color-primary);
+    background-color: var(--ax-color-white);
+    border-radius: 8px;
+}
+
+.ax-calendar .fc-breezy-Pms [role="tablist"],
+.ax-calendar .fc-breezy-Pms button:disabled{
+    --fc-breezy-muted-foreground: #c5c5c5;
+    color: #c5c5c5;
+}
+
+.ax-calendar .fc-Ca{
+    top: 54px !important;
+}
+
+.ax-calendar .fc-PQ{
+    top: 100px;
+}
+
+.ax-calendar .fc-breezy-Anp{
+    margin-inline: 0px;
+}
+
+.ax-calendar .fc-breezy-8T7{
+    margin-block: 0;
+}

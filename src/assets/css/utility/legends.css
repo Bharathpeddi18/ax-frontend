@@ -6,7 +6,8 @@
   content: "";
   position: absolute;
   left: 0;
-  top: calc(var(--ax-legend-size) + 2px);
+  top: 50%;
+  transform: translateY(-3px);
   width: var(--ax-legend-size, 8px);
   height: var(--ax-legend-size, 8px);
   border-radius: 50%;

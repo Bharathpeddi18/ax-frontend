@@ -33,7 +33,6 @@ export const AppRouter = () => {
     // region Me
     useEffect(() => {
         const fetchCurrentUser = async () => {
-            setIsLoadingG(true)
             try{
                 const response = await apiFetch("/auth/me", { method: "GET" })
                 const responseJSON = await response.json()
@@ -49,7 +48,6 @@ export const AppRouter = () => {
                 setUserData(null)
             }
             finally{
-                setIsLoadingG(false)
                 setIsAuthChecking(false)
             }
         }

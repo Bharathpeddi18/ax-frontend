@@ -3,6 +3,10 @@ export const KEYS_CACHE_TAN_STACK = {
         ALL: 'announcements:all',
         BY_ID:(id:string) => `announcements:${id}`
     },
+    CALENDAR: {
+        ALL: 'calendar:all',
+        BY_ID:(id:string) => `calendar:${id}`
+    },
     KNOWLEDGE_ARTICLES: {
         ALL: 'knowledge_articles:all',
         BY_ID:(id:string) => `knowledge_articles:${id}`

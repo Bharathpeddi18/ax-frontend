@@ -4,6 +4,9 @@ export const API_KEYS = {
         ANNOUNCEMENTS: {
             TITLE: 'announcements'
         },
+        CALENDAR: {
+            TITLE: 'calendar'
+        },
         KNOWLEDGE_ARTICLES: {
             TITLE: 'knowledge-articles'
         },

@@ -1,0 +1,216 @@
+/* ==================================================
+   AX ACCORDION — BASE & RESPONSIVE STYLES
+   ================================================== */
+
+.ax-accordion {
+  width: 100%;
+  background-color: var(--ax-color-surface);
+  border: 1px solid var(--ax-color-gray-200);
+  border-radius: var(--ax-radius-lg);
+  box-shadow: var(--ax-shadow-sm);
+  overflow: hidden;
+}
+
+/* Header Row */
+.ax-accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  transition: background-color 150ms ease;
+}
+
+.ax-accordion-open > .ax-accordion-header {
+  background-color: var(--ax-color-gray-50);
+}
+
+/* Trigger Button */
+.ax-accordion-trigger {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+.ax-accordion-trigger:focus {
+  outline: none;
+}
+
+.ax-accordion-trigger:focus-visible {
+  outline: 2px solid var(--ax-color-focus);
+  outline-offset: -2px;
+  border-radius: var(--ax-radius-md);
+}
+
+.ax-accordion-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ax-accordion-header-content {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.ax-accordion-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Expand / Collapse Icon Button */
+.ax-accordion-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--ax-radius-md);
+  background: transparent;
+  color: var(--ax-color-primary);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.ax-accordion-icon-btn:hover:not(:disabled) {
+  background-color: var(--ax-color-primary-light);
+}
+
+.ax-accordion-icon-btn:focus {
+  outline: none;
+}
+
+.ax-accordion-icon-btn:focus-visible {
+  outline: 2px solid var(--ax-color-focus);
+}
+
+.ax-accordion-icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ax-accordion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease;
+}
+
+.ax-accordion-icon-rotated {
+  transform: rotate(180deg);
+}
+
+/* Smooth Collapse / Expand */
+.ax-accordion-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 220ms ease;
+}
+
+.ax-accordion-collapse-closed {
+  grid-template-rows: 0fr;
+}
+
+.ax-accordion-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+  visibility: visible;
+  transition: visibility 220ms ease;
+}
+
+.ax-accordion-collapse-closed > .ax-accordion-collapse-inner {
+  visibility: hidden;
+}
+
+/* Body & Footer */
+.ax-accordion-body {
+  border-top: 1px solid var(--ax-color-gray-200);
+}
+
+.ax-accordion-footer {
+  border-top: 1px solid var(--ax-color-gray-200);
+}
+
+/* Sizes */
+.ax-accordion-sm .ax-accordion-header { padding: 0 0.75rem; }
+.ax-accordion-sm .ax-accordion-trigger { padding: 0.625rem 0; font-size: var(--ax-font-size-sm); }
+.ax-accordion-sm .ax-accordion-icon-btn { width: 26px; height: 26px; }
+.ax-accordion-sm .ax-accordion-body { padding: 0.75rem; }
+.ax-accordion-sm .ax-accordion-footer { padding: 0.5rem 0.75rem; }
+
+.ax-accordion-md .ax-accordion-header { padding: 0 1rem; }
+.ax-accordion-md .ax-accordion-trigger { padding: 0.75rem 0; font-size: var(--ax-font-size-base); }
+.ax-accordion-md .ax-accordion-icon-btn { width: 28px; height: 28px; }
+.ax-accordion-md .ax-accordion-body { padding: 0.875rem 1rem; }
+.ax-accordion-md .ax-accordion-footer { padding: 0.625rem 1rem; }
+
+.ax-accordion-lg .ax-accordion-header { padding: 0 1.25rem; }
+.ax-accordion-lg .ax-accordion-trigger { padding: 1rem 0; font-size: var(--ax-font-size-md); }
+.ax-accordion-lg .ax-accordion-icon-btn { width: 32px; height: 32px; }
+.ax-accordion-lg .ax-accordion-body { padding: 1rem 1.25rem; }
+.ax-accordion-lg .ax-accordion-footer { padding: 0.75rem 1.25rem; }
+
+/* Mobile (< 640px) */
+@media (max-width: 639px) {
+  .ax-accordion-header-with-actions {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .ax-accordion-header-with-actions .ax-accordion-icon-btn-left { order: 1; }
+  .ax-accordion-header-with-actions .ax-accordion-trigger { order: 2; }
+  .ax-accordion-header-with-actions .ax-accordion-icon-btn-right { order: 3; }
+
+  .ax-accordion-header-with-actions .ax-accordion-header-actions {
+    order: 4;
+    width: 100%;
+    justify-content: flex-end;
+    padding: 0.5rem 0;
+    border-top: 1px dashed var(--ax-color-gray-200);
+  }
+}
+
+/* Tablet & Up (>= 640px) */
+@media (min-width: 640px) {
+  .ax-accordion-sm .ax-accordion-header { padding: 0 1rem; }
+  .ax-accordion-sm .ax-accordion-body { padding: 0.875rem 1rem; }
+  .ax-accordion-sm .ax-accordion-footer { padding: 0.625rem 1rem; }
+}
+
+/* TV / Ultra-wide (>= 1536px) */
+@media (min-width: 1536px) {
+  .ax-accordion-sm .ax-accordion-header { padding: 0 1.25rem; }
+  .ax-accordion-sm .ax-accordion-trigger { padding: 0.75rem 0; }
+  .ax-accordion-sm .ax-accordion-body { padding: 1rem 1.25rem; }
+  .ax-accordion-sm .ax-accordion-footer { padding: 0.75rem 1.25rem; }
+
+  .ax-accordion-md .ax-accordion-header { padding: 0 1.25rem; }
+  .ax-accordion-md .ax-accordion-trigger { padding: 1rem 0; }
+  .ax-accordion-md .ax-accordion-body { padding: 1rem 1.25rem; }
+  .ax-accordion-md .ax-accordion-footer { padding: 0.75rem 1.25rem; }
+
+  .ax-accordion-lg .ax-accordion-header { padding: 0 1.5rem; }
+  .ax-accordion-lg .ax-accordion-trigger { padding: 1.125rem 0; }
+  .ax-accordion-lg .ax-accordion-body { padding: 1.25rem 1.5rem; }
+  .ax-accordion-lg .ax-accordion-footer { padding: 0.875rem 1.5rem; }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ax-accordion-header,
+  .ax-accordion-icon-btn,
+  .ax-accordion-icon,
+  .ax-accordion-collapse,
+  .ax-accordion-collapse-inner {
+    transition: none;
+  }
+}

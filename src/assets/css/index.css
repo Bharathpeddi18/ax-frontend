@@ -37,6 +37,7 @@
 
 @import "../../reusables/ax-page-header/ax-page-header.css";
 @import "../../reusables/ax-card/ax-card.css";
+@import "../../reusables/ax-accordion/ax-accordion.css";
 @import "../../reusables/ax-button/ax-button.css";
 @import "../../reusables/ax-input/ax-input.css";
 @import "../../reusables/ax-popover/ax-popover.css";

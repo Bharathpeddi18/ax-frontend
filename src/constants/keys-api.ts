@@ -1,4 +1,7 @@
 export const API_KEYS = {
+    BLOB: {
+        TITLE: 'blob'
+    },
     CONTENT_MANAGEMENT: {
         TITLE: 'content-management',
         ANNOUNCEMENTS: {

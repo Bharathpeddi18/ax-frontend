@@ -50,7 +50,7 @@ export default function HeaderProfile() {
         propsTrigger={
           <AXButton
             propsLabel={initials}
-            propsLabelClassName="ax-font-bold ax-text-lg"
+            propsLabelClassName="ax-font-semibold ax-text-lg"
             propsSize="md"
             propsClassName="ax-px-2 ax-bg-primary-light ax-text-primary ax-rounded-full"
             onClick={() => setIsOpen((prev) => !prev)}

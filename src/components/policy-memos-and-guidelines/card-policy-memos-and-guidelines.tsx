@@ -33,7 +33,7 @@ export const CardPolicyMemosGuidelines = () => {
         (item: I_PolicyMemosAndGuidelines) =>
           item.id && item.parent_id === null
       )
-      .sort((a:any, b:any) => {
+      .sort((a: any, b: any) => {
         if (a.type === b.type) return 0;
         return a.type === 'FOLDER' ? -1 : 1;
       })
@@ -57,7 +57,7 @@ export const CardPolicyMemosGuidelines = () => {
           <div className="ax-flex ax-items-center ax-ms-auto">
             <Link
               to={KEYS_ROUTER.POLICY_MEMOS_AND_GUIDELINES}
-              className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline"
+              className="ax-text-sm ax-font-semibold ax-text-primary hover:ax-underline"
             >
               View All
             </Link>
@@ -80,10 +80,7 @@ export const CardPolicyMemosGuidelines = () => {
                 size={20}
                 className="ax-text-primary"
               />
-
-              <span className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">
-                {item.title}
-              </span>
+              <Link to={KEYS_ROUTER.POLICY_MEMOS_AND_GUIDELINES} className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</Link>
             </div>
           ))
         ) : (

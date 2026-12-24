@@ -44,7 +44,7 @@ export const CardQuickLinks = () => {
             Quick Links
           </h3>
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <Link to={KEYS_ROUTER.QUICK_LINKS} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
+            <Link to={KEYS_ROUTER.QUICK_LINKS} className="ax-text-sm ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
           </div>
         </div>
       }

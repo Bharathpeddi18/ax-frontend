@@ -46,7 +46,7 @@ export const CardCalendar = () => {
             Calendar
           </h3>
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <Link to={KEYS_ROUTER.CALENDAR} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">
+            <Link to={KEYS_ROUTER.CALENDAR} className="ax-text-sm ax-font-semibold ax-text-primary hover:ax-underline">
               View All
             </Link>
           </div>
@@ -68,32 +68,32 @@ export const CardCalendar = () => {
                 <div key={event.id} className="ax-flex ax-items-center ax-gap-3 ax-p-2 ax-border ax-rounded-xl">
                   <div className="ax-flex ax-flex-col ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-lg ax-bg-primary-light ax-flex-shrink-0">
                     <span className="ax-text-md ax-font-bold ax-text-primary">{date.day}</span>
-                    <span className="ax-text-xs ax-font-semibold ax-text-gray-500">{date.month}</span>
+                    <span className="ax-text-sm ax-font-semibold ax-text-gray-500">{date.month}</span>
                   </div>
 
                   <div className="ax-flex-1 ax-min-w-0">
                     <Link to={KEYS_ROUTER.CALENDAR} className={`ax-text-sm ax-font-semibold ax-mb-1 ax-truncate
-                        ${event.type==='event' ? 'ax-text-orange' : ''}
-                        ${event.type==='meeting' ? 'ax-text-purple' : ''}
-                        ${event.type==='training' ? 'ax-text-mint' : ''}
-                        ${event.type==='general' ? 'ax-text-sky' : ''}    
+                        ${event.type === 'event' ? 'ax-text-orange' : ''}
+                        ${event.type === 'meeting' ? 'ax-text-purple' : ''}
+                        ${event.type === 'training' ? 'ax-text-mint' : ''}
+                        ${event.type === 'general' ? 'ax-text-sky' : ''}    
                     `}>
                       {event.title}
                     </Link>
-                    <p className="ax-m-0 ax-line-clamp-1 ax-text-xs ax-text-gray-500">
+                    <p className="ax-m-0 ax-line-clamp-1 ax-text-sm ax-text-gray-500">
                       {event.description}
                     </p>
-                    <div className="ax-flex ax-flex-wrap ax-items-center ax-gap-1 ax-mt-1 ax-text-xs ax-text-gray-500">
+                    <div className="ax-flex ax-flex-wrap ax-items-center ax-gap-1 ax-mt-1 ax-text-sm ax-text-gray-500">
                       <span>{event.location || 'No location'}</span>
                       <span>|</span>
                       <span>
                         {event.is_all_day
                           ? 'All day'
                           : new Date(event.start_date).toLocaleTimeString('en-IN', {
-                              hour: '2-digit',
-                              minute: '2-digit',
-                              timeZone: 'Asia/Kolkata',
-                            })}
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            timeZone: 'Asia/Kolkata',
+                          })}
                       </span>
                     </div>
                   </div>

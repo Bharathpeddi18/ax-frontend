@@ -83,31 +83,31 @@ export const AXInputDate = ({
 
   return (
     <>
-    <div className={rootClasses} style={propsStyle}>
-      {propsLabel && (
-        <AXInputLabel
-          propsLabel={propsLabel}
-          propsHtmlFor={propsId}
-          propsMandatory={propsMandatory}
-          propsClassName={propsLabelClassName}
-        />
-      )}
+      <div className={rootClasses} style={propsStyle}>
+        {propsLabel && (
+          <AXInputLabel
+            propsLabel={propsLabel}
+            propsHtmlFor={propsId}
+            propsMandatory={propsMandatory}
+            propsClassName={propsLabelClassName}
+          />
+        )}
 
-      <div className="ax-input-date-wrapper">
-        <input
-          {...inputProps}
-          id={propsId}
-          type={propsType}
-          value={propsValue}
-          min={propsMinDate}
-          max={propsMaxDate}
-          readOnly={propsReadOnly}
-          onChange={propsOnChange}
-          className={inputClasses}
-        />
+        <div className="ax-input-date-wrapper">
+          <input
+            {...inputProps}
+            id={propsId}
+            type={propsType}
+            value={propsValue}
+            min={propsMinDate}
+            max={propsMaxDate}
+            readOnly={propsReadOnly}
+            onChange={propsOnChange}
+            className={inputClasses}
+          />
+        </div>
       </div>
-    </div>
-    {propsHasError && <span className="ax-text-xs ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
+      {propsHasError && <span className="ax-text-sm ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
     </>
   );
 };

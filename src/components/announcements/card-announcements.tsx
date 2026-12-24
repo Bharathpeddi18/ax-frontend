@@ -44,7 +44,7 @@ export const CardAnnouncements = () => {
             Announcements
           </h3>
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <Link to={KEYS_ROUTER.ANNOUNCEMENTS} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
+            <Link to={KEYS_ROUTER.ANNOUNCEMENTS} className="ax-text-sm ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
           </div>
         </div>
       }
@@ -52,9 +52,9 @@ export const CardAnnouncements = () => {
         filteredAnnouncements.length > 0 ?
           filteredAnnouncements.map((item: I_Announcements) => (
             <div className="ax-flex ax-flex-col ax-py-3" key={item.id}>
-              <h2 className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</h2>
+              <Link to={KEYS_ROUTER.ANNOUNCEMENTS} className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</Link>
               <div className="ax-line-clamp-3 ax-text-break ax-text-sm ax-font-normal" dangerouslySetInnerHTML={{ __html: item.description }} />
-              <div className="ax-line-clamp-1 ax-text-xs ax-text-gray-500">
+              <div className="ax-line-clamp-1 ax-text-sm ax-text-gray-500">
                 Updated by {item.modifier.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
               </div>
             </div>))

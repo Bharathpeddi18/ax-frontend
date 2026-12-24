@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import AXBadge from '@/reusables/ax-mini-components/ax-badge/ax-badge';
 import AXButton from '@/reusables/ax-button/ax-button';
 import AXCard from '@/reusables/ax-card/ax-card';
 import AddOrEdit from './add-or-edit';
@@ -21,11 +22,12 @@ export default function SettingsPointOfContacts() {
     const permitCreate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.CREATE);
     const permitUpdate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.UPDATE);
     const permitDelete = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.DELETE);
+    const hasRowActions = permitUpdate || permitDelete;
 
     // region tanstack
     const queryClient = useQueryClient();
 
-    const { data: pointOfContactsAllData, isLoading, isFetching } = useQuery({
+    const { data: pointOfContactsAllData = [], isLoading, isFetching, isError } = useQuery({
         queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL],
         queryFn: fetchPointOfContactsAll,
         staleTime: 5 * 60 * 1000,
@@ -39,9 +41,7 @@ export default function SettingsPointOfContacts() {
     const deleteMutation = useMutation({
         mutationFn: (id: string) => deletePointOfContacts(id),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({
-                queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL]
-            });
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL] });
         },
         onError: (error) => {
             console.log('Unable to delete Point of Contacts');
@@ -54,11 +54,11 @@ export default function SettingsPointOfContacts() {
     const [editItemId, setEditItemId] = useState<string | null>(null);
 
     const filteredPointOfContacts: I_PointOfContacts[] = useMemo(() => {
-        if (pointOfContactsAllData && pointOfContactsAllData.length > 0) {
-            return pointOfContactsAllData.filter((item: I_PointOfContacts) => item.id);
-        } else {
-            return [];
-        }
+        if (!pointOfContactsAllData.length) return [];
+
+        return pointOfContactsAllData
+            .filter((item: I_PointOfContacts) => item.id)
+            .sort((a: I_PointOfContacts, b: I_PointOfContacts) => new Date(b.modified_at).getTime() - new Date(a.modified_at).getTime());
     }, [pointOfContactsAllData]);
 
     function handleAddClick() {
@@ -85,133 +85,80 @@ export default function SettingsPointOfContacts() {
     return (
         <>
             {(isFetching || isLoading) && <AXPageLoader />}
-
             <div className="ax-flex ax-flex-col ax-gap-3">
-
-                {/* Header section */}
-                <div className="ax-flex ax-items-center ax-justify-between">
-                    <h3 className="ax-text-lg ax-font-semibold ax-text-primary ax-m-0">
-                        Point of Contacts
-                    </h3>
-
-                    {permitCreate &&
-                        <AXButton
-                            propsLabel="Add"
-                            propsStartIcon={<Icon name='plus' size={20} />}
-                            propsSize="sm"
-                            propsClassName="ax-bg-primary ax-text-white ax-rounded-md ax-ps-1"
-                            onClick={handleAddClick}
-                        />
-                    }
+                <div className="ax-flex ax-flex-wrap ax-items-center ax-justify-between ax-gap-2">
+                    <h3 className="ax-text-lg ax-font-semibold ax-text-primary ax-m-0">Point of Contacts</h3>
+                    {permitCreate && (
+                        <AXButton propsLabel="Add" propsStartIcon={<Icon name="plus" size={20} />} propsSize="sm" propsClassName="ax-bg-primary ax-text-white ax-rounded-md ax-ps-1" onClick={handleAddClick} />
+                    )}
                 </div>
 
-                {/* Conditionally render Add form at the top */}
                 {viewMode === SETTINGS_ITEM_VIEW_MODE.create && (
-                    <AddOrEdit
-                        propsViewMode={viewMode}
-                        propsHandleCancel={handleCancel}
-                    />
+                    <AddOrEdit propsViewMode={viewMode} propsHandleCancel={handleCancel} />
                 )}
 
-                {/* Main Content Area / List View */}
-                <div className="ax-flex ax-flex-col ax-gap-4">
+                {isError && (
+                    <div className="ax-p-3 ax-rounded-lg ax-bg-danger-light ax-text-danger ax-text-sm ax-font-medium" role="alert">Unable to load Point of Contacts. Please refresh and try again.</div>
+                )}
 
+                <div className="ax-flex ax-flex-col ax-gap-2 ax-mb-3">
                     {filteredPointOfContacts.length > 0 ? (
-                        filteredPointOfContacts.map((item: any) => (
-                            <React.Fragment key={item.id}>
+                        filteredPointOfContacts.map((item: I_PointOfContacts) => {
+                            const contactName = [item.user?.first_name, item.user?.last_name].filter(Boolean).join(' ') || '—';
+                            const modifiedBy = [item.modifier?.first_name, item.modifier?.last_name].filter(Boolean).join(' ') || '—';
+                            const modifiedDate = formatGMTDateTime(item.modified_at, true);
 
-                                {/* Display Card */}
-                                <AXCard
-                                    propsSize="md"
-                                    propsClassName='ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-xl ax-bg-white ax-transition-all'
-                                    propsHeaderClassName="ax-border-b ax-border-gray-200 ax-px-4 ax-py-3 ax-bg-gray-50 ax-rounded-t-xl"
-                                    propsBodyClassName="ax-px-4 ax-py-4"
-                                    propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
+                            return (
+                                <React.Fragment key={item.id}>
+                                    <AXCard
+                                        propsSize="sm"
+                                        propsClassName="ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-lg ax-bg-white"
+                                        propsBodyClassName="ax-p-3 sm:ax-py-2 sm:ax-px-3 md:ax-px-4"
+                                        propsBody={
+                                            <div className="ax-flex ax-flex-col sm:ax-flex-row sm:ax-items-center ax-justify-between ax-gap-3 lg:ax-gap-4">
+                                                <div className="ax-flex ax-flex-col sm:ax-grid sm:ax-grid-cols-2 lg:ax-flex lg:ax-flex-row lg:ax-items-center ax-flex-1 ax-min-w-0 ax-gap-2 sm:ax-gap-3 lg:ax-gap-4">
+                                                    <div className="ax-flex ax-flex-col lg:ax-flex-1 ax-min-w-0">
+                                                        <span className="ax-text-sm ax-font-semibold ax-text-primary">Name</span>
+                                                        <span className="ax-text-sm ax-text-gray-700 ax-line-clamp-1" title={contactName}>{contactName}</span>
+                                                    </div>
 
-                                    propsHeader={
-                                        <div className="ax-flex ax-items-center ax-justify-between ax-w-full">
-                                            <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-primary">
-                                                {item?.user?.first_name} {item?.user?.last_name}
-                                            </h5>
-                                        </div>
-                                    }
+                                                    <div className="ax-flex ax-flex-col lg:ax-flex-1 ax-min-w-0">
+                                                        <span className="ax-text-sm ax-font-semibold ax-text-primary">Description</span>
+                                                        <span className="ax-text-sm ax-text-gray-700 ax-line-clamp-1" title={item.description}>{item.description || '—'}</span>
+                                                    </div>
 
-                                    propsBody={
-                                        <div className="ax-flex ax-flex-col ax-gap-2">
+                                                    <div className="ax-flex ax-flex-col lg:ax-w-1/4 ax-min-w-0">
+                                                        <span className="ax-text-sm ax-font-semibold ax-text-primary">Modified</span>
+                                                        <span className="ax-text-sm ax-text-gray-700 ax-line-clamp-1" title={`${modifiedBy} | ${modifiedDate}`}>{modifiedBy} | {modifiedDate}</span>
+                                                    </div>
 
-                                            <div className="ax-text-sm ax-text-gray-700 ax-m-0">
-                                                {item.description}
+                                                    <div className="ax-flex ax-flex-col ax-gap-1 ax-min-w-100">
+                                                        <span className="ax-text-sm ax-font-semibold ax-text-primary">Is Archived</span>
+                                                        <span className="ax-text-sm ax-text-gray-700 ax-line-clamp-1">{item.is_archived ? SELECT_YES_NO_OPTIONS.Yes : SELECT_YES_NO_OPTIONS.No}</span>
+                                                    </div>
+                                                </div>
+
+                                                {hasRowActions && (
+                                                    <div className="ax-flex ax-items-center ax-justify-end ax-gap-2 ax-shrink-0">
+                                                        {permitUpdate && (
+                                                            <AXButton propsLabel="Edit" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="pencil" size={12} />} propsSize="xs" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-md ax-gap-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id} />
+                                                        )}
+                                                        {permitDelete && (
+                                                            <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger hover:ax-bg-danger hover:ax-text-white ax-rounded-md ax-gap-1" onClick={() => handleDelete(item.id)} propsLoading={deleteMutation.isPending && deleteMutation.variables === item.id} propsDisabled={deleteMutation.isPending} />
+                                                        )}
+                                                    </div>
+                                                )}
                                             </div>
+                                        }
+                                    />
 
-                                            <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
-                                                <span className="ax-font-semibold">
-                                                    Modified by:
-                                                </span>{' '}
-                                                {item.modifier?.first_name} {item.modifier?.last_name}
-                                                {' | '}
-                                                {formatGMTDateTime(item.modified_at)}
-                                            </div>
-
-                                            <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
-                                                <span className="ax-font-semibold">
-                                                    Archived:
-                                                </span>{' '}
-                                                {item.is_archived
-                                                    ? SELECT_YES_NO_OPTIONS.Yes
-                                                    : SELECT_YES_NO_OPTIONS.No}
-                                            </div>
-
-                                        </div>
-                                    }
-
-                                    propsFooter={
-                                        <div className="ax-flex ax-items-center ax-gap-2 ax-justify-end ax-w-full">
-
-                                            {permitUpdate &&
-                                                <AXButton
-                                                    propsLabel="Edit"
-                                                    propsSize="sm"
-                                                    propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-3 ax-py-1"
-                                                    onClick={() => handleEditClick(item.id)}
-                                                    propsDisabled={
-                                                        viewMode === SETTINGS_ITEM_VIEW_MODE.update &&
-                                                        editItemId === item.id
-                                                    }
-                                                />
-                                            }
-
-                                            {permitDelete &&
-                                                <AXButton
-                                                    propsLabel="Delete"
-                                                    propsSize="sm"
-                                                    propsClassName="ax-bg-red-50 ax-text-red-danger hover:ax-bg-red-100 ax-rounded-lg ax-px-3 ax-py-1"
-                                                    onClick={() => handleDelete(item.id)}
-                                                />
-                                            }
-
-                                        </div>
-                                    }
-                                />
-
-                                {/* Conditionally render Edit form immediately below the card */}
-                                {viewMode === SETTINGS_ITEM_VIEW_MODE.update &&
-                                    editItemId === item.id && (
-                                        <div className="ax-pl-6 ax-border-l-2 ax-border-primary ax-ml-4 ax-my-2">
-                                            <AddOrEdit
-                                                propsViewMode={viewMode}
-                                                propsItemData={item}
-                                                propsHandleCancel={handleCancel}
-                                            />
-                                        </div>
-                                    )
-                                }
-
-                            </React.Fragment>
-                        ))
-                    ) : (
-                        <AXNoResults />
-                    )}
-
+                                    {viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id && (
+                                        <AddOrEdit propsViewMode={viewMode} propsItemData={item} propsHandleCancel={handleCancel} />
+                                    )}
+                                </React.Fragment>
+                            );
+                        })
+                    ) : (!isError && <AXNoResults />)}
                 </div>
             </div>
         </>

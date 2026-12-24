@@ -48,7 +48,7 @@ export const CardPointOfContact = () => {
             Point of Contact
           </h3>
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <Link to={KEYS_ROUTER.POINT_OF_CONTACTS} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
+            <Link to={KEYS_ROUTER.POINT_OF_CONTACTS} className="ax-text-sm ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
           </div>
         </div>
       }
@@ -68,9 +68,8 @@ export const CardPointOfContact = () => {
               </div>
 
               <div className="ax-flex ax-flex-col ax-min-w-0 ax-gap-0.5">
-                <h2 className="ax-m-0 ax-text-sm ax-font-semibold ax-text-base ax-truncate">
-                  {item.user.first_name} {item.user.last_name}
-                </h2>
+                <Link to={KEYS_ROUTER.POINT_OF_CONTACTS} className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.user.first_name} {item.user.last_name}</Link>
+
 
                 <div className="ax-flex ax-items-center ax-gap-1-5">
                   <Icon
@@ -78,7 +77,7 @@ export const CardPointOfContact = () => {
                     size={12}
                     className="ax-text-gray-500 ax-flex-shrink-0"
                   />
-                  <span className="ax-text-xs ax-font-medium ax-text-gray-500 ax-truncate">
+                  <span className="ax-text-sm ax-font-medium ax-text-gray-500 ax-truncate">
                     {item.user.designation}
                   </span>
                 </div>
@@ -91,7 +90,7 @@ export const CardPointOfContact = () => {
                   />
                   <a
                     href={`mailto:${item.user.email}`}
-                    className="ax-text-xs ax-font-medium ax-text-primary ax-no-underline hover:ax-underline ax-truncate"
+                    className="ax-text-sm ax-font-medium ax-text-primary ax-no-underline hover:ax-underline ax-truncate"
                   >
                     {item.user.email}
                   </a>

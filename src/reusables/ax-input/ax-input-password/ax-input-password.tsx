@@ -121,42 +121,42 @@ export const AXInputPassword = ({
 
   return (
     <>
-    <div className={`ax-input-container ${propsClassName}`.trim()} style={propsStyle}>
-      {propsLabel && (
-        <AXInputLabel
-          propsLabel={propsLabel}
-          propsHtmlFor={propsId}
-          propsMandatory={propsMandatory}
-          propsCurrency={propsCurrency}
-          propsBadge={propsBadge}
-          propsClassName={propsLabelClassName}
-          propsStyle={propsLabelStyle}
-        />
-      )}
-
-      <div className={wrapperClassName}>
-        {propsStartIcon && (
-          <span className="ax-input-start-icon">{propsStartIcon}</span>
+      <div className={`ax-input-container ${propsClassName}`.trim()} style={propsStyle}>
+        {propsLabel && (
+          <AXInputLabel
+            propsLabel={propsLabel}
+            propsHtmlFor={propsId}
+            propsMandatory={propsMandatory}
+            propsCurrency={propsCurrency}
+            propsBadge={propsBadge}
+            propsClassName={propsLabelClassName}
+            propsStyle={propsLabelStyle}
+          />
         )}
 
-        <input
-          id={propsId}
-          name={propsName}
-          className={inputClasses}
-          placeholder={propsPlaceholder}
-          value={propsValue}
-          onChange={propsOnChange}
-          readOnly={propsReadOnly}
-          type={showPassword ? 'text' : 'password'}
-          {...inputProps}
-        />
+        <div className={wrapperClassName}>
+          {propsStartIcon && (
+            <span className="ax-input-start-icon">{propsStartIcon}</span>
+          )}
 
-        <span className="ax-input-end-icon">
-          {propsEndIcon || defaultEndIcon}
-        </span>
+          <input
+            id={propsId}
+            name={propsName}
+            className={inputClasses}
+            placeholder={propsPlaceholder}
+            value={propsValue}
+            onChange={propsOnChange}
+            readOnly={propsReadOnly}
+            type={showPassword ? 'text' : 'password'}
+            {...inputProps}
+          />
+
+          <span className="ax-input-end-icon">
+            {propsEndIcon || defaultEndIcon}
+          </span>
+        </div>
       </div>
-    </div>
-    {propsHasError && <span className="ax-text-xs ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
+      {propsHasError && <span className="ax-text-sm ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
     </>
   );
 };

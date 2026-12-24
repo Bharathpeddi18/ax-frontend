@@ -64,7 +64,7 @@ export const PagePointsOfContacts = () => {
                       {item.user?.designation && (
                         <div className="ax-flex ax-items-center ax-gap-1-5">
                           <Icon name="briefcase" size={12} className="ax-text-gray-500 ax-flex-shrink-0" />
-                          <span className="ax-text-xs ax-font-medium ax-text-gray-600 ax-truncate">
+                          <span className="ax-text-sm ax-font-medium ax-text-gray-600 ax-truncate">
                             {item.user.designation}
                           </span>
                         </div>
@@ -75,7 +75,7 @@ export const PagePointsOfContacts = () => {
                           <Icon name="envelope" size={12} className="ax-text-primary ax-flex-shrink-0" />
                           <a
                             href={`mailto:${item.user.email}`}
-                            className="ax-text-xs ax-font-medium ax-text-primary ax-no-underline hover:ax-underline ax-truncate"
+                            className="ax-text-sm ax-font-medium ax-text-primary ax-no-underline hover:ax-underline ax-truncate"
                           >
                             {item.user.email}
                           </a>
@@ -85,7 +85,7 @@ export const PagePointsOfContacts = () => {
                       {item.user?.mobile_number && (
                         <div className="ax-flex ax-items-center ax-gap-1-5">
                           <Icon name="telephone" size={12} className="ax-text-primary ax-flex-shrink-0" />
-                          <span className="ax-text-xs ax-font-medium ax-text-gray-600">
+                          <span className="ax-text-sm ax-font-medium ax-text-gray-600">
                             {item.user.mobile_number}
                           </span>
                         </div>
@@ -97,7 +97,7 @@ export const PagePointsOfContacts = () => {
                     <p className="ax-text-sm ax-font-normal ax-text-base ax-m-0">{item.description}</p>
                   )}
 
-                  <div className="ax-flex ax-flex-col ax-gap-1 ax-mt-auto ax-pt-2 ax-text-xs ax-text-gray-700">
+                  <div className="ax-flex ax-flex-col ax-gap-1 ax-mt-auto ax-pt-2 ax-text-sm ax-text-gray-700">
                     Updated by: {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
                   </div>
                 </>

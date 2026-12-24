@@ -84,43 +84,43 @@ export const AXInputRadio = ({
 
   return (
     <>
-    <div className={rootClassName} style={propsStyle}>
-      {propsLabelPosition === 'before' && (
-        <AXInputLabel
-          propsLabel={propsLabel}
-          propsHtmlFor={propsId}
-          propsMandatory={propsMandatory}
-          propsCurrency={propsCurrency}
-          propsBadge={propsBadge}
-          propsClassName={propsLabelClassName}
-        />
-      )}
+      <div className={rootClassName} style={propsStyle}>
+        {propsLabelPosition === 'before' && (
+          <AXInputLabel
+            propsLabel={propsLabel}
+            propsHtmlFor={propsId}
+            propsMandatory={propsMandatory}
+            propsCurrency={propsCurrency}
+            propsBadge={propsBadge}
+            propsClassName={propsLabelClassName}
+          />
+        )}
 
-      <input
-        {...inputProps}
-        id={propsId}
-        type="radio"
-        name={propsName}
-        value={propsValue}
-        checked={propsChecked}
-        defaultChecked={propsDefaultChecked}
-        readOnly={propsReadOnly}
-        onChange={propsOnChange}
-        className={inputClassName}
-      />
-
-      {propsLabelPosition === 'after' && (
-        <AXInputLabel
-          propsLabel={propsLabel}
-          propsHtmlFor={propsId}
-          propsMandatory={propsMandatory}
-          propsCurrency={propsCurrency}
-          propsBadge={propsBadge}
-          propsClassName={propsLabelClassName}
+        <input
+          {...inputProps}
+          id={propsId}
+          type="radio"
+          name={propsName}
+          value={propsValue}
+          checked={propsChecked}
+          defaultChecked={propsDefaultChecked}
+          readOnly={propsReadOnly}
+          onChange={propsOnChange}
+          className={inputClassName}
         />
-      )}
-    </div>
-    {propsHasError && <span className="ax-text-xs ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
+
+        {propsLabelPosition === 'after' && (
+          <AXInputLabel
+            propsLabel={propsLabel}
+            propsHtmlFor={propsId}
+            propsMandatory={propsMandatory}
+            propsCurrency={propsCurrency}
+            propsBadge={propsBadge}
+            propsClassName={propsLabelClassName}
+          />
+        )}
+      </div>
+      {propsHasError && <span className="ax-text-sm ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
     </>
   );
 };

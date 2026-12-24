@@ -5,7 +5,7 @@ import AXNoResults from '@/reusables/ax-no-results/ax-no-results';
 import AXPageHeader from '@/reusables/ax-page-header/ax-page-header';
 import AXPageLoader from '@/reusables/ax-page-loader/ax-page-loader';
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
-import { formatDateToString } from '@/global';
+import { formatGMTDateTime } from '@/global';
 import { fetchKnowledgeArticlesAll } from './services';
 import { I_KnowledgeArticles } from './types';
 
@@ -52,7 +52,7 @@ export const PageKnowledgeArticles = () => {
                   <h3 className="ax-text-md ax-font-semibold ax-text-primary" tabIndex={0}>{item.title}</h3>
                   <div className="ax-text-sm ax-font-normal ax-text-base ax-m-0" dangerouslySetInnerHTML={{ __html: item.description }} />
                   <div className="ax-flex ax-flex-col ax-gap-1 ax-mt-auto ax-pt-2 ax-text-xs ax-text-gray-700">
-                    Updated by: {item.modifier?.first_name} {item.modifier?.last_name} | {formatDateToString(item.modified_at, 'datetime')}
+                    Updated by: {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
                   </div>
                 </>
               }

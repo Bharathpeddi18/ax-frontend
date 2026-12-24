@@ -8,9 +8,9 @@ import AXPageLoader from '@/reusables/ax-page-loader/ax-page-loader';
 
 import { useQuery } from '@tanstack/react-query';
 import { fetchCalendarAll } from './services';
-import { EVENT_TYPE_CLASS, I_Calendar } from './types';
+import { I_Calendar } from './types';
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
-import ModalCalendarDetails from './modal-calendar-details';
+import CalendarDetails from './calendar-details';
 import { AXCalendar } from './calendar';
 
 export const PageCalendar = () => {
@@ -33,7 +33,7 @@ export const PageCalendar = () => {
     start: item.start_date,
     end: item.end_date,
     allDay: item.is_all_day,
-    className: EVENT_TYPE_CLASS[item.type],
+    className: `ax-calendar-type-${item.type}`,
     extendedProps: {
       description: item.description,
       type: item.type,
@@ -58,15 +58,14 @@ export const PageCalendar = () => {
         }
       />
 
-      <main className="ax-container ax-flex ax-flex-col ax-gap-3">
+      <main className="ax-container">
         <AXCard
-          propsSize="lg"
-          propsBodyClassName="ax-py-4"
+          propsSize="md"
           propsBody={
             <div className="ax-calendar">
               <AXCalendar
                 eventsData={events}
-                onClickEvent={(info:any) => {
+                onClickEvent={(info: { event: { id: string } }) => {
                   const matched = calendarData.find(
                     (item: I_Calendar) => String(item.id) === String(info.event.id)
                   );
@@ -78,7 +77,7 @@ export const PageCalendar = () => {
         />
       </main>
 
-      <ModalCalendarDetails
+      <CalendarDetails
         propsEvent={selectedEvent}
         propsOnClose={() => setSelectedEvent(null)}
       />

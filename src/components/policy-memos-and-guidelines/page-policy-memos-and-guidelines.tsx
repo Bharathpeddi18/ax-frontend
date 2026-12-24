@@ -8,7 +8,7 @@ import AXPageHeader from '@/reusables/ax-page-header/ax-page-header';
 import AXPageLoader from '@/reusables/ax-page-loader/ax-page-loader';
 
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
-import { formatDateToString } from '@/global';
+import { formatGMTDateTime } from '@/global';
 
 import { fetchPolicyMemosGuidelinesAll } from './services';
 import { I_PolicyMemosAndGuidelines } from './types';
@@ -128,9 +128,7 @@ export const PagePolicyMemosGuidelines = () => {
                     </div>
 
                     <div className="ax-text-xs ax-text-gray-700">
-                      Updated by: {item.modifier?.first_name}{' '}
-                      {item.modifier?.last_name} |{' '}
-                      {formatDateToString(item.modified_at, 'datetime')}
+                      Updated by: {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
                     </div>
                   </div>
 

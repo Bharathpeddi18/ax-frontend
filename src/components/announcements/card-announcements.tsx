@@ -7,7 +7,7 @@ import { KEYS_ROUTER } from '@/constants/keys-routes';
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
 import { fetchAnnouncementsAll } from './services';
 import { I_Announcements } from './types';
-import { formatDateToString } from '@/global';
+import { formatGMTDateTime } from '@/global';
 import { useMemo } from 'react';
 
 export const CardAnnouncements = () => {
@@ -49,16 +49,16 @@ export const CardAnnouncements = () => {
         </div>
       }
       propsBody={
-        filteredAnnouncements.length > 0 ? 
-        filteredAnnouncements.map((item: I_Announcements) => (
-          <div className="ax-flex ax-flex-col ax-py-3" key={item.id}>
-            <h2 className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</h2>
-            <div className="ax-line-clamp-3 ax-text-break ax-text-sm ax-font-normal" dangerouslySetInnerHTML={{ __html: item.description }}/>
-            <div className="ax-line-clamp-1 ax-text-xs ax-text-gray-500">
-              Updated by {item.modifier.first_name} {item.modifier?.last_name} | {formatDateToString(item.modified_at, 'datetime')}
-            </div>
-          </div>))
-        : <AXNoResults/>
+        filteredAnnouncements.length > 0 ?
+          filteredAnnouncements.map((item: I_Announcements) => (
+            <div className="ax-flex ax-flex-col ax-py-3" key={item.id}>
+              <h2 className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</h2>
+              <div className="ax-line-clamp-3 ax-text-break ax-text-sm ax-font-normal" dangerouslySetInnerHTML={{ __html: item.description }} />
+              <div className="ax-line-clamp-1 ax-text-xs ax-text-gray-500">
+                Updated by {item.modifier.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
+              </div>
+            </div>))
+          : <AXNoResults />
       }
     />
   );

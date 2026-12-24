@@ -10,13 +10,6 @@ import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
 import { fetchCalendarAll } from './services';
 import { I_Calendar } from './types';
 
-export enum CALENDAR_TYPES {
-  general = 'general',
-  events = 'events',
-  meetings = 'meetings',
-  trainings = 'trainings',
-}
-
 const getDate = (date: string) => {
   const d = new Date(date);
 

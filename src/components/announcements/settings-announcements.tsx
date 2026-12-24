@@ -4,7 +4,7 @@ import AXCard from '@/reusables/ax-card/ax-card';
 import AddOrEdit from './add-or-edit';
 import Icon from '@/assets/icons';
 import { SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VIEW_MODE } from '../../../global-config';
-import { formatDateToString } from '@/global';
+import { formatGMTDateTime } from '@/global';
 import { deleteAnnouncements, fetchAnnouncementsAll } from './services';
 import { I_Announcements } from './types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -123,10 +123,10 @@ export default function SettingsAnnouncements() {
                     <div className="ax-flex ax-flex-col ax-gap-2">
                       <div className="ax-text-gray-700 ax-text-sm ax-m-0" dangerouslySetInnerHTML={{ __html: item.description }} />
                       <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
-                        <span className="ax-font-semibold">Expiry Date:</span> {formatDateToString(item.expiry_date, 'datetime')}
+                        <span className="ax-font-semibold">Expiry Date:</span> {formatGMTDateTime(item.expiry_date)}
                       </div>
                       <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
-                        <span className="ax-font-semibold">Updated by:</span> {item.modifier?.first_name} {item.modifier?.last_name} | {formatDateToString(item.modified_at, 'datetime')}
+                        <span className="ax-font-semibold">Updated by:</span> {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
                       </div>
                       <div className="ax-text-xs ax-text-gray-500 ax-mt-2">
                         <span className="ax-font-semibold">Archived: </span> {item.is_archived ? SELECT_YES_NO_OPTIONS.Yes : SELECT_YES_NO_OPTIONS.No}

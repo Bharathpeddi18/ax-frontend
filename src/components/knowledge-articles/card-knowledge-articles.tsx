@@ -6,7 +6,7 @@ import AXNoResults from '@/reusables/ax-no-results/ax-no-results';
 import { KEYS_ROUTER } from '@/constants/keys-routes';
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
 import { fetchKnowledgeArticlesAll } from './services';
-import { formatDateToString } from '@/global';
+import { formatGMTDateTime } from '@/global';
 import { useMemo } from 'react';
 import { I_KnowledgeArticles } from './types';
 
@@ -61,8 +61,7 @@ export const CardKnowledgeArticles = () => {
                 dangerouslySetInnerHTML={{ __html: item.description }}
               />
               <div className="ax-line-clamp-1 ax-text-xs ax-text-gray-500">
-                Updated by {item.modifier.first_name} {item.modifier?.last_name} |{' '}
-                {formatDateToString(item.modified_at, 'datetime')}
+                Updated by: {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
               </div>
             </div>
           ))

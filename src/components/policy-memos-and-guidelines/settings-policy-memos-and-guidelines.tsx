@@ -5,7 +5,7 @@ import AXCard from '@/reusables/ax-card/ax-card';
 import AddOrEdit from './add-or-edit';
 import Icon from '@/assets/icons';
 import { SETTINGS_ITEM_VIEW_MODE } from '../../../global-config';
-import { formatDateToString } from '@/global';
+import { formatGMTDateTime } from '@/global';
 import {
     deletePolicyMemosGuidelines,
     fetchPolicyMemosGuidelinesAll
@@ -201,10 +201,8 @@ export default function SettingsPolicyMemosGuidelines() {
                                                 {item.modifier?.first_name}{' '}
                                                 {item.modifier?.last_name}
                                                 {' | '}
-                                                {formatDateToString(
-                                                    item.modified_at,
-                                                    'datetime'
-                                                )}
+                                                {formatGMTDateTime(
+                                                    item.modified_at                                                )}
                                             </div>
                                         </div>
                                     }

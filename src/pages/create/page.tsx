@@ -132,7 +132,7 @@ export const Create = () => {
               <div className="ax-flex ax-items-center ax-justify-between">
                 <div>
                   <h2 className="ax-text-base ax-font-semibold ax-text-gray-900">Student Information</h2>
-                  <p className="ax-text-xs ax-text-gray-500">
+                  <p className="ax-text-sm ax-text-gray-500">
                     Fill in the profile and enrollment details below.
                   </p>
                 </div>

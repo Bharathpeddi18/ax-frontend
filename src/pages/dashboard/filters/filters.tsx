@@ -98,7 +98,7 @@ export const Filters = () => {
         <AXButton
           propsLabel="Clear All"
           propsSize="sm"
-          className="ax-text-xs ax-font-semibold ax-text-primary ax-underline ax-whitespace-nowrap ax-cursor-pointer"
+          className="ax-text-sm ax-font-semibold ax-text-primary ax-underline ax-whitespace-nowrap ax-cursor-pointer"
           onClick={handleClearAll}
         />
       </div>

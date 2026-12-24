@@ -45,7 +45,7 @@ export const CardQuestionsAnswers = () => {
             Questions & Answers
           </h3>
           <div className="ax-flex ax-items-center ax-ms-auto">
-            <Link to={KEYS_ROUTER.QUESTION_AND_ANSWERS} className="ax-text-xs ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
+            <Link to={KEYS_ROUTER.QUESTION_AND_ANSWERS} className="ax-text-sm ax-font-semibold ax-text-primary hover:ax-underline">View All</Link>
           </div>
         </div>
       }
@@ -60,7 +60,7 @@ export const CardQuestionsAnswers = () => {
                 className="ax-line-clamp-3 ax-text-break ax-text-sm ax-font-normal"
                 dangerouslySetInnerHTML={{ __html: item.answer }}
               />
-              <div className="ax-line-clamp-1 ax-text-xs ax-text-gray-500">
+              <div className="ax-line-clamp-1 ax-text-sm ax-text-gray-500">
                 Updated by: {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
               </div>
             </div>

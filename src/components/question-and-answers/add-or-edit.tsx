@@ -108,7 +108,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                 propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
                 propsHeader={
                     <h4 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-primary">
-                        {propsViewMode === SETTINGS_ITEM_VIEW_MODE.update ? 'Edit Q & A' : 'Add Q & A'}
+                        {propsViewMode === SETTINGS_ITEM_VIEW_MODE.update ? 'Edit Question & Answers' : 'Add Question & Answers'}
                     </h4>
                 }
                 propsBody={

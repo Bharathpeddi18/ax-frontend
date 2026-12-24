@@ -68,7 +68,7 @@ export const AXInput = ({
   propsStartIcon,
   propsEndIcon,
   propsHasError = false,
-  propsErrorMessage='',
+  propsErrorMessage = '',
   propsClassName = '',
   propsWrapperClassName = '',
   propsInputClassName = '',
@@ -95,42 +95,42 @@ export const AXInput = ({
 
   return (
     <>
-    <div className={`ax-input-container ${propsClassName}`.trim()} style={propsStyle}>
-      {propsLabel && (
-        <AXInputLabel
-          propsLabel={propsLabel}
-          propsHtmlFor={propsId}
-          propsMandatory={propsMandatory}
-          propsCurrency={propsCurrency}
-          propsBadge={propsBadge}
-          propsClassName={propsLabelClassName}
-          propsStyle={propsLabelStyle}
-        />
-      )}
-
-      <div className={wrapperClassName}>
-        {propsStartIcon && (
-          <span className="ax-input-start-icon">{propsStartIcon}</span>
+      <div className={`ax-input-container ${propsClassName}`.trim()} style={propsStyle}>
+        {propsLabel && (
+          <AXInputLabel
+            propsLabel={propsLabel}
+            propsHtmlFor={propsId}
+            propsMandatory={propsMandatory}
+            propsCurrency={propsCurrency}
+            propsBadge={propsBadge}
+            propsClassName={propsLabelClassName}
+            propsStyle={propsLabelStyle}
+          />
         )}
 
-        <input
-          id={propsId}
-          className={inputClasses}
-          placeholder={propsPlaceholder}
-          autoComplete={propsAutoComplete}
-          value={propsValue}
-          onChange={propsOnChange}
-          readOnly={propsReadOnly}
-          maxLength={255}
-          {...inputProps}
-        />
+        <div className={wrapperClassName}>
+          {propsStartIcon && (
+            <span className="ax-input-start-icon">{propsStartIcon}</span>
+          )}
 
-        {propsEndIcon && (
-          <span className="ax-input-end-icon">{propsEndIcon}</span>
-        )}
+          <input
+            id={propsId}
+            className={inputClasses}
+            placeholder={propsPlaceholder}
+            autoComplete={propsAutoComplete}
+            value={propsValue}
+            onChange={propsOnChange}
+            readOnly={propsReadOnly}
+            maxLength={255}
+            {...inputProps}
+          />
+
+          {propsEndIcon && (
+            <span className="ax-input-end-icon">{propsEndIcon}</span>
+          )}
+        </div>
       </div>
-    </div>
-    {propsHasError && <span className="ax-text-xs ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
+      {propsHasError && <span className="ax-text-sm ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
     </>
   );
 };

@@ -127,7 +127,7 @@ export const PagePolicyMemosGuidelines = () => {
                       {item.title}
                     </div>
 
-                    <div className="ax-text-xs ax-text-gray-700">
+                    <div className="ax-text-sm ax-text-gray-700">
                       Updated by: {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
                     </div>
                   </div>

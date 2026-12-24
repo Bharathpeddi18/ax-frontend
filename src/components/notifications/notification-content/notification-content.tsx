@@ -42,8 +42,8 @@ function NotificationRow({ item }: { item: NotificationItem }) {
         <div className={`ax-text-sm ax-font-semibold ax-leading-snug ax-mb-1 ax-cursor-pointer ${item.isRead ? 'ax-text-gray-500' : 'ax-text-primary'}`}>
           {item.referenceCode && `${item.referenceCode} - `}{item.title}
         </div>
-        <div className="ax-text-xs ax-text-gray-600 ax-leading-relaxed ax-mb-1.5">{item.description}</div>
-        <div className="ax-text-xs ax-text-gray-400">{formatDate(item.createdAt)}</div>
+        <div className="ax-text-sm ax-text-gray-600 ax-leading-relaxed ax-mb-1.5">{item.description}</div>
+        <div className="ax-text-sm ax-text-gray-400">{formatDate(item.createdAt)}</div>
       </div>
     </div>
   );
@@ -51,7 +51,7 @@ function NotificationRow({ item }: { item: NotificationItem }) {
 
 function NotificationList({ items }: { items: NotificationItem[] }) {
   if (!items.length) {
-    return <div className="ax-py-9 ax-text-center ax-text-xs ax-text-gray-400">No notifications</div>;
+    return <div className="ax-py-9 ax-text-center ax-text-sm ax-text-gray-400">No notifications</div>;
   }
   return (
     <div className="ax-flex ax-flex-col ax-divide-y ax-divide-gray-300">

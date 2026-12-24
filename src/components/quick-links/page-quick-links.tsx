@@ -60,7 +60,7 @@ export const PageQuickLinks = () => {
                     {item.title}
                   </a>
                   <div className="ax-text-sm ax-text-gray-600 ax-break-all">{item.url}</div>
-                  <div className="ax-flex ax-flex-col ax-gap-1 ax-mt-auto ax-pt-2 ax-text-xs ax-text-gray-700">
+                  <div className="ax-flex ax-flex-col ax-gap-1 ax-mt-auto ax-pt-2 ax-text-sm ax-text-gray-700">
                     Updated by: {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
                   </div>
                 </>

@@ -78,41 +78,41 @@ export const AXInputSelect = ({
   return (
     <>
       <div className={`${propsClassName}`}>
-      {propsLabel && (
+        {propsLabel && (
           <AXInputLabel
             propsClassName={propsLabelClassName}
             propsLabel={propsLabel}
             propsMandatory={propsMandatory}
           />
         )}
-      <div
-        className={[
-          'ax-select',
-          `ax-select-radius-${propsInputRadius}`,
-          `ax-select-size-${propsInputSize}`,
-          propsInputClassName,
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
-        <Select<InputSelectOption, false>
-          options={propsOptions}
-          value={selectedValue}
-          onChange={handleChange}
-          isMulti={false}
-          isSearchable={propsSearchable}
-          isClearable={propsClearable}
-          isDisabled={propsReadOnly}
-          placeholder={propsPlaceholder}
-          closeMenuOnSelect={true}
-          menuPosition="fixed"
-          menuPlacement="auto"
-          className={propsInputClassName}
-          classNamePrefix="ax-react-select"
-        />
+        <div
+          className={[
+            'ax-select',
+            `ax-select-radius-${propsInputRadius}`,
+            `ax-select-size-${propsInputSize}`,
+            propsInputClassName,
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <Select<InputSelectOption, false>
+            options={propsOptions}
+            value={selectedValue}
+            onChange={handleChange}
+            isMulti={false}
+            isSearchable={propsSearchable}
+            isClearable={propsClearable}
+            isDisabled={propsReadOnly}
+            placeholder={propsPlaceholder}
+            closeMenuOnSelect={true}
+            menuPosition="fixed"
+            menuPlacement="auto"
+            className={propsInputClassName}
+            classNamePrefix="ax-react-select"
+          />
+        </div>
       </div>
-      </div>
-      {propsHasError && <span className="ax-text-xs ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
+      {propsHasError && <span className="ax-text-sm ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
     </>
   );
 };

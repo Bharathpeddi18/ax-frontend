@@ -109,11 +109,11 @@ export const List = () => {
               <div className="ax-flex ax-items-center ax-justify-between ax-gap-4">
                 <div>
                   <h2 className="ax-text-base ax-font-semibold ax-text-gray-900">Form Submissions</h2>
-                  <p className="ax-text-xs ax-text-gray-500">
+                  <p className="ax-text-sm ax-text-gray-500">
                     List of student form submissions fetched from the database.
                   </p>
                 </div>
-                <span className="ax-rounded-full ax-bg-gray-100 ax-px-2.5 ax-py-1 ax-text-xs ax-font-medium ax-text-gray-700">
+                <span className="ax-rounded-full ax-bg-gray-100 ax-px-2.5 ax-py-1 ax-text-sm ax-font-medium ax-text-gray-700">
                   {tableData.length} {tableData.length === 1 ? 'Record' : 'Records'}
                 </span>
               </div>

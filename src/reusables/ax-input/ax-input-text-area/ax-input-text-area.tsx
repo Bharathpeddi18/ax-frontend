@@ -59,29 +59,29 @@ export const AXTextArea = ({
 
   return (
     <>
-    <div className={rootClassName} style={propsStyle}>
-      {propsLabel && (
-        <AXInputLabel
-          propsLabel={propsLabel}
-          propsHtmlFor={propsId}
-          propsMandatory={propsMandatory}
-          propsClassName={propsLabelClassName}
-        />
-      )}
+      <div className={rootClassName} style={propsStyle}>
+        {propsLabel && (
+          <AXInputLabel
+            propsLabel={propsLabel}
+            propsHtmlFor={propsId}
+            propsMandatory={propsMandatory}
+            propsClassName={propsLabelClassName}
+          />
+        )}
 
-      <textarea
-        {...textAreaProps}
-        id={propsId}
-        placeholder={propsPlaceholder}
-        value={propsValue}
-        rows={propsRows}
-        maxLength={propsMaxLength}
-        readOnly={propsReadOnly}
-        onChange={propsOnChange}
-        className={inputClassName}
-      />
-    </div>
-    {propsHasError && <span className="ax-text-xs ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
+        <textarea
+          {...textAreaProps}
+          id={propsId}
+          placeholder={propsPlaceholder}
+          value={propsValue}
+          rows={propsRows}
+          maxLength={propsMaxLength}
+          readOnly={propsReadOnly}
+          onChange={propsOnChange}
+          className={inputClassName}
+        />
+      </div>
+      {propsHasError && <span className="ax-text-sm ax-font-semibold ax-text-red ax-mt-1">{propsErrorMessage}</span>}
     </>
   );
 };

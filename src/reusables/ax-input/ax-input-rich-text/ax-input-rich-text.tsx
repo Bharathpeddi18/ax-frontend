@@ -56,9 +56,8 @@ export const AXInputRichText = ({
       )}
 
       <div
-        className={`ax-rich-text-editor ${
-          propsHasError ? 'ax-rich-text-error-border' : ''
-        }`.trim()}
+        className={`ax-rich-text-editor ${propsHasError ? 'ax-rich-text-error-border' : ''
+          }`.trim()}
       >
         <ReactQuill
           id={propsId}
@@ -73,7 +72,7 @@ export const AXInputRichText = ({
       </div>
 
       {propsHasError && propsErrorMessage && (
-        <span className="ax-text-xs ax-font-semibold ax-text-red ax-mt-1">
+        <span className="ax-text-sm ax-font-semibold ax-text-red ax-mt-1">
           {propsErrorMessage}
         </span>
       )}

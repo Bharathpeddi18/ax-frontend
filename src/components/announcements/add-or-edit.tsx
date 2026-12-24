@@ -8,7 +8,7 @@ import AXInputDate from '@/reusables/ax-input/ax-input-date/ax-input-date';
 import AXInputSelect from '@/reusables/ax-input/ax-input-select/ax-input-select';
 import AxModalPopover from '@/reusables/ax-modal-popover/ax-modal-popover';
 import { SELECT_DROPDOWN_YES_NO_OPTIONS, SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VIEW_MODE } from '../../../global-config';
-import { formatDateToString, formatStringToDate } from '@/global';
+import { formatGMTDateTime, formatStringToDate } from '@/global';
 import { createAnnouncements, updateAnnouncements } from './services';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
@@ -150,8 +150,8 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                                     propsId="expiryDate"
                                     propsLabel="Expiry Date"
                                     propsMandatory
-                                    propsValue={formatDateToString(formData.expiry_date, 'input')}
-                                    propsMinDate={formatDateToString(new Date(), 'input')}
+                                    propsValue={formatGMTDateTime(formData.expiry_date)}
+                                    propsMinDate={formatGMTDateTime(new Date())}
                                     propsOnChange={(e) => setFormData(prev => ({ ...prev, expiry_date: formatStringToDate(e.target.value) }))}
                                     propsHasError={formErrorData.expiry_date}
                                 />

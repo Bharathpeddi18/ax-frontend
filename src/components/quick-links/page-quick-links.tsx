@@ -5,7 +5,7 @@ import AXNoResults from '@/reusables/ax-no-results/ax-no-results';
 import AXPageHeader from '@/reusables/ax-page-header/ax-page-header';
 import AXPageLoader from '@/reusables/ax-page-loader/ax-page-loader';
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
-import { formatDateToString } from '@/global';
+import { formatGMTDateTime } from '@/global';
 import { fetchQuickLinksAll } from './services';
 import { I_QuickLinks } from './types';
 
@@ -61,10 +61,7 @@ export const PageQuickLinks = () => {
                   </a>
                   <div className="ax-text-sm ax-text-gray-600 ax-break-all">{item.url}</div>
                   <div className="ax-flex ax-flex-col ax-gap-1 ax-mt-auto ax-pt-2 ax-text-xs ax-text-gray-700">
-                    <div>
-                      Updated by: {item.modifier?.first_name} {item.modifier?.last_name} |{' '}
-                      {formatDateToString(item.modified_at, 'datetime')}
-                    </div>
+                    Updated by: {item.modifier?.first_name} {item.modifier?.last_name} • {formatGMTDateTime(item.modified_at)}
                   </div>
                 </>
               }

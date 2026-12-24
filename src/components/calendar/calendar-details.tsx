@@ -3,8 +3,8 @@ import AXButton from '@/reusables/ax-button/ax-button';
 import AXCard from '@/reusables/ax-card/ax-card';
 import AXBadge from '@/reusables/ax-mini-components/ax-badge/ax-badge';
 import AxModalPopover from '@/reusables/ax-modal-popover/ax-modal-popover';
-import { I_userDetails } from '@/shared/types';
 import { I_Calendar } from './types';
+import { formatGMTDateTime } from '@/global';
 
 const EVENT_TYPE_BADGE_THEME: Record<I_Calendar['type'], string> = {
   event: 'orange',
@@ -13,47 +13,16 @@ const EVENT_TYPE_BADGE_THEME: Record<I_Calendar['type'], string> = {
   general: 'sky',
 };
 
-interface ModalCalendarDetailsProps {
+interface DetailsProps {
   propsEvent: I_Calendar | null;
   propsOnClose: () => void;
+  propsCanUpdate?:boolean
+  propsCanDelete?:boolean
+  propsHandleDelete?: (id: string) => void
+  propsHandleEdit?: (id: string) => void
 }
 
-const formatEventDateTime = (value?: Date | string, dateOnly = false) => {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
-
-  if (dateOnly) {
-    return date.toLocaleDateString('en-IN', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      timeZone: 'Asia/Kolkata',
-    });
-  }
-
-  return date.toLocaleString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Asia/Kolkata',
-  });
-};
-
-const formatUserName = (user?: I_userDetails | null, fallback?: string) => {
-  if (user) {
-    const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
-    if (fullName) return fullName;
-  }
-  return fallback || '—';
-};
-
-export default function ModalCalendarDetails({
-  propsEvent,
-  propsOnClose,
-}: ModalCalendarDetailsProps) {
+export default function CalendarDetails({ propsEvent, propsOnClose, propsCanUpdate, propsCanDelete, propsHandleDelete, propsHandleEdit }: DetailsProps) {
   if (!propsEvent) return null;
 
   const detailRows = [
@@ -74,12 +43,12 @@ export default function ModalCalendarDetails({
     {
       label: 'Start',
       icon: 'clock' as const,
-      value: formatEventDateTime(propsEvent.start_date, propsEvent.is_all_day),
+      value: formatGMTDateTime(propsEvent.start_date, propsEvent.is_all_day),
     },
     {
       label: 'End',
       icon: 'clock-history' as const,
-      value: formatEventDateTime(propsEvent.end_date, propsEvent.is_all_day),
+      value: formatGMTDateTime(propsEvent.end_date, propsEvent.is_all_day),
     },
     {
       label: 'All Day',
@@ -91,31 +60,12 @@ export default function ModalCalendarDetails({
       icon: 'geo-alt' as const,
       value: propsEvent.location || '—',
     },
-    {
-      label: 'Recurrence',
-      icon: 'arrow-repeat' as const,
-      value: propsEvent.recurrence_rule || 'Does not repeat',
-    },
-    {
-      label: 'Created By',
-      icon: 'person' as const,
-      value: `${formatUserName(propsEvent.creator, propsEvent.created_by)} • ${formatEventDateTime(propsEvent.created_at)}`,
-    },
-    {
-      label: 'Last Updated',
-      icon: 'person-check' as const,
-      value: `${formatUserName(propsEvent.modifier, propsEvent.modified_by)} • ${formatEventDateTime(propsEvent.modified_at)}`,
-    },
   ];
 
   return (
-    <AxModalPopover
-      propsSize="md"
-      propsOpen={true}
-      propsOnClose={propsOnClose}
-    >
+    <AxModalPopover propsSize="md" propsOpen={true} propsOnClose={propsOnClose}>
       <AXCard
-        propsSize="lg"
+        propsSize="md"
         propsClassName="ax-bg-transparent ax-border-none"
         propsHeaderClassName="ax-border-b ax-border-gray-200 ax-px-4 ax-py-3"
         propsBodyClassName="ax-px-4 ax-py-2"
@@ -126,14 +76,14 @@ export default function ModalCalendarDetails({
               <div className="ax-flex ax-flex-wrap ax-items-center ax-gap-2">
                 <AXBadge
                   propsLabel={<span className="ax-capitalize">{propsEvent.type}</span>}
-                  propsSize="sm"
+                  propsSize="md"
                   propsRadius="full"
                   propsTheme={EVENT_TYPE_BADGE_THEME[propsEvent.type] ?? 'default'}
                 />
                 {propsEvent.is_all_day && (
                   <AXBadge
                     propsLabel="All Day"
-                    propsSize="sm"
+                    propsSize="md"
                     propsRadius="full"
                     propsTheme="primary"
                   />
@@ -143,30 +93,44 @@ export default function ModalCalendarDetails({
                 {propsEvent.title}
               </h4>
             </div>
-
-            <button
-              type="button"
-              aria-label="Close"
-              onClick={propsOnClose}
-              className="ax-p-1 ax-rounded-md ax-text-gray-500 hover:ax-text-gray-700 hover:ax-bg-gray-100 ax-cursor-pointer ax-border-none ax-bg-transparent"
-            >
-              <Icon name="x-lg" size={16} />
-            </button>
+            
+            <div className="ax-flex ax-items-center ax-gap-2 ax-flex-shrink-0 ax-ms-auto">
+              {propsCanUpdate && <AXButton
+                propsLabel="Edit"
+                propsSize="sm"
+                propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-3 ax-py-1"
+                onClick={() => propsHandleEdit?.(propsEvent.id)}
+              />}
+              {propsCanDelete && <AXButton
+                propsLabel="Delete"
+                propsSize="sm"
+                propsClassName="ax-bg-red-50 ax-text-red-danger hover:ax-bg-red-100 ax-rounded-lg ax-px-3 ax-py-1"
+                onClick={() => propsHandleDelete?.(propsEvent.id)}
+              />}
+              <AXButton
+                propsLabel="Close"
+                propsSize="xs"
+                propsLabelClassName="ax-hidden"
+                propsStartIcon={<Icon name="x-lg" size={12} />}
+                propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg"
+                onClick={propsOnClose}
+              />
+            </div>
           </div>
         }
         propsBody={
           <div className="ax-divide-y">
-            {detailRows.map((row) => (
+            {detailRows.map((item) => (
               <div
-                key={row.label}
-                className="ax-flex ax-flex-col sm:ax-flex-row sm:ax-items-start ax-gap-1 sm:ax-gap-4 ax-py-3"
+                key={item.label}
+                className="ax-flex ax-flex-col sm:ax-flex-row ax-items-start ax-gap-1 sm:ax-gap-3 ax-py-2"
               >
-                <div className="ax-flex ax-items-center ax-gap-2 ax-text-xs ax-font-semibold ax-text-gray-500 sm:ax-w-1/4 ax-flex-shrink-0">
-                  <Icon name={row.icon} size={14} />
-                  <span>{row.label}</span>
+                <div className="ax-flex ax-items-center ax-gap-2 ax-text-sm ax-font-semibold ax-text-gray-500 sm:ax-w-1/4 ax-flex-shrink-0">
+                  <Icon name={item.icon} size={14} />
+                  <span>{item.label}</span>
                 </div>
-                <div className="ax-text-sm ax-text-gray-800 ax-flex-1 ax-min-w-0">
-                  {row.value}
+                <div className="ax-text-sm ax-flex-1 ax-min-w-0">
+                  {item.value}
                 </div>
               </div>
             ))}

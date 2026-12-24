@@ -1,5 +1,5 @@
 .ax-calendar {
-    --fc-breezy-primary: var(--ax-color-primary)
+    --fc-breezy-primary: var(--ax-color-primary);
 }
 
 .ax-calendar .fc-breezy-yg7{
@@ -51,42 +51,42 @@
     margin-block: 0;
 }
 
-/* Events */
-.ax-calendar .ax-calendar-event {
-    --fc-event-color: #fb923c;
-    background-color: #ffedd5 !important;
-    border-color: #fb923c !important;
-    color: #9a3412 !important;
+/* Events - Orange */
+.ax-calendar .ax-calendar-type-event {
+    --fc-event-color: #E8793E;
+    background-color: #FFF1E8 !important;
+    border-color: #E8793E !important;
+    color: #A94716 !important;
 }
 
-/* Meetings */
-.ax-calendar .ax-calendar-meeting {
-    --fc-event-color: #a78bfa;
-    background-color: #ede9fe !important;
-    border-color: #a78bfa !important;
-    color: #5b21b6 !important;
+/* Meetings - Purple */
+.ax-calendar .ax-calendar-type-meeting {
+    --fc-event-color: #8664C5;
+    background-color: #F0EBFA !important;
+    border-color: #8664C5 !important;
+    color: #6241A6 !important;
 }
 
-/* Trainings */
-.ax-calendar .ax-calendar-training {
-    --fc-event-color: #6ee7b7;
-    background-color: #d1fae5 !important;
-    border-color: #6ee7b7 !important;
-    color: #065f46 !important;
+/* Trainings - Green */
+.ax-calendar .ax-calendar-type-training {
+    --fc-event-color: #39966B;
+    background-color: #E5F3EC !important;
+    border-color: #39966B !important;
+    color: #216747 !important;
 }
 
-/* General */
-.ax-calendar .ax-calendar-general {
-    --fc-event-color: #7dd3fc;
-    background-color: #e0f2fe !important;
-    border-color: #7dd3fc !important;
-    color: #075985 !important;
+/* General - Blue */
+.ax-calendar .ax-calendar-type-general {
+    --fc-event-color: #477FC4;
+    background-color: #E8F0FC !important;
+    border-color: #477FC4 !important;
+    color: #285A9C !important;
 }
 
-.ax-calendar .ax-calendar-event *,
-.ax-calendar .ax-calendar-meeting *,
-.ax-calendar .ax-calendar-training *,
-.ax-calendar .ax-calendar-general * {
+.ax-calendar .ax-calendar-type-event *,
+.ax-calendar .ax-calendar-type-meeting *,
+.ax-calendar .ax-calendar-type-training *,
+.ax-calendar .ax-calendar-type-general * {
     color: inherit !important;
     cursor: pointer;
 }

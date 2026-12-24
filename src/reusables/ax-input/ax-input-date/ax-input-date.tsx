@@ -16,7 +16,9 @@ export interface InputDateProps
   propsLabel?: string;
   /** Input id */
   propsId?: string;
-  /** Selected date YYYY-MM-DD */
+  /** Input type */
+  propsType?: 'date' | 'datetime-local' | 'time';
+  /** Selected date YYYY-MM-DD (or YYYY-MM-DDTHH:mm for datetime-local) */
   propsValue?: string;
   /** Minimum date YYYY-MM-DD */
   propsMinDate?: string;
@@ -48,6 +50,7 @@ export interface InputDateProps
 export const AXInputDate = ({
   propsLabel,
   propsId,
+  propsType = 'date',
   propsValue,
   propsMinDate,
   propsMaxDate,
@@ -94,7 +97,7 @@ export const AXInputDate = ({
         <input
           {...inputProps}
           id={propsId}
-          type="date"
+          type={propsType}
           value={propsValue}
           min={propsMinDate}
           max={propsMaxDate}

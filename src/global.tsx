@@ -1,25 +1,25 @@
-export const formatDateToString = ( value: string | Date, format: 'date' | 'time' | 'datetime' | 'input' = 'date'): string => {
-    
-    if (!value) return '';
+export const formatGMTDateTime = (value?: Date | string, dateOnly = false) => {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
 
-    const date = new Date(value);
+  if (dateOnly) {
+    return date.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'Asia/Kolkata',
+    });
+  }
 
-    switch (format) {
-        case 'date':
-            return date.toLocaleDateString('en-IN');
-
-        case 'time':
-            return date.toLocaleTimeString('en-IN');
-
-        case 'datetime':
-            return date.toLocaleString('en-IN');
-
-        case 'input':
-            return date.toISOString().split('T')[0];
-        
-        default:
-            return '';
-    }
+  return date.toLocaleString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Asia/Kolkata',
+  });
 };
 
 export const formatStringToDate = (value: string): Date => {

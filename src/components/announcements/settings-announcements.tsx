@@ -116,7 +116,7 @@ export default function SettingsAnnouncements() {
                   propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
                   propsHeader={
                     <div className="ax-flex ax-items-center ax-justify-between ax-w-full">
-                      <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">{item.title}</h5>
+                      <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-primary">{item.title}</h5>
                     </div>
                   }
                   propsBody={

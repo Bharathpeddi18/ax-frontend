@@ -130,7 +130,7 @@ export default function SettingsPointOfContacts() {
 
                                     propsHeader={
                                         <div className="ax-flex ax-items-center ax-justify-between ax-w-full">
-                                            <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">
+                                            <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-primary">
                                                 {item?.user?.first_name} {item?.user?.last_name}
                                             </h5>
                                         </div>

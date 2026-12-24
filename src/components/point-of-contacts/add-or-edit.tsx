@@ -99,7 +99,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
             description: formData.description.trim(),
             is_archived: formData.is_archived,
         };
-        
+
         if (propsViewMode === SETTINGS_ITEM_VIEW_MODE.create) {
             mutationCreate.mutate({ data: object });
         }
@@ -126,7 +126,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                 propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
 
                 propsHeader={
-                    <h4 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">
+                    <h4 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-primary">
                         {propsViewMode === SETTINGS_ITEM_VIEW_MODE.update
                             ? 'Edit Point of Contact'
                             : 'Add Point of Contact'}

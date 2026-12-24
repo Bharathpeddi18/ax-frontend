@@ -39,10 +39,54 @@
     top: 100px;
 }
 
+.ax-calendar  .fc-breezy-lNM{
+    border: none;
+}
+
 .ax-calendar .fc-breezy-Anp{
     margin-inline: 0px;
 }
 
 .ax-calendar .fc-breezy-8T7{
     margin-block: 0;
+}
+
+/* Events */
+.ax-calendar .ax-calendar-event {
+    --fc-event-color: #fb923c;
+    background-color: #ffedd5 !important;
+    border-color: #fb923c !important;
+    color: #9a3412 !important;
+}
+
+/* Meetings */
+.ax-calendar .ax-calendar-meeting {
+    --fc-event-color: #a78bfa;
+    background-color: #ede9fe !important;
+    border-color: #a78bfa !important;
+    color: #5b21b6 !important;
+}
+
+/* Trainings */
+.ax-calendar .ax-calendar-training {
+    --fc-event-color: #6ee7b7;
+    background-color: #d1fae5 !important;
+    border-color: #6ee7b7 !important;
+    color: #065f46 !important;
+}
+
+/* General */
+.ax-calendar .ax-calendar-general {
+    --fc-event-color: #7dd3fc;
+    background-color: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+    color: #075985 !important;
+}
+
+.ax-calendar .ax-calendar-event *,
+.ax-calendar .ax-calendar-meeting *,
+.ax-calendar .ax-calendar-training *,
+.ax-calendar .ax-calendar-general * {
+    color: inherit !important;
+    cursor: pointer;
 }

@@ -19,3 +19,10 @@ export interface I_Calendar {
     modified_at: Date
     modifier: I_userDetails
 }
+
+export const EVENT_TYPE_CLASS: Record<I_Calendar['type'], string> = {
+    event: 'ax-calendar-event',
+    meeting: 'ax-calendar-meeting',
+    training: 'ax-calendar-training',
+    general: 'ax-calendar-general',
+};

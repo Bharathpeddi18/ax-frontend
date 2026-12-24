@@ -109,7 +109,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                 propsBodyClassName="ax-p-4"
                 propsFooterClassName="ax-border-t ax-border-gray-200 ax-px-4 ax-py-3"
                 propsHeader={
-                    <h4 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">
+                    <h4 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-primary">
                         {propsViewMode === SETTINGS_ITEM_VIEW_MODE.update ? 'Edit Knowledge Article' : 'Add Knowledge Article'}
                     </h4>
                 }

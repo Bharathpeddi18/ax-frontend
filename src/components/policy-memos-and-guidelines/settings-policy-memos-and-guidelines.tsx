@@ -181,7 +181,7 @@ export default function SettingsPolicyMemosGuidelines() {
                                                 }
                                                 size={22}
                                             />
-                                            <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-gray-800">
+                                            <h5 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-primary">
                                                 {item.title}
                                             </h5>
                                         </div>

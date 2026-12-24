@@ -1,16 +1,5 @@
 
-import { useMemo } from 'react';
-
-import './calendar.css';
-import '@fullcalendar/react/skeleton.css';
-import '@fullcalendar/react/themes/breezy/theme.css';
-import '@fullcalendar/react/themes/breezy/palettes/indigo.css';
-
-import FullCalendar from '@fullcalendar/react';
-import dayGridPlugin from '@fullcalendar/react/daygrid';
-import timeGridPlugin from '@fullcalendar/react/timegrid';
-import listPlugin from '@fullcalendar/react/list';
-import breezyTheme from '@fullcalendar/react/themes/breezy';
+import { useMemo, useState } from 'react';
 
 import Icon from '@/assets/icons';
 import AXCard from '@/reusables/ax-card/ax-card';
@@ -19,10 +8,14 @@ import AXPageLoader from '@/reusables/ax-page-loader/ax-page-loader';
 
 import { useQuery } from '@tanstack/react-query';
 import { fetchCalendarAll } from './services';
-import { I_Calendar } from './types';
+import { EVENT_TYPE_CLASS, I_Calendar } from './types';
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
+import ModalCalendarDetails from './modal-calendar-details';
+import { AXCalendar } from './calendar';
 
 export const PageCalendar = () => {
+  const [selectedEvent, setSelectedEvent] = useState<I_Calendar | null>(null);
+
   const { data: calendarData = [], isLoading, isFetching } = useQuery({
     queryKey: [KEYS_CACHE_TAN_STACK.CALENDAR.ALL],
     queryFn: fetchCalendarAll,
@@ -40,6 +33,7 @@ export const PageCalendar = () => {
     start: item.start_date,
     end: item.end_date,
     allDay: item.is_all_day,
+    className: EVENT_TYPE_CLASS[item.type],
     extendedProps: {
       description: item.description,
       type: item.type,
@@ -70,49 +64,24 @@ export const PageCalendar = () => {
           propsBodyClassName="ax-py-4"
           propsBody={
             <div className="ax-calendar">
-              <FullCalendar
-                plugins={[
-                  breezyTheme,
-                  dayGridPlugin,
-                  timeGridPlugin,
-                  listPlugin,
-                ]}
-                initialView="dayGridMonth"
-                initialDate={new Date()}
-                headerToolbar={{
-                  left: 'prev,next today',
-                  center: 'title',
-                  right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek',
-                }}
-                buttons={{
-                  today: { text: 'Today' },
-                  dayGridMonth: { text: 'Month' },
-                  timeGridWeek: { text: 'Week' },
-                  timeGridDay: { text: 'Day' },
-                  listWeek: { text: 'Agenda' },
-                }}
-                events={events}
-                height="auto"
-                timeZone="Asia/Kolkata"
-                firstDay={1}
-                nowIndicator
-                allDaySlot
-                slotMinTime="07:00:00"
-                slotMaxTime="20:00:00"
-                slotDuration="00:30:00"
-                scrollTime="08:00:00"
-                dayMaxEvents
-                eventDisplay="block"
-                editable={false}
-                selectable={false}
-                eventClick={(info) => {
-                  console.log('Selected event:', info.event);
+              <AXCalendar
+                eventsData={events}
+                onClickEvent={(info:any) => {
+                  const matched = calendarData.find(
+                    (item: I_Calendar) => String(item.id) === String(info.event.id)
+                  );
+                  setSelectedEvent(matched ?? null);
                 }}
               />
             </div>
           }
         />
       </main>
+
+      <ModalCalendarDetails
+        propsEvent={selectedEvent}
+        propsOnClose={() => setSelectedEvent(null)}
+      />
     </>
   );
 };

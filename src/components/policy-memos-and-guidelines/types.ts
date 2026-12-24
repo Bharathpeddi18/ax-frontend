@@ -4,7 +4,7 @@ export interface I_PolicyMemosAndGuidelines {
     id: string;
     title: string;
     type: "folder" | "file";
-    storage_key: string;
+    storage_key: string | null;
     parent_id: string | null;
     is_archived: boolean
 

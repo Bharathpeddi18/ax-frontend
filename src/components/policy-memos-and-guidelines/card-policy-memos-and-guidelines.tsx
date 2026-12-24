@@ -80,10 +80,7 @@ export const CardPolicyMemosGuidelines = () => {
                 size={20}
                 className="ax-text-primary"
               />
-
-              <span className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">
-                {item.title}
-              </span>
+              <Link to={KEYS_ROUTER.POLICY_MEMOS_AND_GUIDELINES} className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</Link>
             </div>
           ))
         ) : (

@@ -68,9 +68,8 @@ export const CardPointOfContact = () => {
               </div>
 
               <div className="ax-flex ax-flex-col ax-min-w-0 ax-gap-0.5">
-                <h2 className="ax-m-0 ax-text-sm ax-font-semibold ax-text-base ax-truncate">
-                  {item.user.first_name} {item.user.last_name}
-                </h2>
+                <Link to={KEYS_ROUTER.POINT_OF_CONTACTS} className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.user.first_name} {item.user.last_name}</Link>
+
 
                 <div className="ax-flex ax-items-center ax-gap-1-5">
                   <Icon

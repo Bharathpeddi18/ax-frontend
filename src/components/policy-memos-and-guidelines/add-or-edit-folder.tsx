@@ -3,10 +3,10 @@ import { useState } from 'react';
 
 import AXButton from '@/reusables/ax-button/ax-button';
 import AXCard from '@/reusables/ax-card/ax-card';
-import AXInputText from '@/reusables/ax-input/ax-input-text/ax-input-text';
 import AXInputSelect from '@/reusables/ax-input/ax-input-select/ax-input-select';
+import AXInputText from '@/reusables/ax-input/ax-input-text/ax-input-text';
 import AxModalPopover from '@/reusables/ax-modal-popover/ax-modal-popover';
-import { SETTINGS_ITEM_VIEW_MODE } from '../../../global-config';
+import { SELECT_DROPDOWN_YES_NO_OPTIONS, SELECT_YES_NO_OPTIONS, SETTINGS_ITEM_VIEW_MODE } from '../../../global-config';
 import {
     createPolicyMemosGuidelines,
     updatePolicyMemosGuidelines
@@ -25,17 +25,12 @@ interface AddOrEditProps {
 interface I_PolicyMemosGuidelinesForm {
     title: string;
     type: 'folder' | 'file';
-    storage_key: string;
+    storage_key: string | null;
     parent_id: string | null;
-    is_archived: boolean
+    is_archived: boolean;
 }
 
-const TYPE_OPTIONS = [
-    { label: 'Folder', value: 'folder' },
-    { label: 'File', value: 'file' }
-];
-
-export default function AddOrEdit({
+export default function AddOrEditFolder({
     propsItemData,
     propsParentId,
     propsViewMode,
@@ -87,29 +82,25 @@ export default function AddOrEdit({
     // region State
     const [formData, setFormData] = useState<I_PolicyMemosGuidelinesForm>({
         title: propsItemData?.title ?? '',
-        type: propsItemData?.type ?? 'folder',
-        storage_key: propsItemData?.storage_key ?? '',
-        parent_id: propsItemData?.parent_id ?? propsParentId,
+        type: 'folder',
+        storage_key: null,
+        parent_id: propsItemData?.parent_id ?? propsParentId ?? null,
         is_archived: propsItemData ? propsItemData.is_archived : false
     });
 
     const [formErrorData, setFormErrorData] = useState({
-        title: false,
-        storage_key: false
+        title: false
     });
 
     // region Validation
     function validateForm() {
         const isTitleValid = formData.title.trim() !== '';
-        const isStorageKeyValid =
-            formData.type === 'folder' || formData.storage_key.trim() !== '';
 
         setFormErrorData({
-            title: !isTitleValid,
-            storage_key: !isStorageKeyValid
+            title: !isTitleValid
         });
 
-        return isTitleValid && isStorageKeyValid;
+        return isTitleValid;
     }
 
     // region Save / Update
@@ -118,12 +109,11 @@ export default function AddOrEdit({
 
         const object: I_PolicyMemosGuidelinesForm = {
             title: formData.title.trim(),
-            type: formData.type,
-            storage_key:
-                formData.type === 'file' ? formData.storage_key.trim() : 'storage_key_folder',
+            type: 'folder',
+            storage_key: null,
             parent_id: propsItemData
                 ? propsItemData.parent_id
-                : propsParentId,
+                : propsParentId ?? null,
             is_archived: formData.is_archived
         };
 
@@ -158,8 +148,8 @@ export default function AddOrEdit({
                 propsHeader={
                     <h4 className="ax-font-semibold ax-text-lg ax-m-0 ax-text-primary">
                         {propsViewMode === SETTINGS_ITEM_VIEW_MODE.update
-                            ? 'Edit Policy Memo / Guideline'
-                            : 'Add Policy Memo / Guideline'}
+                            ? 'Edit Folder'
+                            : 'Add Folder'}
                     </h4>
                 }
 
@@ -170,7 +160,7 @@ export default function AddOrEdit({
                         <AXInputText
                             propsLabel="Title"
                             propsMandatory
-                            propsPlaceholder="Enter title"
+                            propsPlaceholder="Enter folder title"
                             propsValue={formData.title}
                             propsOnChange={(e) => {
                                 setFormData(prev => ({
@@ -178,25 +168,19 @@ export default function AddOrEdit({
                                     title: e.target.value
                                 }));
 
-                                setFormErrorData(prev => ({
-                                    ...prev,
+                                setFormErrorData({
                                     title: false
-                                }));
+                                });
                             }}
                             propsHasError={formErrorData.title}
                         />
 
-                        {/* Type */}
+                        {/* Is Archived */}
                         <AXInputSelect
-                            propsLabel="Type"
-                            propsOptions={TYPE_OPTIONS}
-                            propsValue={formData.type}
-                            propsOnChange={(value) => {
-                                setFormData(prev => ({
-                                    ...prev,
-                                    type: value as 'folder' | 'file'
-                                }));
-                            }}
+                            propsLabel="Is Archived"
+                            propsOptions={SELECT_DROPDOWN_YES_NO_OPTIONS}
+                            propsValue={formData.is_archived ? SELECT_YES_NO_OPTIONS.Yes : SELECT_YES_NO_OPTIONS.No}
+                            propsOnChange={(v) => setFormData(prev => ({ ...prev, is_archived: v === SELECT_YES_NO_OPTIONS.Yes }))}
                         />
 
                     </div>

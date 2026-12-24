@@ -53,9 +53,7 @@ export const CardQuestionsAnswers = () => {
         filteredQuestionsAnswers.length > 0 ? (
           filteredQuestionsAnswers.map((item: I_QuestionAndAnswers) => (
             <div key={item.id} className="ax-flex ax-flex-col ax-py-3">
-              <h2 className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">
-                {item.question}
-              </h2>
+              <Link to={KEYS_ROUTER.QUESTION_AND_ANSWERS} className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.question}</Link>
               <div
                 className="ax-line-clamp-3 ax-text-break ax-text-sm ax-font-normal"
                 dangerouslySetInnerHTML={{ __html: item.answer }}

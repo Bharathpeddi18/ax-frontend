@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import AXButton from '@/reusables/ax-button/ax-button';
 import AXCard from '@/reusables/ax-card/ax-card';
+import AXInputPeoplePicker from '@/reusables/ax-input/ax-input-people-picker/ax-input-people-picker';
 import AXInputText from '@/reusables/ax-input/ax-input-text/ax-input-text';
 import AXInputSelect from '@/reusables/ax-input/ax-input-select/ax-input-select';
 import AxModalPopover from '@/reusables/ax-modal-popover/ax-modal-popover';
@@ -79,7 +80,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         });
 
         if (formData.user_id.trim() === '') {
-            setFormErrorData(prev => ({ ...prev, point_of_contact: true }));
+            setFormErrorData(prev => ({ ...prev, user_id: true }));
             validationState = false;
         }
 
@@ -112,6 +113,8 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         }
     }
 
+    const isSubmitting = mutationCreate.isPending || mutationUpdate.isPending;
+
     return (
         <AxModalPopover
             propsSize="lg"
@@ -136,16 +139,18 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                 propsBody={
                     <div className="ax-flex ax-flex-col ax-gap-4">
 
-                        <AXInputText
+                        <AXInputPeoplePicker
                             propsLabel="Point of Contact"
                             propsMandatory
-                            propsPlaceholder="Enter Point of Contact"
+                            propsPlaceholder="Search by name (min 3 characters)..."
                             propsValue={formData.user_id}
-                            propsOnChange={(e) => {
-                                setFormData(prev => ({ ...prev, user_id: e.target.value }));
+                            propsInitialUser={propsItemData?.user ?? null}
+                            propsOnChange={(userId) => {
+                                setFormData(prev => ({ ...prev, user_id: userId }));
                                 setFormErrorData(prev => ({ ...prev, user_id: false }));
                             }}
                             propsHasError={formErrorData.user_id}
+                            propsErrorMessage="Please select a Point of Contact"
                         />
 
                         <AXInputText
@@ -187,15 +192,19 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                             propsSize="md"
                             propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-4"
                             onClick={propsHandleCancel}
+                            propsDisabled={isSubmitting}
                         />
 
                         <AXButton
-                            propsLabel={propsViewMode === SETTINGS_ITEM_VIEW_MODE.create
-                                ? 'Save'
-                                : 'Update'}
+                            propsLabel={isSubmitting
+                                ? 'Please wait...'
+                                : propsViewMode === SETTINGS_ITEM_VIEW_MODE.create
+                                    ? 'Save'
+                                    : 'Update'}
                             propsSize="md"
                             propsClassName="ax-bg-primary ax-text-white hover:ax-opacity-90 ax-rounded-lg ax-px-4"
                             onClick={handleSaveUpdate}
+                            propsDisabled={isSubmitting}
                         />
 
                     </div>

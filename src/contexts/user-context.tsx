@@ -1,4 +1,4 @@
-import { I_userDetails } from "@/shared/types";
+import { I_userDetails } from "@/modules/user-management/users/types"
 import { createContext, useState } from "react";
 import type { Dispatch, SetStateAction, ReactNode } from "react";
 
@@ -9,7 +9,7 @@ interface UserContextValue {
 
 export const userContext = createContext<UserContextValue>({
     userData: null,
-    setUserData: () => {},
+    setUserData: () => { },
 })
 
 export const UserContextProvider = (

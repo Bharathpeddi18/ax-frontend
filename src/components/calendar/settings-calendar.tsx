@@ -25,7 +25,7 @@ const SettingsCalendar = () => {
 
   const queryClient = useQueryClient()
   const { data: calendarData = [], isLoading, isFetching } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.CALENDAR.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.CALENDAR.ALL],
     queryFn: fetchCalendarAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -38,7 +38,7 @@ const SettingsCalendar = () => {
   const mutationDelete = useMutation({
     mutationFn: (id: string) => deleteCalendar(id),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CALENDAR.ALL] });
+      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.CALENDAR.ALL] });
       handleCancel();
     },
     onError: (error) => {

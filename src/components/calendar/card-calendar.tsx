@@ -21,7 +21,7 @@ const getDate = (date: string) => {
 
 export const CardCalendar = () => {
   const { data: calendarData = [] } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.CALENDAR.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.CALENDAR.ALL],
     queryFn: fetchCalendarAll,
     staleTime: 5 * 60 * 1000,
   });

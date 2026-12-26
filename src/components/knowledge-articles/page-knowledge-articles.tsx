@@ -12,7 +12,7 @@ import { I_KnowledgeArticles } from './types';
 // region Main Component
 export const PageKnowledgeArticles = () => {
   const { data: knowledgeArticlesAllData, isLoading, isFetching } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.KNOWLEDGE_ARTICLES.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.KNOWLEDGE_ARTICLE.ALL],
     queryFn: fetchKnowledgeArticlesAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

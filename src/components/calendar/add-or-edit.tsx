@@ -72,8 +72,8 @@ export default function AddOrEdit({
 
   const mutationCreate = useMutation({
     mutationFn: (data: Parameters<typeof createCalendar>[0]) => createCalendar(data),
-    onSuccess: async () => { 
-      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CALENDAR.ALL]});
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.CALENDAR.ALL] });
       propsHandleCancel()
     },
     onError: (error) => {
@@ -83,9 +83,9 @@ export default function AddOrEdit({
 
   const mutationUpdate = useMutation({
     mutationFn: ({ id, data }: { id: string; data: Parameters<typeof updateCalendar>[1] }) =>
-    updateCalendar(id, data),
-    onSuccess: async () => { 
-      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CALENDAR.ALL]});
+      updateCalendar(id, data),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.CALENDAR.ALL] });
       propsHandleCancel()
     },
     onError: (error) => {

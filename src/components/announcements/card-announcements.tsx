@@ -14,7 +14,7 @@ export const CardAnnouncements = () => {
   const navigate = useNavigate();
 
   const { data: announcementAllData } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.ANNOUNCEMENTS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.ANNOUNCEMENT.ALL],
     queryFn: fetchAnnouncementsAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

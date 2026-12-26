@@ -56,7 +56,7 @@ export default function AddOrEditFile({
             }
         },
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.POLICY_MEMOS_AND_GUIDELINES.ALL] });
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POLICY_MEMO_AND_GUIDELINE.ALL] });
             propsHandleCancel();
         },
         onError: (error) => {
@@ -67,7 +67,7 @@ export default function AddOrEditFile({
     const mutationUpdate = useMutation({
         mutationFn: ({ id, data }: { id: string; data: I_PolicyMemosFileForm }) => updatePolicyMemosGuidelines(id, data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.POLICY_MEMOS_AND_GUIDELINES.ALL] });
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POLICY_MEMO_AND_GUIDELINE.ALL] });
             propsHandleCancel();
         },
         onError: (error) => {

@@ -12,7 +12,7 @@ import { I_QuickLinks } from './types';
 // region Main Component
 export const PageQuickLinks = () => {
   const { data: quickLinksAllData, isLoading, isFetching } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.QUICK_LINKS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUICK_LINK.ALL],
     queryFn: fetchQuickLinksAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

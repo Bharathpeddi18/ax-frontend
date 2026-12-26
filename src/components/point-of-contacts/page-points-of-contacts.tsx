@@ -12,7 +12,7 @@ import { I_PointOfContacts } from './types';
 // region Main Component
 export const PagePointsOfContacts = () => {
   const { data: pointOfContactsAllData, isLoading, isFetching } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POINT_OF_CONTACT.ALL],
     queryFn: fetchPointOfContactsAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

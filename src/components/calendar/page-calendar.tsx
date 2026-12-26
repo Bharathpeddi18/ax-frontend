@@ -17,7 +17,7 @@ export const PageCalendar = () => {
   const [selectedEvent, setSelectedEvent] = useState<I_Calendar | null>(null);
 
   const { data: calendarData = [], isLoading, isFetching } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.CALENDAR.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.CALENDAR.ALL],
     queryFn: fetchCalendarAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

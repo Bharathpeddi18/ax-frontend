@@ -30,7 +30,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     const mutationCreate = useMutation({
         mutationFn: ({ data }: { data: I_KnowledgeArticlesForm }) => createKnowledgeArticles(data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.KNOWLEDGE_ARTICLES.ALL] })
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.KNOWLEDGE_ARTICLE.ALL] })
             propsHandleCancel()
         },
         onError: (error) => {
@@ -42,7 +42,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     const mutationUpdate = useMutation({
         mutationFn: ({ id, data }: { id: string, data: I_KnowledgeArticlesForm }) => updateKnowledgeArticles(id, data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.KNOWLEDGE_ARTICLES.ALL] })
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.KNOWLEDGE_ARTICLE.ALL] })
             propsHandleCancel()
         },
         onError: (error) => {

@@ -14,7 +14,7 @@ export const CardQuestionsAnswers = () => {
   const navigate = useNavigate();
 
   const { data: questionsAnswersAllData } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.QUESTION_AND_ANSWERS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUESTION_AND_ANSWER.ALL],
     queryFn: fetchQuestionAndAnswersAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

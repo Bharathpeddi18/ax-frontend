@@ -12,7 +12,7 @@ import { I_Announcements } from './types';
 // region Main Component
 export const PageAnnouncements = () => {
   const { data: announcementAllData, isLoading, isFetching } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.ANNOUNCEMENTS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.ANNOUNCEMENT.ALL],
     queryFn: fetchAnnouncementsAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

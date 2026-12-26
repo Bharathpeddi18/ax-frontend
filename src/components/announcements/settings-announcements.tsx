@@ -21,12 +21,11 @@ export default function SettingsAnnouncements() {
   const permitCreate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.CREATE);
   const permitUpdate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.UPDATE);
   const permitDelete = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.DELETE);
-  const hasRowActions = permitUpdate || permitDelete;
 
   // region TanStack Query
   const queryClient = useQueryClient();
   const { data: announcementAllData = [], isLoading, isFetching, isError } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.ANNOUNCEMENTS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.ANNOUNCEMENT.ALL],
     queryFn: fetchAnnouncementsAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -39,7 +38,7 @@ export default function SettingsAnnouncements() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deleteAnnouncements(id),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.ANNOUNCEMENTS.ALL] });
+      await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.ANNOUNCEMENT.ALL] });
     },
     onError: (error) => {
       console.log('Unable to delete announcement:');
@@ -136,16 +135,14 @@ export default function SettingsAnnouncements() {
                     </div>
                   }
                   propsHeaderActions={
-                    hasRowActions ? (
-                      <>
-                        {permitUpdate && (
-                          <AXButton propsLabel="Edit" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="pencil" size={12} />} propsSize="xs" propsClassName="ax-bg-gray-100 ax-text-gray-700 ax-rounded-md ax-gap-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id} />
-                        )}
-                        {permitDelete && (
-                          <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger ax-rounded-md ax-gap-1" onClick={() => handleDelete(item.id)} propsLoading={deleteMutation.isPending && deleteMutation.variables === item.id} propsDisabled={deleteMutation.isPending} />
-                        )}
-                      </>
-                    ) : undefined
+                    <>
+                      {permitUpdate && (
+                        <AXButton propsLabel="Edit" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="pencil" size={12} />} propsSize="xs" propsClassName="ax-bg-gray-100 ax-text-gray-700 ax-rounded-md ax-gap-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id} />
+                      )}
+                      {permitDelete && (
+                        <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger ax-rounded-md ax-gap-1" onClick={() => handleDelete(item.id)} propsLoading={deleteMutation.isPending && deleteMutation.variables === item.id} propsDisabled={deleteMutation.isPending} />
+                      )}
+                    </>
                   }
                   propsBody={
                     <div className="ax-flex ax-flex-col ax-gap-3">

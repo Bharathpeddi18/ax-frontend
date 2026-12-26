@@ -6,12 +6,14 @@ import MetadataManagement from '@/modules/metadata-management/metadata-managemen
 import UserManagement from '@/modules/user-management/user-management';
 import AXPageHeader from '@/reusables/ax-page-header/ax-page-header';
 import AXTabsHorizontal from '@/reusables/ax-tabs-horizontal/ax-tabs-horizontal';
+import ConfigurationManagement from '@/modules/configuration-management/configuration-management';
 
 export const Settings = () => {
   const settingsTabs = [
     { id: 'content-management', label: 'Content Management', content: <ContentManagement /> },
     { id: 'metadata-management', label: 'Metadata Management', content: <MetadataManagement /> },
-    { id: 'user-management', label: 'User Management', content: <UserManagement /> }
+    { id: 'user-management', label: 'User Management', content: <UserManagement /> },
+    { id: 'configuration-management', label: 'Configuration Management', content: <ConfigurationManagement /> }
   ];
 
   return (

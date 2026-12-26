@@ -26,7 +26,7 @@ export const PagePolicyMemosGuidelines = () => {
     isLoading,
     isFetching,
   } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.POLICY_MEMOS_AND_GUIDELINES.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POLICY_MEMO_AND_GUIDELINE.ALL],
     queryFn: fetchPolicyMemosGuidelinesAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

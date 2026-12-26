@@ -29,7 +29,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     const mutationCreate = useMutation({
         mutationFn: ({ data }: { data: I_QuestionAnswersForm }) => createQuestionAndAnswers(data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.QUESTION_AND_ANSWERS.ALL] })
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUESTION_AND_ANSWER.ALL] })
             propsHandleCancel()
         },
         onError: (error) => {
@@ -41,7 +41,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
     const mutationUpdate = useMutation({
         mutationFn: ({ id, data }: { id: string, data: I_QuestionAnswersForm }) => updateQuestionAndAnswers(id, data),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.QUESTION_AND_ANSWERS.ALL] })
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUESTION_AND_ANSWER.ALL] })
             propsHandleCancel()
         },
         onError: (error) => {

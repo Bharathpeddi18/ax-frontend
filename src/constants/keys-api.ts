@@ -2,10 +2,18 @@ export const API_KEYS = {
     BLOB: {
         TITLE: 'blob'
     },
-    USER: {
-        TITLE: 'user',
-        SEARCH: {
-            TITLE: 'search'
+    USER_MANAGEMENT: {
+        USER: {
+            TITLE: 'user',
+            SEARCH: {
+                TITLE: 'search'
+            }
+        },
+        GROUP: {
+            TITLE: 'group',
+        },
+        PERMISSION: {
+            TITLE: 'permission'
         }
     },
     CONTENT_MANAGEMENT: {

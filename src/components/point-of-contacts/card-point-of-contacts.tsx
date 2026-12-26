@@ -15,7 +15,7 @@ export const CardPointOfContact = () => {
   const navigate = useNavigate();
 
   const { data: pointsOfContactAllData } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POINT_OF_CONTACT.ALL],
     queryFn: fetchPointOfContactsAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

@@ -1,4 +1,4 @@
-import { I_userDetails } from "@/shared/types";
+import { I_userDetails } from "@/modules/user-management/users/types"
 
 export interface I_Calendar {
     id: string

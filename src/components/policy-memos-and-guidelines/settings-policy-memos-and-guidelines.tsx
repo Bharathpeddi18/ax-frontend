@@ -36,7 +36,7 @@ export default function SettingsPolicyMemosGuidelines() {
     const queryClient = useQueryClient();
 
     const { data: policyMemosGuidelinesAllData = [], isLoading, isFetching, isError } = useQuery({
-        queryKey: [KEYS_CACHE_TAN_STACK.POLICY_MEMOS_AND_GUIDELINES.ALL],
+        queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POLICY_MEMO_AND_GUIDELINE.ALL],
         queryFn: fetchPolicyMemosGuidelinesAll,
         staleTime: 5 * 60 * 1000,
         gcTime: 30 * 60 * 1000,
@@ -55,7 +55,7 @@ export default function SettingsPolicyMemosGuidelines() {
         },
         onSuccess: async () => {
             setActionError('');
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.POLICY_MEMOS_AND_GUIDELINES.ALL] });
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POLICY_MEMO_AND_GUIDELINE.ALL] });
         },
         onError: (error) => {
             console.log('Unable to delete Policy Memos & Guidelines');

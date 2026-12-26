@@ -31,7 +31,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         mutationFn: ({ data }: { data: I_QuickLinksForm }) => createQuickLinks(data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({
-                queryKey: [KEYS_CACHE_TAN_STACK.QUICK_LINKS.ALL]
+                queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUICK_LINK.ALL]
             });
             propsHandleCancel();
         },
@@ -45,7 +45,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         mutationFn: ({ id, data }: { id: string, data: I_QuickLinksForm }) => updateQuickLinks(id, data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({
-                queryKey: [KEYS_CACHE_TAN_STACK.QUICK_LINKS.ALL]
+                queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUICK_LINK.ALL]
             });
             propsHandleCancel();
         },

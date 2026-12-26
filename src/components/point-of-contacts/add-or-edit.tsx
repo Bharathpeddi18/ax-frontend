@@ -33,7 +33,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         mutationFn: ({ data }: { data: I_PointOfContactsForm }) => createPointOfContacts(data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({
-                queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL]
+                queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POINT_OF_CONTACT.ALL]
             });
             propsHandleCancel();
         },
@@ -47,7 +47,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
         mutationFn: ({ id, data }: { id: string, data: I_PointOfContactsForm }) => updatePointOfContacts(id, data),
         onSuccess: async () => {
             await queryClient.invalidateQueries({
-                queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL]
+                queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POINT_OF_CONTACT.ALL]
             });
             propsHandleCancel();
         },

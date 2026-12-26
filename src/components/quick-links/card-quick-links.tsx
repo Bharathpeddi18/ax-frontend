@@ -13,7 +13,7 @@ export const CardQuickLinks = () => {
   const navigate = useNavigate();
 
   const { data: quickLinksAllData } = useQuery({
-    queryKey: [KEYS_CACHE_TAN_STACK.QUICK_LINKS.ALL],
+    queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUICK_LINK.ALL],
     queryFn: fetchQuickLinksAll,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

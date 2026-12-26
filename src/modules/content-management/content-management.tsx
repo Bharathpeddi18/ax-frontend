@@ -9,7 +9,7 @@ import SettingsQuickLinks from "@/components/quick-links/settings-quick-links";
 import AXTabsVertical from "@/reusables/ax-tabs-vertical/ax-tabs-vertical";
 
 export default function ContentManagement() {
-  const contentTabs = [
+  const tabsData = [
     { id: 'announcements', label: 'Announcements', content: <SettingsAnnouncements /> },
     { id: 'calendar', label: 'Calendar', content: <SettingsCalendar /> },
     { id: 'knowledge-articles', label: 'Knowledge Articles', content: <SettingsKnowledgeArticles /> },
@@ -21,7 +21,7 @@ export default function ContentManagement() {
 
   return (
     <AXTabsVertical
-      propsTabs={contentTabs}
+      propsTabs={tabsData}
       propsSize="md"
       propsTabClassName='ax-py-3 ax-rounded-lg'
       propsTabsListClassName="ax-bg-surface ax-p-3 ax-rounded-xl ax-shadow-md"

@@ -28,7 +28,7 @@ export default function SettingsQuickLinks() {
     const queryClient = useQueryClient();
 
     const { data: quickLinksAllData = [], isLoading, isFetching, isError } = useQuery({
-        queryKey: [KEYS_CACHE_TAN_STACK.QUICK_LINKS.ALL],
+        queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUICK_LINK.ALL],
         queryFn: fetchQuickLinksAll,
         staleTime: 5 * 60 * 1000,
         gcTime: 30 * 60 * 1000,
@@ -41,7 +41,7 @@ export default function SettingsQuickLinks() {
     const deleteMutation = useMutation({
         mutationFn: (id: string) => deleteQuickLinks(id),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.QUICK_LINKS.ALL] });
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.QUICK_LINK.ALL] });
         },
         onError: (error) => {
             console.log('Unable to delete Quick Links');

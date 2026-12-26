@@ -22,13 +22,12 @@ export default function SettingsPointOfContacts() {
     const permitCreate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.CREATE);
     const permitUpdate = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.UPDATE);
     const permitDelete = hasPermission(KEYS_PERMISSIONS.CONTENT_MANAGEMENT.DELETE);
-    const hasRowActions = permitUpdate || permitDelete;
 
     // region tanstack
     const queryClient = useQueryClient();
 
     const { data: pointOfContactsAllData = [], isLoading, isFetching, isError } = useQuery({
-        queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL],
+        queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POINT_OF_CONTACT.ALL],
         queryFn: fetchPointOfContactsAll,
         staleTime: 5 * 60 * 1000,
         gcTime: 30 * 60 * 1000,
@@ -41,7 +40,7 @@ export default function SettingsPointOfContacts() {
     const deleteMutation = useMutation({
         mutationFn: (id: string) => deletePointOfContacts(id),
         onSuccess: async () => {
-            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.POINT_OF_CONTACTS.ALL] });
+            await queryClient.invalidateQueries({ queryKey: [KEYS_CACHE_TAN_STACK.CONTENT_MANAGEMENT.POINT_OF_CONTACT.ALL] });
         },
         onError: (error) => {
             console.log('Unable to delete Point of Contacts');
@@ -138,16 +137,14 @@ export default function SettingsPointOfContacts() {
                                                     </div>
                                                 </div>
 
-                                                {hasRowActions && (
-                                                    <div className="ax-flex ax-items-center ax-justify-end ax-gap-2 ax-shrink-0">
-                                                        {permitUpdate && (
-                                                            <AXButton propsLabel="Edit" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="pencil" size={12} />} propsSize="xs" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-md ax-gap-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id} />
-                                                        )}
-                                                        {permitDelete && (
-                                                            <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger hover:ax-bg-danger ax-rounded-md ax-gap-1" onClick={() => handleDelete(item.id)} propsLoading={deleteMutation.isPending && deleteMutation.variables === item.id} propsDisabled={deleteMutation.isPending} />
-                                                        )}
-                                                    </div>
-                                                )}
+                                                <div className="ax-flex ax-items-center ax-justify-end ax-gap-2 ax-shrink-0">
+                                                    {permitUpdate && (
+                                                        <AXButton propsLabel="Edit" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="pencil" size={12} />} propsSize="xs" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-md ax-gap-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id} />
+                                                    )}
+                                                    {permitDelete && (
+                                                        <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger hover:ax-bg-danger ax-rounded-md ax-gap-1" onClick={() => handleDelete(item.id)} propsLoading={deleteMutation.isPending && deleteMutation.variables === item.id} propsDisabled={deleteMutation.isPending} />
+                                                    )}
+                                                </div>
                                             </div>
                                         }
                                     />

@@ -28,12 +28,12 @@ export function AXTabsVertical({
   propsSize = 'md',
   propsClassName = '',
   propsTabsListClassName = '',
-  propsTabWrapperClassName='',
+  propsTabWrapperClassName = '',
   propsTabClassName = '',
   propsContentClassName = '',
   propsOnChange,
 }: TabsVerticalProps) {
-  
+
   const [activeTab, setActiveTab] = useState(propsDefaultTab ?? propsTabs[0]?.id);
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 1024);
 
@@ -56,7 +56,7 @@ export function AXTabsVertical({
   // region Render
   return (
     <div className={`ax-tabs-v ${propsClassName}`.trim()}>
-      
+
       {/* Tabs List (Left Side on Desktop, Top/Stacked on Mobile) */}
       <div className={`ax-tabs-v-list ${propsTabsListClassName}`.trim()} role="tablist" aria-orientation="vertical">
         {propsTabs.map((tab) => {
@@ -72,7 +72,7 @@ export function AXTabsVertical({
               >
                 {tab.label}
               </button>
-              
+
               {/* Mobile Content (Inline under the tab) */}
               {isMobile && isActive && (
                 <div className={`ax-tabs-v-content-mobile ${propsContentClassName}`.trim()} role="tabpanel">

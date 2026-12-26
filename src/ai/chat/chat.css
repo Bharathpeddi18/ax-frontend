@@ -5,7 +5,7 @@
 .ax-ai-chat-root {
   position: fixed;
   right: 1rem;
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--ax-footer-height) + 0.5rem);
   z-index: var(--ax-z-index-popover);
   display: flex;
   flex-direction: column;
@@ -15,7 +15,7 @@
 
 .ax-ai-chat-window {
   width: 360px;
-  max-width: calc(100vw - 1.5rem);
+  max-width: calc(100dvw - var(--ax-menu-width));
   box-shadow: var(--ax-shadow-xl);
   border-radius: var(--ax-radius-xl);
   overflow: hidden;
@@ -32,7 +32,7 @@
 
 .ax-ai-chat-header {
   background-color: var(--ax-color-primary);
-  color: var(--ax-color-text-inverse);
+  color: var(--ax-color-light);
   padding: 0.75rem 1rem;
   border-bottom: none;
 }
@@ -42,7 +42,8 @@
   display: flex;
   flex-direction: column;
   height: 360px;
-  max-height: calc(100dvh - 11rem);
+  max-height: calc(100dvh - var(--ax-header-height) - var(--ax-page-header-height) - var(--ax-space-56));
+  overflow: auto;
 }
 
 .ax-ai-chat-messages {
@@ -53,7 +54,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
-  background-color: var(--ax-color-gray-50);
+  background-color: var(--ax-color-background);
 }
 
 .ax-ai-chat-row {
@@ -81,14 +82,14 @@
 
 .ax-ai-chat-bubble-user {
   background-color: var(--ax-color-primary);
-  color: var(--ax-color-text-inverse);
+  color: var(--ax-color-light);
   border-bottom-right-radius: var(--ax-radius-sm);
 }
 
 .ax-ai-chat-bubble-ai {
   background-color: var(--ax-color-surface);
-  color: var(--ax-color-text);
-  border: 1px solid var(--ax-color-gray-200);
+  color: var(--ax-color-default);
+  border: 1px solid var(--ax-color-border);
   border-bottom-left-radius: var(--ax-radius-sm);
 }
 
@@ -100,7 +101,7 @@
 
 .ax-ai-chat-footer {
   padding: 0.625rem 0.75rem;
-  border-top: 1px solid var(--ax-color-gray-200);
+  border-top: 1px solid var(--ax-color-border);
   background-color: var(--ax-color-surface);
 }
 
@@ -123,7 +124,7 @@
   padding: 0;
   border-radius: var(--ax-radius-full);
   background-color: transparent;
-  color: var(--ax-color-text-inverse);
+  color: var(--ax-color-light);
 }
 
 .ax-ai-chat-close-btn:hover {
@@ -139,7 +140,7 @@
 
 .ax-ai-chat-send-btn .ax-btn-loading {
   border-color: rgba(255, 255, 255, 0.35);
-  border-top-color: var(--ax-color-white);
+  border-top-color: var(--ax-color-light);
 }
 
 @media (max-width: 639px) {

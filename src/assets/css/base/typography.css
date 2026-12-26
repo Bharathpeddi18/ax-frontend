@@ -15,7 +15,7 @@ h6 {
   margin: 0;
   font-weight: var(--ax-font-weight-bold);
   line-height: var(--ax-line-height-tight);
-  color: var(--ax-color-text);
+  color: var(--ax-color-default);
 }
 
 h1 {
@@ -110,7 +110,7 @@ kbd {
   font-size: var(--ax-font-size-sm);
   border: 1px solid var(--ax-color-border);
   border-radius: var(--ax-radius-sm);
-  background-color: var(--ax-color-surface-secondary);
+  background-color: var(--ax-color-background);
 }
 
 /* ----------------------------------------
@@ -123,7 +123,7 @@ pre {
   font-size: var(--ax-font-size-sm);
   line-height: var(--ax-line-height-normal);
   border-radius: var(--ax-radius-md);
-  background-color: var(--ax-color-surface-secondary);
+  background-color: var(--ax-color-background);
 }
 
 /* ----------------------------------------
@@ -134,7 +134,7 @@ blockquote {
   margin: var(--ax-space-4) 0;
   padding-inline-start: var(--ax-space-4);
   border-inline-start: 4px solid var(--ax-color-border);
-  color: var(--ax-color-text-secondary);
+  color: var(--ax-color-text-muted);
 }
 
 /* ----------------------------------------
@@ -144,7 +144,7 @@ blockquote {
 mark {
   padding: 0.125rem 0.25rem;
   border-radius: var(--ax-radius-sm);
-  color: inherit;
+  color: var(--ax-color-light);
   background-color: var(--ax-color-warning);
 }
 

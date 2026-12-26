@@ -157,7 +157,7 @@ export default function AddOrEdit({ propsItemData, propsViewMode, propsHandleCan
                         <AXButton
                             propsLabel={propsViewMode === SETTINGS_ITEM_VIEW_MODE.create ? 'Save' : 'Update'}
                             propsSize="md"
-                            propsClassName="ax-bg-primary ax-text-white hover:ax-opacity-90 ax-rounded-lg ax-px-4"
+                            propsClassName="ax-bg-primary ax-text-light hover:ax-opacity-90 ax-rounded-lg ax-px-4"
                             onClick={handleSaveUpdate}
                         />
                     </div>

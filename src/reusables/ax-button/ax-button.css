@@ -26,8 +26,8 @@
   width: 16px;
   height: 16px;
 
-  border: 3px solid #00308f55;
-  border-top-color: #00308f;
+  border: 3px solid var(--ax-color-focus);
+  border-top-color: var(--ax-color-primary);
 
   border-radius: 50%;
 

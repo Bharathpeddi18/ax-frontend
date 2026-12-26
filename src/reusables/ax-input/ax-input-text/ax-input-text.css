@@ -4,16 +4,16 @@
   display: flex;
   align-items: center;
   width: 100%;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--ax-color-border);
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: var(--ax-color-surface);
 }
 
 .ax-input-wrapper:focus-within {
-  border-color: #00308f;
+  border-color: var(--ax-color-primary);
 
   box-shadow:
-    0 0 0 2px rgba(0, 48, 143, 0.12);
+    0 0 0 3px rgba(0, 48, 180, 0.12);
 }
 
 /* endregion */
@@ -31,14 +31,14 @@
 
   background: transparent;
 
-  color: #111827;
+  color: var(--ax-color-default);
 
   font-family: inherit;
   font-size: 14px;
 }
 
 .ax-input-field::placeholder {
-  color: #9ca3af;
+  color: var(--ax-color-text-disabled);
 }
 
 /* endregion */
@@ -54,7 +54,7 @@
 
   flex-shrink: 0;
 
-  color: #6b7280;
+  color: var(--ax-color-text-muted);
 }
 
 .ax-input-start-icon {
@@ -91,11 +91,11 @@
 /* region Error */
 
 .ax-input-error {
-  border-color: #dc2626;
+  border-color: var(--ax-color-danger);
 }
 
 .ax-input-error:focus-within {
-  border-color: #dc2626;
+  border-color: var(--ax-color-danger);
 
   box-shadow:
     0 0 0 2px rgba(220, 38, 38, 0.12);
@@ -109,7 +109,7 @@
 .ax-input-readonly {
   cursor: not-allowed;
 
-  background-color: #f3f4f6;
+  background-color: var(--ax-color-background);
 
   opacity: 0.7;
 }

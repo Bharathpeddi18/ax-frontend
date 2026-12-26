@@ -1,15 +1,15 @@
 /* region Root */
 
 .ax-input-date {
-  --ax-date-bg: var(--ax-color-white);
-  --ax-date-text: var(--ax-color-gray-900);
+  --ax-date-bg: var(--ax-color-surface);
+  --ax-date-text: var(--ax-color-default);
 
-  --ax-date-border: var(--ax-color-gray-300);
+  --ax-date-border: var(--ax-color-border);
 
-  --ax-date-placeholder: var(--ax-color-gray-400);
+  --ax-date-placeholder: var(--ax-color-text-disabled);
 
-  --ax-date-readonly-bg: var(--ax-color-gray-100);
-  --ax-date-readonly-text: var(--ax-color-gray-400);
+  --ax-date-readonly-bg: var(--ax-color-background);
+  --ax-date-readonly-text: var(--ax-color-text-disabled);
 
   --ax-date-radius: var(--ax-radius-md);
 
@@ -70,7 +70,7 @@
 
 .ax-input-date-field:hover:not(:read-only) {
   border-color:
-    var(--ax-color-primary-hover);
+    color-mix(in srgb, var(--ax-color-primary) 88%, var(--ax-color-dark));
 }
 
 /* endregion */
@@ -98,7 +98,7 @@
 
 .ax-input-date-field:active:not(:read-only) {
   border-color:
-    var(--ax-color-primary-active);
+    color-mix(in srgb, var(--ax-color-primary) 78%, var(--ax-color-dark));
 }
 
 /* endregion */

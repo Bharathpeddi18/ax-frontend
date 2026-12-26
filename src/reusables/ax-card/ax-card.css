@@ -3,8 +3,8 @@
 .ax-card {
   width: 100%;
   height: 100%;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--ax-color-surface);
+  border: 1px solid var(--ax-color-border);
   box-shadow: var(--ax-shadow-md);
   display: flex;
   flex-direction: column;
@@ -16,7 +16,7 @@
 /* region Sections */
 
 .ax-card-header {
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--ax-color-border);
 }
 
 .ax-card-body {
@@ -24,7 +24,7 @@
 }
 
 .ax-card-footer {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--ax-color-border);
 }
 
 /* When card has sections, clear outer container padding */
@@ -66,11 +66,25 @@
 }
 
 
-.ax-card-xs { --ax-card-section-padding: 8px; }
-.ax-card-sm { --ax-card-section-padding: 12px; }
-.ax-card-md { --ax-card-section-padding: 16px; }
-.ax-card-lg { --ax-card-section-padding: 24px; }
-.ax-card-xl { --ax-card-section-padding: 32px; }
+.ax-card-xs {
+  --ax-card-section-padding: 8px;
+}
+
+.ax-card-sm {
+  --ax-card-section-padding: 12px;
+}
+
+.ax-card-md {
+  --ax-card-section-padding: 16px;
+}
+
+.ax-card-lg {
+  --ax-card-section-padding: 24px;
+}
+
+.ax-card-xl {
+  --ax-card-section-padding: 32px;
+}
 
 .ax-card-header,
 .ax-card-body,

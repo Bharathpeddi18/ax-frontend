@@ -13,7 +13,7 @@
   font-family: inherit;
   font-size: var(--ax-font-size-md);
   line-height: var(--ax-line-height-normal);
-  color: var(--ax-color-text);
+  color: var(--ax-color-default);
   background-color: var(--ax-color-surface);
   border: 1px solid var(--ax-color-border);
   border-radius: var(--ax-radius-md);
@@ -23,7 +23,7 @@
 .ax-form-control:focus {
   outline: none;
   border-color: var(--ax-color-border-focus);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
+  box-shadow: 0 0 0 3px var(--ax-color-focus);
 }
 
 .ax-form-control::placeholder {
@@ -32,14 +32,14 @@
 }
 
 .ax-form-control:disabled {
-  background-color: var(--ax-color-surface-secondary);
+  background-color: var(--ax-color-background);
   color: var(--ax-color-text-disabled);
   cursor: not-allowed;
   opacity: 0.7;
 }
 
 .ax-form-control:read-only {
-  background-color: var(--ax-color-surface-secondary);
+  background-color: var(--ax-color-background);
   cursor: default;
 }
 
@@ -79,7 +79,7 @@
   font-family: inherit;
   font-size: var(--ax-font-size-md);
   line-height: var(--ax-line-height-normal);
-  color: var(--ax-color-text);
+  color: var(--ax-color-default);
   background-color: var(--ax-color-surface);
   border: 1px solid var(--ax-color-border);
   border-radius: var(--ax-radius-md);
@@ -89,11 +89,11 @@
 .ax-form-select:focus {
   outline: none;
   border-color: var(--ax-color-border-focus);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
+  box-shadow: 0 0 0 3px var(--ax-color-focus);
 }
 
 .ax-form-select:disabled {
-  background-color: var(--ax-color-surface-secondary);
+  background-color: var(--ax-color-background);
   color: var(--ax-color-text-disabled);
   cursor: not-allowed;
 }
@@ -133,7 +133,7 @@
   font-family: inherit;
   font-size: var(--ax-font-size-md);
   line-height: var(--ax-line-height-normal);
-  color: var(--ax-color-text);
+  color: var(--ax-color-default);
   background-color: var(--ax-color-surface);
   border: 1px solid var(--ax-color-border);
   border-radius: var(--ax-radius-md);
@@ -143,7 +143,7 @@
 .ax-form-textarea:focus {
   outline: none;
   border-color: var(--ax-color-border-focus);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
+  box-shadow: 0 0 0 3px var(--ax-color-focus);
 }
 
 /* ----------------------------------------
@@ -155,7 +155,7 @@
   width: 100%;
   font-family: inherit;
   font-size: var(--ax-font-size-md);
-  color: var(--ax-color-text-secondary);
+  color: var(--ax-color-text-muted);
   cursor: pointer;
 }
 
@@ -170,7 +170,7 @@
 
 .ax-form-control.ax-is-valid:focus,
 .ax-form-select.ax-is-valid:focus {
-  box-shadow: 0 0 0 3px rgb(22 163 74 / 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ax-color-success) 15%, transparent);
 }
 
 .ax-form-control.ax-is-invalid,
@@ -180,7 +180,7 @@
 
 .ax-form-control.ax-is-invalid:focus,
 .ax-form-select.ax-is-invalid:focus {
-  box-shadow: 0 0 0 3px rgb(220 38 38 / 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ax-color-danger) 15%, transparent);
 }
 
 .ax-form-label {
@@ -188,7 +188,7 @@
   margin-bottom: var(--ax-space-1);
   font-size: var(--ax-font-size-sm);
   font-weight: var(--ax-font-weight-medium);
-  color: var(--ax-color-text);
+  color: var(--ax-color-default);
 }
 
 .ax-form-text {

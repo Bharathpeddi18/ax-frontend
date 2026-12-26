@@ -95,6 +95,7 @@
 @import "./utility/opacity.css";
 @import "./utility/filter.css";
 @import "./utility/mix-blend.css";
+@import "./utility/dark-mode.css";
 
 /* 5e. Media, Overflow & Visibility */
 @import "./utility/aspect-ratio.css";
@@ -124,9 +125,8 @@
 @import "./utility/will-change.css";
 @import "./utility/motion.css";
 
-/* 5h. Directionality, Accessibility & Print Overrides */
+/* 5h. Directionality & Print Overrides */
 @import "./utility/rtl.css";
-@import "./utility/accessibility.css";
 @import "./utility/print.css";
 
 /* 6. States & Responsive (highest override priority) */

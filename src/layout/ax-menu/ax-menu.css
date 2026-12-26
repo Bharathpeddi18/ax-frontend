@@ -11,7 +11,8 @@
   left: 0;
   height: 100dvh;
   width: var(--ax-menu-width, 250px);
-  background: linear-gradient(180deg, var(--ax-color-primary) 0%, #001E5B 100%);
+  color: var(--ax-color-light);
+  background: linear-gradient(180deg, var(--ax-color-primary) 0%, color-mix(in srgb, var(--ax-color-primary) 75%, var(--ax-color-dark)) 100%);
   box-shadow: var(--ax-shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
   user-select: none;
   display: flex;
@@ -89,13 +90,13 @@
 .ax-menu-link:hover {
   text-decoration: none;
   background-color: var(--ax-menu-item-hover-bg);
-  color: #ffffff;
+  color: var(--ax-color-light);
 }
 
 .ax-menu-item-active>.ax-menu-link,
 .ax-menu-link.ax-menu-link-active {
   background: var(--ax-menu-item-active-bg);
-  color: #ffffff;
+  color: var(--ax-color-light);
   font-weight: 600;
 }
 

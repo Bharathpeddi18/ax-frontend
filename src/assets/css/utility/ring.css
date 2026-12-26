@@ -6,8 +6,8 @@
   --ax-ring-offset-shadow: 0 0 #0000;
   --ax-ring-shadow: 0 0 #0000;
   --ax-ring-offset-width: 0px;
-  --ax-ring-offset-color: #ffffff;
-  --ax-ring-color: rgb(0 48 143 / 0.5);
+  --ax-ring-offset-color: var(--ax-color-surface);
+  --ax-ring-color: var(--ax-color-focus);
 }
 
 /* ----------------------------------------
@@ -72,12 +72,12 @@
   --ax-ring-color: var(--ax-color-info);
 }
 
-.ax-ring-white {
-  --ax-ring-color: var(--ax-color-white);
+.ax-ring-light {
+  --ax-ring-color: var(--ax-color-light);
 }
 
-.ax-ring-black {
-  --ax-ring-color: var(--ax-color-black);
+.ax-ring-dark {
+  --ax-ring-color: var(--ax-color-dark);
 }
 
 .ax-ring-border {
@@ -102,22 +102,22 @@
 
 .ax-ring-offset-0 {
   --ax-ring-offset-width: 0px;
-  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, #ffffff);
+  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, var(--ax-color-surface));
 }
 
 .ax-ring-offset-1 {
   --ax-ring-offset-width: 1px;
-  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, #ffffff);
+  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, var(--ax-color-surface));
 }
 
 .ax-ring-offset-2 {
   --ax-ring-offset-width: 2px;
-  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, #ffffff);
+  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, var(--ax-color-surface));
 }
 
 .ax-ring-offset-4 {
   --ax-ring-offset-width: 4px;
-  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, #ffffff);
+  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, var(--ax-color-surface));
 }
 
 .ax-ring-offset-surface {
@@ -166,5 +166,5 @@
 
 .focus\:ax-ring-offset-2:focus {
   --ax-ring-offset-width: 2px;
-  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, #ffffff);
+  --ax-ring-offset-shadow: var(--ax-ring-inset, ) 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, var(--ax-color-surface));
 }

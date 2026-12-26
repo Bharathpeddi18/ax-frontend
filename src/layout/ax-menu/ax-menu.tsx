@@ -31,7 +31,7 @@ export const Menu: React.FC<MenuProps> = ({
     >
       {/* Menu Header */}
       <div className="ax-menu-header ax-relative ax-px-4 ax-py-2 ax-border-b ax-border-gray-500 ax-flex ax-items-center">
-        <Link to={KEYS_ROUTER.HOME} className="ax-flex ax-align-items-center ax-gap-2" title="AstraX - Student Management Portal">
+        <Link to={KEYS_ROUTER.HOME} className="ax-flex ax-align-items-center ax-gap-2 hover:ax-no-underline" title="AstraX - Student Management Portal">
           <img
             src={ApplicationLogo}
             alt="AstraX Logo"
@@ -39,7 +39,7 @@ export const Menu: React.FC<MenuProps> = ({
             height={42}
             className="ax-menu-logo"
           />
-          <div className={`${isCollapsed ? 'ax-hidden' : ''} ax-flex ax-flex-col ax-gap-1 ax-items-start ax-text-white ax-divide-y ax-divide-gray-300 ax-pe-6`}>
+          <div className={`${isCollapsed ? 'ax-hidden' : ''} ax-flex ax-flex-col ax-gap-1 ax-items-start ax-divide-y ax-divide-gray-300 ax-pe-6`}>
             <span className="ax-text-sm ax-font-medium ax-line-clamp-1">AstraX</span>
             <span className="ax-text-sm ax-font-normal ax-break-all ax-line-clamp-1">Student Management Portal</span>
           </div>
@@ -49,7 +49,7 @@ export const Menu: React.FC<MenuProps> = ({
           propsStartIcon={<Icon name="sidebar" width={16} height={16} />}
           propsLabel={isCollapsed ? 'Expand Menu' : 'Collapse Menu'}
           propsLabelClassName="ax-hidden"
-          propsClassName={`ax-menu-toggle ${isCollapsed ? 'ax-text-primary' : 'ax-text-white'}`}
+          propsClassName={`ax-menu-toggle ${isCollapsed ? 'ax-text-primary' : ''}`}
           onClick={handleToggle}
         />
       </div>

@@ -21,13 +21,13 @@
 
   padding: 10px 12px;
 
-  border: 1px solid var(--ax-color-gray-300);
+  border: 1px solid var(--ax-color-border);
 
   border-radius: var(--ax-radius-md);
 
-  background-color: var(--ax-color-white);
+  background-color: var(--ax-color-surface);
 
-  color: var(--ax-color-gray-900);
+  color: var(--ax-color-default);
 
   font-family: inherit;
 
@@ -51,7 +51,7 @@
 /* region Placeholder */
 
 .ax-text-area-field::placeholder {
-  color: var(--ax-color-gray-400);
+  color: var(--ax-color-text-disabled);
 }
 
 /* endregion */
@@ -91,9 +91,9 @@
 /* region Read Only */
 
 .ax-text-area-readonly .ax-text-area-field {
-  background-color: var(--ax-color-gray-100);
+  background-color: var(--ax-color-background);
 
-  color: var(--ax-color-gray-400);
+  color: var(--ax-color-text-disabled);
 
   cursor: not-allowed;
 

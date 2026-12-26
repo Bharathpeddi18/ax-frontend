@@ -89,7 +89,7 @@ export default function SettingsPointOfContacts() {
                 <div className="ax-flex ax-flex-wrap ax-items-center ax-justify-between ax-gap-2">
                     <h3 className="ax-text-lg ax-font-semibold ax-text-primary ax-m-0">Point of Contacts</h3>
                     {permitCreate && (
-                        <AXButton propsLabel="Add" propsStartIcon={<Icon name="plus" size={20} />} propsSize="sm" propsClassName="ax-bg-primary ax-text-white ax-rounded-md ax-ps-1" onClick={handleAddClick} />
+                        <AXButton propsLabel="Add" propsStartIcon={<Icon name="plus" size={20} />} propsSize="sm" propsClassName="ax-bg-primary ax-text-light ax-rounded-md ax-ps-1" onClick={handleAddClick} />
                     )}
                 </div>
 
@@ -112,7 +112,7 @@ export default function SettingsPointOfContacts() {
                                 <React.Fragment key={item.id}>
                                     <AXCard
                                         propsSize="sm"
-                                        propsClassName="ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-lg ax-bg-white"
+                                        propsClassName="ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-lg"
                                         propsBodyClassName="ax-p-3 sm:ax-py-2 sm:ax-px-3 md:ax-px-4"
                                         propsBody={
                                             <div className="ax-flex ax-flex-col sm:ax-flex-row sm:ax-items-center ax-justify-between ax-gap-3 lg:ax-gap-4">
@@ -144,7 +144,7 @@ export default function SettingsPointOfContacts() {
                                                             <AXButton propsLabel="Edit" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="pencil" size={12} />} propsSize="xs" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-md ax-gap-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id} />
                                                         )}
                                                         {permitDelete && (
-                                                            <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger hover:ax-bg-danger hover:ax-text-white ax-rounded-md ax-gap-1" onClick={() => handleDelete(item.id)} propsLoading={deleteMutation.isPending && deleteMutation.variables === item.id} propsDisabled={deleteMutation.isPending} />
+                                                            <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger hover:ax-bg-danger ax-rounded-md ax-gap-1" onClick={() => handleDelete(item.id)} propsLoading={deleteMutation.isPending && deleteMutation.variables === item.id} propsDisabled={deleteMutation.isPending} />
                                                         )}
                                                     </div>
                                                 )}

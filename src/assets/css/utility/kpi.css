@@ -35,7 +35,7 @@
 
 .ax-kpi-bg {
   background-color: var(--ax-kpi-color) !important;
-  color: var(--ax-color-white) !important;
+  color: var(--ax-color-light) !important;
 }
 
 .ax-kpi-bg-light {
@@ -118,24 +118,4 @@
 [status-kpis="4"] {
   --ax-kpi-color: var(--ax-kpi-color-4);
   --ax-kpi-bg: var(--ax-kpi-bg-color-4);
-}
-
-[status-kpis="5"] {
-  --ax-kpi-color: var(--ax-kpi-color-5);
-  --ax-kpi-bg: var(--ax-kpi-bg-color-5);
-}
-
-[status-kpis="6"] {
-  --ax-kpi-color: var(--ax-kpi-color-6);
-  --ax-kpi-bg: var(--ax-kpi-bg-color-6);
-}
-
-[status-kpis="7"] {
-  --ax-kpi-color: var(--ax-kpi-color-7);
-  --ax-kpi-bg: var(--ax-kpi-bg-color-7);
-}
-
-[status-kpis="8"] {
-  --ax-kpi-color: var(--ax-kpi-color-8);
-  --ax-kpi-bg: var(--ax-kpi-bg-color-8);
 }

@@ -14,21 +14,21 @@
     top: 0px;
     z-index: 4;
     background-color: var(--ax-color-primary);
-    --fc-breezy-strong-foreground: var(--ax-color-white);
-    --fc-breezy-secondary-over: var(--ax-color-white)
+    --fc-breezy-strong-foreground: var(--ax-color-light);
+    --fc-breezy-secondary-over: var(--ax-color-light)
 }
 
 .ax-calendar .fc-breezy-Pms [role="tablist"]{
-    --fc-breezy-selected:var(--ax-color-white);
+    --fc-breezy-selected:var(--ax-color-surface);
     --fc-breezy-strong-foreground: var(--ax-color-primary);
-    background-color: var(--ax-color-white);
+    background-color: var(--ax-color-surface);
     border-radius: 8px;
 }
 
 .ax-calendar .fc-breezy-Pms [role="tablist"],
 .ax-calendar .fc-breezy-Pms button:disabled{
-    --fc-breezy-muted-foreground: #c5c5c5;
-    color: #c5c5c5;
+    --fc-breezy-muted-foreground: var(--ax-color-text-disabled);
+    color: var(--ax-color-text-disabled);
 }
 
 .ax-calendar .fc-Ca{

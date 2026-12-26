@@ -282,7 +282,7 @@ export default function AddOrEdit({
               <AXButton
                 propsLabel="Cancel"
                 propsSize="md"
-                propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg ax-px-4"
+                propsClassName="ax-bg-gray-100 hover:ax-bg-gray-200 ax-text-gray-700 ax-rounded-lg ax-px-4"
                 onClick={propsHandleCancel}
               />
               {(!isUpdateMode || propsCanUpdate) && (
@@ -290,7 +290,7 @@ export default function AddOrEdit({
                   propsLabel={isUpdateMode ? 'Update' : 'Save'}
                   propsSize="md"
                   propsLoading={mutationCreate.isPending || mutationUpdate.isPending}
-                  propsClassName="ax-bg-primary ax-text-white hover:ax-opacity-90 ax-rounded-lg ax-px-4"
+                  propsClassName="ax-bg-primary ax-text-light hover:ax-opacity-90 ax-rounded-lg ax-px-4"
                   onClick={handleSaveUpdate}
                 />
               )}

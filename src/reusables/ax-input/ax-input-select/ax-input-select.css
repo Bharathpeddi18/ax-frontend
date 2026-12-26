@@ -1,12 +1,12 @@
 /* region Root */
 
 .ax-select {
-  --ax-select-bg: var(--ax-color-white);
-  --ax-select-text: var(--ax-color-gray-900);
-  --ax-select-border: var(--ax-color-gray-300);
-  --ax-select-placeholder: var(--ax-color-gray-400);
-  --ax-select-disabled-bg: var(--ax-color-gray-100);
-  --ax-select-disabled-text: var(--ax-color-gray-400);
+  --ax-select-bg: var(--ax-color-surface);
+  --ax-select-text: var(--ax-color-default);
+  --ax-select-border: var(--ax-color-border);
+  --ax-select-placeholder: var(--ax-color-text-disabled);
+  --ax-select-disabled-bg: var(--ax-color-background);
+  --ax-select-disabled-text: var(--ax-color-text-disabled);
   --ax-select-radius: var(--ax-radius-sm);
   --ax-select-min-height: 40px;
   --ax-select-font-size: var(--ax-font-size-sm);

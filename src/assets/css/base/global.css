@@ -16,7 +16,7 @@ body {
   font-size: var(--ax-font-size-md);
   font-weight: var(--ax-font-weight-normal);
   line-height: var(--ax-line-height-normal);
-  color: var(--ax-color-text);
+  color: var(--ax-color-default);
   background-color: var(--ax-color-background);
 }
 
@@ -25,7 +25,6 @@ body {
    ======================================== */
 
 a {
-  color: var(--ax-color-primary);
   text-decoration: none;
 }
 
@@ -47,7 +46,7 @@ img {
 
 ::selection {
   background-color: var(--ax-color-primary);
-  color: var(--ax-color-white);
+  color: var(--ax-color-light);
 }
 
 /* ========================================

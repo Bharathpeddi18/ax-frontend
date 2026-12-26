@@ -21,7 +21,7 @@
   height: 24px;
 
   border: 3px solid rgba(0, 0, 0, 0.15);
-  border-top-color: #FFFFFF;
+  border-top-color: var(--ax-color-light);
 
   border-radius: 50%;
 

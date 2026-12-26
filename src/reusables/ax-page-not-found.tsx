@@ -16,7 +16,7 @@ export const AXPageNotFound = () => {
 
   return (
       <>
-        <div className="ax-h-full ax-gap-2 ax-flex ax-flex-col ax-items-center ax-justify-center ax-rounded-full ax-bg-primary-light ax-text-primary">
+        <div className="ax-h-full ax-gap-2 ax-flex ax-flex-col ax-items-center ax-justify-center">
             <h2 className="ax-text-xl ax-font-semibold ax-text-gray-900 ax-m-0">
                 404 Page Not Found
             </h2>
@@ -27,7 +27,7 @@ export const AXPageNotFound = () => {
                 propsLabel="Go Back"
                 propsSize="sm"
                 propsStartIcon={<Icon className='ax-me-1' name="arrow-left" size={16} />}
-                propsClassName="ax-bg-primary ax-text-white ax-rounded-md"
+                propsClassName="ax-bg-primary ax-text-light ax-rounded-md"
                 onClick={() => navigate(-1)}
             />
         </div>

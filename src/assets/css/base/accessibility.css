@@ -54,7 +54,7 @@
   left: var(--ax-space-2);
   z-index: var(--ax-z-index-toast);
   padding: var(--ax-space-2) var(--ax-space-4);
-  color: var(--ax-color-white);
+  color: var(--ax-color-light);
   background-color: var(--ax-color-primary);
   border-radius: var(--ax-radius-md);
   transform: translateY(-200%);

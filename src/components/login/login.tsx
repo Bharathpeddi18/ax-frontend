@@ -124,7 +124,7 @@ export const Login = () => {
                 propsLabel={isLoading ? 'Signing In...' : 'Sign In'}
                 propsType='submit'
                 propsSize="md"
-                propsClassName="ax-bg-coral ax-text-white ax-rounded-md ax-w-full ax-mt-2 hover:ax-opacity-90 ax-transition-opacity"
+                propsClassName="ax-rounded-md ax-w-full ax-mt-2 hover:ax-opacity-90 ax-transition-opacity"
                 propsDisabled={isLoading}
                 propsLoading={isLoading}
               />

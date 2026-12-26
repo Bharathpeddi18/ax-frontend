@@ -15,8 +15,8 @@
   position: relative;
   overflow: auto;
   overscroll-behavior: contain;
-  background: var(--ax-color-surface, #ffffff);
-  border: 1px solid var(--ax-color-border, #e5e5e5);
+  background: var(--ax-color-surface);
+  border: 1px solid var(--ax-color-border);
   border-radius: var(--ax-radius-xl, 12px);
   outline: none;
   max-width: calc(100dvw - 24px);

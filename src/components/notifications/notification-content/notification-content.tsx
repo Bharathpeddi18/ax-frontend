@@ -5,6 +5,7 @@ import AXBadge from '@/reusables/ax-mini-components/ax-badge/ax-badge';
 import { NOTIFICATION_TYPE } from '@/../global-config';
 import { SAMPLE_NOTIFICATIONS, type NotificationItem } from '../sample-data';
 import './notification-content.css';
+import AXButton from '@/reusables/ax-button/ax-button';
 
 export type { NotificationItem };
 
@@ -91,15 +92,15 @@ export function NotificationContent({ notifications = SAMPLE_NOTIFICATIONS, onCl
           <span>Notifications</span>
         </div>
         {onClose && (
-          <button
-            type="button"
-            className="ax-flex ax-items-center ax-justify-center ax-w-6 ax-h-6 ax-border-0 ax-bg-transparent ax-text-gray-500 ax-cursor-pointer ax-p-0"
+          <AXButton
+            propsLabel="Close"
+            propsSize="xs"
+            propsLabelClassName="ax-hidden"
+            propsStartIcon={<Icon name="x-lg" size={12} />}
+            propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-lg"
             onClick={onClose}
-            aria-label="Close notifications"
-          >
-            <Icon name="x" size={16} />
-          </button>
-        )}
+          />
+          )}
       </div>
 
       <AXTabsHorizontal

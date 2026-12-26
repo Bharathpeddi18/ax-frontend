@@ -57,8 +57,8 @@ export const CardCalendar = () => {
           <div className="ax-text-md ax-flex ax-flex-wrap ax-items-center ax-gap-4 ax-py-3">
             <div className="ax-relative ax-ps-3 ax-legend ax-legend-md ax-legend-orange">Event</div>
             <div className="ax-relative ax-ps-3 ax-legend ax-legend-md ax-legend-purple">Meeting</div>
-            <div className="ax-relative ax-ps-3 ax-legend ax-legend-md ax-legend-mint">Training</div>
-            <div className="ax-relative ax-ps-3 ax-legend ax-legend-md ax-legend-sky">General</div>
+            <div className="ax-relative ax-ps-3 ax-legend ax-legend-md ax-legend-green">Training</div>
+            <div className="ax-relative ax-ps-3 ax-legend ax-legend-md ax-legend-primary">General</div>
           </div>
 
           <div className="ax-flex ax-flex-col ax-gap-2">
@@ -66,7 +66,7 @@ export const CardCalendar = () => {
               const date = getDate(String(event.start_date));
               return (
                 <div key={event.id} className="ax-flex ax-items-center ax-gap-3 ax-p-2 ax-border ax-rounded-xl">
-                  <div className="ax-flex ax-flex-col ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-lg ax-bg-primary-light ax-flex-shrink-0">
+                  <div className="ax-flex ax-flex-col ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-lg ax-bg-primary-light ax-text-primary ax-flex-shrink-0">
                     <span className="ax-text-md ax-font-bold ax-text-primary">{date.day}</span>
                     <span className="ax-text-sm ax-font-semibold ax-text-gray-500">{date.month}</span>
                   </div>
@@ -75,8 +75,8 @@ export const CardCalendar = () => {
                     <Link to={KEYS_ROUTER.CALENDAR} className={`ax-text-sm ax-font-semibold ax-mb-1 ax-truncate
                         ${event.type === 'event' ? 'ax-text-orange' : ''}
                         ${event.type === 'meeting' ? 'ax-text-purple' : ''}
-                        ${event.type === 'training' ? 'ax-text-mint' : ''}
-                        ${event.type === 'general' ? 'ax-text-sky' : ''}    
+                        ${event.type === 'training' ? 'ax-text-green' : ''}
+                        ${event.type === 'general' ? 'ax-text-primary' : ''}
                     `}>
                       {event.title}
                     </Link>

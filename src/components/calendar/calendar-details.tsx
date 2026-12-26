@@ -6,11 +6,9 @@ import AxModalPopover from '@/reusables/ax-modal-popover/ax-modal-popover';
 import { I_Calendar } from './types';
 import { formatGMTDateTime } from '@/global';
 
-const EVENT_TYPE_BADGE_THEME: Record<I_Calendar['type'], string> = {
+const EVENT_TYPE_BADGE_THEME: Partial<Record<I_Calendar['type'], string>> = {
   event: 'orange',
   meeting: 'purple',
-  training: 'emerald',
-  general: 'sky',
 };
 
 interface DetailsProps {
@@ -104,7 +102,7 @@ export default function CalendarDetails({ propsEvent, propsOnClose, propsCanUpda
               {propsCanDelete && <AXButton
                 propsLabel="Delete"
                 propsSize="sm"
-                propsClassName="ax-bg-red-50 ax-text-red-danger hover:ax-bg-red-100 ax-rounded-lg ax-px-3 ax-py-1"
+                propsClassName="ax-rounded-lg ax-px-3 ax-py-1"
                 onClick={() => propsHandleDelete?.(propsEvent.id)}
               />}
               <AXButton

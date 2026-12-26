@@ -30,40 +30,93 @@
    Text Decoration Style
    ---------------------------------------- */
 
-.ax-decoration-solid { text-decoration-style: solid; }
-.ax-decoration-double { text-decoration-style: double; }
-.ax-decoration-dotted { text-decoration-style: dotted; }
-.ax-decoration-dashed { text-decoration-style: dashed; }
-.ax-decoration-wavy { text-decoration-style: wavy; }
+.ax-decoration-solid {
+  text-decoration-style: solid;
+}
+
+.ax-decoration-double {
+  text-decoration-style: double;
+}
+
+.ax-decoration-dotted {
+  text-decoration-style: dotted;
+}
+
+.ax-decoration-dashed {
+  text-decoration-style: dashed;
+}
+
+.ax-decoration-wavy {
+  text-decoration-style: wavy;
+}
 
 /* ----------------------------------------
    Text Decoration Thickness
    ---------------------------------------- */
 
-.ax-decoration-auto { text-decoration-thickness: auto; }
-.ax-decoration-from-font { text-decoration-thickness: from-font; }
-.ax-decoration-1 { text-decoration-thickness: 1px; }
-.ax-decoration-2 { text-decoration-thickness: 2px; }
-.ax-decoration-4 { text-decoration-thickness: 4px; }
+.ax-decoration-auto {
+  text-decoration-thickness: auto;
+}
+
+.ax-decoration-from-font {
+  text-decoration-thickness: from-font;
+}
+
+.ax-decoration-1 {
+  text-decoration-thickness: 1px;
+}
+
+.ax-decoration-2 {
+  text-decoration-thickness: 2px;
+}
+
+.ax-decoration-4 {
+  text-decoration-thickness: 4px;
+}
 
 /* ----------------------------------------
    Text Underline Offset
    ---------------------------------------- */
 
-.ax-underline-offset-auto { text-underline-offset: auto; }
-.ax-underline-offset-1 { text-underline-offset: 1px; }
-.ax-underline-offset-2 { text-underline-offset: 2px; }
-.ax-underline-offset-4 { text-underline-offset: 4px; }
-.ax-underline-offset-8 { text-underline-offset: 8px; }
+.ax-underline-offset-auto {
+  text-underline-offset: auto;
+}
+
+.ax-underline-offset-1 {
+  text-underline-offset: 1px;
+}
+
+.ax-underline-offset-2 {
+  text-underline-offset: 2px;
+}
+
+.ax-underline-offset-4 {
+  text-underline-offset: 4px;
+}
+
+.ax-underline-offset-8 {
+  text-underline-offset: 8px;
+}
 
 /* ----------------------------------------
    Text Decoration Color
    ---------------------------------------- */
 
-.ax-decoration-primary { text-decoration-color: var(--ax-color-primary); }
-.ax-decoration-secondary { text-decoration-color: var(--ax-color-secondary); }
-.ax-decoration-current { text-decoration-color: currentColor; }
-.ax-decoration-transparent { text-decoration-color: transparent; }
+.ax-decoration-primary {
+  text-decoration-color: var(--ax-color-primary);
+}
+
+.ax-decoration-secondary {
+  text-decoration-color: var(--ax-color-secondary);
+}
+
+.ax-decoration-current {
+  text-decoration-color: currentColor;
+}
+
+.ax-decoration-transparent {
+  text-decoration-color: transparent;
+}
 
 /* region Title Border */
 
@@ -83,8 +136,8 @@
   border-radius: 12px;
 }
 
-.ax-title-border-primary::before{
-   background-color: var(--ax-color-primary);
+.ax-title-border-primary::before {
+  background-color: var(--ax-color-primary);
 }
 
 /* endregion */

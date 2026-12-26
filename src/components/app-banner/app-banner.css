@@ -80,7 +80,7 @@
   margin: 0;
   font-size: var(--ax-font-size-sm);
   font-weight: var(--ax-font-weight-medium);
-  color: var(--ax-color-gray-600);
+  color: var(--ax-color-text-muted);
 }
 
 .ax-app-banner-status {
@@ -122,14 +122,14 @@
   margin: 0;
   font-size: var(--ax-font-size-xs);
   font-weight: var(--ax-font-weight-medium);
-  color: var(--ax-color-gray-600);
+  color: var(--ax-color-text-muted);
   letter-spacing: var(--ax-letter-spacing-wide);
 }
 
 .ax-app-banner-footer {
   margin-top: 0.25rem;
   font-size: var(--ax-font-size-xs);
-  color: var(--ax-color-gray-500);
+  color: var(--ax-color-text-muted);
 }
 
 @keyframes ax-banner-enter {

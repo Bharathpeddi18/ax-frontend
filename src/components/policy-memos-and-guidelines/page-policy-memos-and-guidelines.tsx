@@ -113,7 +113,7 @@ export const PagePolicyMemosGuidelines = () => {
       <main className="ax-container ax-flex ax-flex-col ax-gap-3">
         {currentFolderId && (
           <nav aria-label="Folder breadcrumb" className="ax-flex ax-flex-wrap ax-items-center ax-gap-2 ax-px-3 ax-py-2 ax-bg-gray-50 ax-border ax-border-gray-200 ax-rounded-lg">
-            <AXButton propsLabel="Back" propsStartIcon={<Icon name="arrow-left" size={14} />} propsSize="xs" propsClassName="ax-bg-white ax-border ax-border-gray-200 ax-text-gray-700 hover:ax-bg-gray-100 ax-rounded-md ax-gap-1" onClick={handleBackClick} />
+            <AXButton propsLabel="Back" propsStartIcon={<Icon name="arrow-left" size={14} />} propsSize="xs" propsClassName="ax-border ax-border-gray-200 ax-text-gray-700 hover:ax-bg-gray-100 ax-rounded-md ax-gap-1" onClick={handleBackClick} />
 
             <div className="ax-flex ax-flex-wrap ax-items-center ax-gap-1 ax-text-xs ax-min-w-0">
               <button type="button" aria-label="Home" title="Home" className="ax-inline-flex ax-items-center ax-bg-transparent ax-border-0 ax-p-0 ax-text-primary hover:ax-opacity-80 ax-cursor-pointer" onClick={() => handleFolderClick(null)}>

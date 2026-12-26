@@ -24,9 +24,9 @@ export default function HeaderProfile() {
   const handleLogout = async () => {
     try {
       setIsLoading(true)
-      
+
       await sUserLogout()
-      
+
       setIsOpen(false)
       queryClient.clear()
       setUserData(null)
@@ -41,20 +41,20 @@ export default function HeaderProfile() {
   };
 
   return (
-      <AXPopover
-        propsSize="sm"
-        propsIsControlled
-        propsIsOpen={isOpen}
-        propsOnOpenChange={setIsOpen}
-        propsContentClassName="ax-p-0 ax-shadow-xl ax-bg-glass"
-        propsTrigger={
-          <AXButton
-            propsLabel={initials}
-            propsLabelClassName="ax-font-semibold ax-text-lg"
-            propsSize="md"
-            propsClassName="ax-px-2 ax-bg-primary-light ax-text-primary ax-rounded-full"
-            onClick={() => setIsOpen((prev) => !prev)}
-          />
+    <AXPopover
+      propsSize="sm"
+      propsIsControlled
+      propsIsOpen={isOpen}
+      propsOnOpenChange={setIsOpen}
+      propsContentClassName="ax-p-0 ax-shadow-xl ax-bg-glass"
+      propsTrigger={
+        <AXButton
+          propsLabel={initials}
+          propsLabelClassName="ax-font-semibold ax-text-lg"
+          propsSize="md"
+          propsClassName="ax-px-2 ax-bg-primary-light ax-text-primary ax-rounded-full"
+          onClick={() => setIsOpen((prev) => !prev)}
+        />
       }
       propsContent={
         <>
@@ -64,27 +64,27 @@ export default function HeaderProfile() {
             propsBodyClassName='ax-flex ax-flex-col ax-gap-3'
             propsBody={
               <>
-              <div className="ax-flex ax-items-center ax-gap-3">
-                <span className='ax-rounded-full ax-p-2 ax-bg-primary ax-text-white'>
-                  <Icon name="person" size={28} />
-                </span>
-                <div className="ax-flex ax-flex-col">
-                  <span className="ax-font-semibold ax-text-gray-900 ax-truncate">
-                    {userData?.first_name}  {userData?.last_name}
+                <div className="ax-flex ax-items-center ax-gap-3">
+                  <span className='ax-rounded-full ax-p-2 ax-bg-primary ax-text-light'>
+                    <Icon name="person" size={28} />
                   </span>
-                  <span className="ax-text-gray-600 ax-truncate">
-                    {userData?.designation}
-                  </span>
+                  <div className="ax-flex ax-flex-col">
+                    <span className="ax-font-semibold ax-text-gray-900 ax-truncate">
+                      {userData?.first_name}  {userData?.last_name}
+                    </span>
+                    <span className="ax-text-gray-600 ax-truncate">
+                      {userData?.designation}
+                    </span>
+                  </div>
                 </div>
-              </div>
-              <div className="ax-px-2 ax-text-md ax-flex ax-items-center ax-gap-2 ax-text-gray-600 ax-min-w-0">
-                <Icon name="envelope" size={16} className="ax-text-primary ax-mt-1" />
-                <span className="ax-truncate">{userData?.email || '-'}</span>
-              </div>
-              <div className="ax-px-2 ax-flex ax-items-center ax-gap-2 ax-text-gray-600">
-                <Icon name="telephone" size={16} className="ax-text-primary ax-font-bold" />
-                <span>{userData?.mobile_number || '-'}</span>
-              </div>
+                <div className="ax-px-2 ax-text-md ax-flex ax-items-center ax-gap-2 ax-text-gray-600 ax-min-w-0">
+                  <Icon name="envelope" size={16} className="ax-text-primary ax-mt-1" />
+                  <span className="ax-truncate">{userData?.email || '-'}</span>
+                </div>
+                <div className="ax-px-2 ax-flex ax-items-center ax-gap-2 ax-text-gray-600">
+                  <Icon name="telephone" size={16} className="ax-text-primary ax-font-bold" />
+                  <span>{userData?.mobile_number || '-'}</span>
+                </div>
               </>
             }
             propsFooter={
@@ -94,9 +94,9 @@ export default function HeaderProfile() {
                 propsSize="sm"
                 propsLoading={isLoading}
                 propsDisabled={isLoading}
-                propsClassName="ax-w-full ax-bg-primary ax-text-white ax-gap-2 ax-rounded-md hover:ax-opacity-90"
+                propsClassName="ax-w-full ax-bg-primary ax-text-light ax-gap-2 ax-rounded-md hover:ax-opacity-90"
                 onClick={handleLogout}
-             />
+              />
             }
           />
         </>

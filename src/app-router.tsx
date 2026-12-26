@@ -77,7 +77,6 @@ export const AppRouter = () => {
             <PageWrapper>
             <Routes>
 
-                <Route path={KEYS_ROUTER.UNKNOWN} element={<Navigate to={KEYS_ROUTER.PAGE_NOT_FOUND} replace />} />
                 <Route path={KEYS_ROUTER.LOGIN} element={<Navigate to={KEYS_ROUTER.HOME} replace />} />
 
                 <Route path={KEYS_ROUTER.HOME} element={<Dashboard />} />
@@ -96,6 +95,7 @@ export const AppRouter = () => {
 
                 <Route path={KEYS_ROUTER.SETTINGS} element={<Settings />} />
                 
+                <Route path={KEYS_ROUTER.UNKNOWN} element={<AXPageNotFound />} />
                 <Route path={KEYS_ROUTER.PAGE_NOT_FOUND} element={<AXPageNotFound />} />
             </Routes>
             </PageWrapper>

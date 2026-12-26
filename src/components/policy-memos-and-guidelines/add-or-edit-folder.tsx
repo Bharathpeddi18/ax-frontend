@@ -206,7 +206,7 @@ export default function AddOrEditFolder({
                                         : 'Update'
                             }
                             propsSize="md"
-                            propsClassName="ax-bg-primary ax-text-white hover:ax-opacity-90 ax-rounded-lg ax-px-4"
+                            propsClassName="ax-bg-primary ax-text-light hover:ax-opacity-90 ax-rounded-lg ax-px-4"
                             onClick={handleSaveUpdate}
                             propsDisabled={isSubmitting}
                         />

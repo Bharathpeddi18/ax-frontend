@@ -8,11 +8,11 @@
   overflow: auto;
   box-sizing: border-box;
   padding: 12px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--ax-color-surface);
+  border: 1px solid var(--ax-color-border);
   border-radius: 12px;
   box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
-  color: #111827;
+  color: var(--ax-color-default);
   font-size: 14px;
 }
 

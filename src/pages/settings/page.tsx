@@ -30,7 +30,7 @@ export const Settings = () => {
       <main className="ax-container ax-page-settings ax-mt-3 ax-mb-0">
         <AXTabsHorizontal
           propsTabs={settingsTabs}
-          propsTabsListClassName="ax-px-3 ax-py-2 ax-bg-white ax-rounded-xl ax-shadow-md"
+          propsTabsListClassName="ax-px-3 ax-py-2 ax-rounded-xl ax-shadow-md"
           propsTabClassName='ax-rounded-lg'
           propsContentClassName='ax-py-3'
         />

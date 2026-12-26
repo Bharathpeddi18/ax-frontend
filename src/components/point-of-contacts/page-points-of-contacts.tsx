@@ -52,7 +52,7 @@ export const PagePointsOfContacts = () => {
               propsBody={
                 <>
                   <div className="ax-flex ax-items-center ax-gap-3">
-                    <div className="ax-flex ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-full ax-bg-primary-light ax-flex-shrink-0">
+                    <div className="ax-flex ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-full ax-bg-primary-primary ax-text-light ax-flex-shrink-0">
                       <Icon name="person" size={22} className="ax-text-primary" />
                     </div>
 

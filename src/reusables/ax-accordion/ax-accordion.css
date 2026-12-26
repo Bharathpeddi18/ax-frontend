@@ -5,7 +5,7 @@
 .ax-accordion {
   width: 100%;
   background-color: var(--ax-color-surface);
-  border: 1px solid var(--ax-color-gray-200);
+  border: 1px solid var(--ax-color-border);
   border-radius: var(--ax-radius-lg);
   box-shadow: var(--ax-shadow-sm);
   overflow: hidden;
@@ -23,7 +23,7 @@
 }
 
 .ax-accordion-open > .ax-accordion-header {
-  background-color: var(--ax-color-gray-50);
+  background-color: var(--ax-color-background);
 }
 
 /* Trigger Button */

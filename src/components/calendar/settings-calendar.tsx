@@ -109,7 +109,7 @@ const SettingsCalendar = () => {
               propsLabel="Add"
               propsStartIcon={<Icon name="plus" size={20} />}
               propsSize="sm"
-              propsClassName="ax-bg-primary ax-text-white ax-rounded-md ax-ps-1"
+              propsClassName="ax-bg-primary ax-text-light ax-rounded-md ax-ps-1"
               onClick={handleAddClick}
             />
           )}

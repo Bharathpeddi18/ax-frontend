@@ -6,25 +6,25 @@
 }
 
 .ax-rich-text-editor {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--ax-color-border);
   border-radius: 8px;
-  background: white;
+  background: var(--ax-color-surface);
   overflow: hidden;
   transition: border-color 0.15s ease;
 }
 
 .ax-rich-text-editor:focus-within {
-  border-color: #00308f;
+  border-color: var(--ax-color-primary);
 }
 
 .ax-rich-text-error-border {
-  border-color: #ef4444 !important;
+  border-color: var(--ax-color-danger) !important;
 }
 
 .ax-rich-text-editor .ql-toolbar.ql-snow {
   border: none;
-  border-bottom: 1px solid #e5e7eb;
-  background-color: #f9fafb;
+  border-bottom: 1px solid var(--ax-color-border);
+  background-color: var(--ax-color-background);
   flex-wrap: wrap;
 }
 
@@ -36,13 +36,14 @@
 
 .ax-rich-text-editor .ql-editor {
   min-height: 160px;
+  color: var(--ax-color-default);
   font-size: 14px;
   line-height: 1.6;
 }
 
 .ax-rich-text-editor .ql-editor.ql-blank::before {
   font-style: normal;
-  color: #9ca3af;
+  color: var(--ax-color-text-disabled);
 }
 
 /* Responsive: stack toolbar on small screens */

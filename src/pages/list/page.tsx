@@ -86,7 +86,7 @@ export const List = () => {
         <div className="ax-flex ax-flex-col ax-gap-4">
           {/* Server Message Feedback */}
           {message && (
-            <div className="ax-flex ax-items-center ax-justify-between ax-rounded-lg ax-border ax-border-blue-200 ax-bg-blue-50 ax-p-4">
+            <div className="ax-flex ax-items-center ax-justify-between ax-rounded-lg ax-border ax-p-4">
               <div className="ax-flex ax-items-center ax-gap-3">
                 <Icon name="check" className="ax-text-primary" />
                 <span className="ax-text-sm ax-font-medium ax-text-gray-900">{message}</span>
@@ -94,7 +94,7 @@ export const List = () => {
               <button
                 type="button"
                 onClick={() => setMessage('')}
-                className="ax-cursor-pointer ax-text-sm ax-text-gray-400 hover:ax-text-gray-600"
+                className="ax-cursor-pointer ax-text-sm ax-text-gray-400"
                 aria-label="Dismiss message"
               >
                 ✕
@@ -161,7 +161,7 @@ export const List = () => {
                               propsSize="xs"
                               propsStartIcon={<Icon name="trash" size={12} />}
                               propsLabelClassName="ax-hidden md:ax-inline-flex"
-                              propsClassName="ax-rounded-md ax-text-danger hover:ax-bg-red-50"
+                              propsClassName="ax-rounded-md ax-text-danger"
                               propsLoading={loading.delete}
                               onClick={() => handleDelete(item.id)}
                             />

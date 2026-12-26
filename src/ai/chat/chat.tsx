@@ -184,7 +184,7 @@ export const Chat = () => {
                   propsLabelClassName="ax-hidden"
                   propsSize="sm"
                   propsStartIcon={<Icon name="send" size={16} />}
-                  propsClassName="ax-bg-primary ax-text-white ax-rounded-md ax-ai-chat-send-btn"
+                  propsClassName="ax-bg-primary ax-text-light ax-rounded-md ax-ai-chat-send-btn"
                   propsLoading={isSending}
                   propsDisabled={isSending}
                 />
@@ -199,7 +199,7 @@ export const Chat = () => {
         propsLabelClassName="ax-hidden"
         propsSize="md"
         propsStartIcon={<Icon name={isOpen ? 'x' : 'chat-dots-fill'} size={20} />}
-        propsClassName="ax-bg-primary ax-text-white ax-ai-chat-fab"
+        propsClassName="ax-bg-primary ax-text-light ax-ai-chat-fab"
         onClick={() => setIsOpen((prev) => !prev)}
       />
     </div>

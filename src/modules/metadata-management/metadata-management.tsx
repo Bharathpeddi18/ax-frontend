@@ -13,8 +13,8 @@ export default function MetadataManagement() {
       propsTabs={contentTabs}
       propsSize="md"
       propsTabClassName='ax-py-3 ax-rounded-lg'
-      propsTabsListClassName="ax-p-3 ax-bg-white ax-rounded-xl ax-shadow-md"
-      propsContentClassName="ax-ms-3 ax-p-3 ax-bg-white ax-rounded-xl ax-shadow-md"
+      propsTabsListClassName="ax-p-3 ax-rounded-xl ax-shadow-md"
+      propsContentClassName="ax-ms-3 ax-p-3 ax-rounded-xl ax-shadow-md"
     />
   );
 }

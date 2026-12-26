@@ -99,7 +99,7 @@ export const Create = () => {
             propsLabel="Submit"
             propsSize="xs"
             propsLabelClassName="ax-hidden md:ax-inline-flex"
-            propsClassName="ax-bg-primary ax-text-white ax-rounded-md"
+            propsClassName="ax-bg-primary ax-text-light ax-rounded-md"
             propsStartIcon={<Icon name="check" />}
             onClick={handleSubmit}
             propsLoading={loading}
@@ -111,7 +111,7 @@ export const Create = () => {
         <div className="ax-flex ax-flex-col ax-gap-6">
           {/* Submission Response Feedback */}
           {message && (
-            <div className="ax-bg-blue-50 ax-border ax-border-blue-200 ax-rounded-lg ax-flex ax-items-center ax-justify-between">
+            <div className="ax-border ax-rounded-lg ax-flex ax-items-center ax-justify-between">
               <div className="ax-flex ax-items-center ax-gap-3">
                 <Icon name="check" className="ax-text-primary" />
                 <span className="ax-text-sm ax-font-medium ax-text-gray-900">{message}</span>
@@ -119,7 +119,7 @@ export const Create = () => {
               <button
                 type="button"
                 onClick={() => setMessage('')}
-                className="ax-text-gray-400 hover:ax-text-gray-600 ax-text-sm ax-cursor-pointer"
+                className="ax-text-gray-400 ax-text-sm ax-cursor-pointer"
                 aria-label="Dismiss message"
               >
                 ✕
@@ -189,7 +189,7 @@ export const Create = () => {
                 <AXButton
                   propsLabel="Submit Student"
                   propsSize="sm"
-                  propsClassName="ax-bg-primary ax-text-white ax-rounded-md"
+                  propsClassName="ax-bg-primary ax-text-light ax-rounded-md"
                   propsStartIcon={<Icon name="check" />}
                   onClick={handleSubmit}
                   propsLoading={loading}

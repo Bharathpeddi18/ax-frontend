@@ -166,17 +166,17 @@ export default function SettingsPolicyMemosGuidelines() {
                     <h3 className="ax-text-lg ax-font-semibold ax-text-primary ax-m-0">Policy Memos & Guidelines</h3>
                     <div className="ax-flex ax-items-center ax-gap-2">
                         {permitCreate && (
-                            <AXButton propsLabel="Add File" propsStartIcon={<Icon name="plus" size={20} />} propsSize="sm" propsClassName="ax-bg-primary ax-text-white ax-rounded-md ax-ps-1" onClick={handleAddFileClick} />
+                            <AXButton propsLabel="Add File" propsStartIcon={<Icon name="plus" size={20} />} propsSize="sm" propsClassName="ax-bg-primary ax-text-light ax-rounded-md ax-ps-1" onClick={handleAddFileClick} />
                         )}
                         {permitCreate && (
-                            <AXButton propsLabel="Add Folder" propsStartIcon={<Icon name="plus" size={20} />} propsSize="sm" propsClassName="ax-bg-primary ax-text-white ax-rounded-md ax-ps-1" onClick={handleAddFolderClick} />
+                            <AXButton propsLabel="Add Folder" propsStartIcon={<Icon name="plus" size={20} />} propsSize="sm" propsClassName="ax-bg-primary ax-text-light ax-rounded-md ax-ps-1" onClick={handleAddFolderClick} />
                         )}
                     </div>
                 </div>
 
                 {currentParentId && (
                     <nav aria-label="Folder breadcrumb" className="ax-flex ax-flex-wrap ax-items-center ax-gap-2 ax-px-3 ax-py-2 ax-bg-gray-50 ax-border ax-border-gray-200 ax-rounded-lg">
-                        <AXButton propsLabel="Back" propsStartIcon={<Icon name="arrow-left" size={14} />} propsSize="xs" propsClassName="ax-bg-white ax-border ax-border-gray-200 ax-text-gray-700 hover:ax-bg-gray-100 ax-rounded-md ax-gap-1" onClick={handleBackClick} />
+                        <AXButton propsLabel="Back" propsStartIcon={<Icon name="arrow-left" size={14} />} propsSize="xs" propsClassName="ax-border ax-border-gray-200 ax-text-gray-700 hover:ax-bg-gray-100 ax-rounded-md ax-gap-1" onClick={handleBackClick} />
 
                         <div className="ax-flex ax-flex-wrap ax-items-center ax-gap-1 ax-text-xs ax-min-w-0">
                             <button type="button" aria-label="Home" title="Home" className="ax-inline-flex ax-items-center ax-bg-transparent ax-border-0 ax-p-0 ax-text-primary hover:ax-opacity-80 ax-cursor-pointer" onClick={() => handleFolderClick(null)}>
@@ -237,7 +237,7 @@ export default function SettingsPolicyMemosGuidelines() {
                                 <AXCard
                                     key={item.id}
                                     propsSize="sm"
-                                    propsClassName="ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-lg ax-bg-white"
+                                    propsClassName="ax-shadow-sm ax-border ax-border-gray-200 ax-rounded-lg"
                                     propsBodyClassName="ax-p-3 sm:ax-py-2 sm:ax-px-3 md:ax-px-4"
                                     propsBody={
                                         <div className="ax-flex ax-flex-col sm:ax-flex-row sm:ax-items-center ax-justify-between ax-gap-3 lg:ax-gap-4">
@@ -270,7 +270,7 @@ export default function SettingsPolicyMemosGuidelines() {
                                                     <AXButton propsLabel="Edit" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="pencil" size={12} />} propsSize="xs" propsClassName="ax-bg-gray-100 ax-text-gray-700 hover:ax-bg-gray-200 ax-rounded-md ax-gap-1" onClick={() => handleEditClick(item.id)} propsDisabled={viewMode === SETTINGS_ITEM_VIEW_MODE.update && editItemId === item.id} />
                                                 )}
                                                 {permitDelete && (
-                                                    <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger hover:ax-bg-danger hover:ax-text-white ax-rounded-md ax-gap-1" onClick={() => handleDelete(item)} propsLoading={deleteMutation.isPending && deleteMutation.variables?.id === item.id} propsDisabled={deleteMutation.isPending} />
+                                                    <AXButton propsLabel="Delete" propsLabelClassName="sm:ax-hidden xl:ax-inline" propsStartIcon={<Icon name="trash" size={12} />} propsSize="xs" propsClassName="ax-bg-danger-light ax-text-danger hover:ax-bg-danger ax-rounded-md ax-gap-1" onClick={() => handleDelete(item)} propsLoading={deleteMutation.isPending && deleteMutation.variables?.id === item.id} propsDisabled={deleteMutation.isPending} />
                                                 )}
                                             </div>
                                         </div>

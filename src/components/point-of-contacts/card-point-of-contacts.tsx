@@ -59,7 +59,7 @@ export const CardPointOfContact = () => {
               key={item.id}
               className="ax-flex ax-items-center ax-gap-4 ax-py-3"
             >
-              <div className="ax-flex ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-full ax-bg-primary-light ax-flex-shrink-0">
+              <div className="ax-flex ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-full ax-bg-primary-light ax-text-primary ax-flex-shrink-0">
                 <Icon
                   name="person"
                   size={22}

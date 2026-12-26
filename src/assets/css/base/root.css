@@ -10,7 +10,7 @@ html {
   font-family: var(--ax-font-family-sans);
   font-size: 100%;
   line-height: var(--ax-line-height-normal);
-  color: var(--ax-color-text);
+  color: var(--ax-color-default);
   background-color: var(--ax-color-background);
 }
 
@@ -19,7 +19,7 @@ html {
    ======================================== */
 
 ::selection {
-  color: var(--ax-color-white);
+  color: var(--ax-color-light);
   background-color: var(--ax-color-primary);
 }
 

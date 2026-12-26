@@ -30,17 +30,13 @@
    Hover - Background Colors
    ---------------------------------------- */
 
-.hover\:ax-bg-primary:hover { background-color: var(--ax-color-primary-hover); }
-.hover\:ax-bg-primary-hover:hover { background-color: var(--ax-color-primary-hover); }
-.hover\:ax-bg-secondary:hover { background-color: var(--ax-color-secondary-hover); }
-.hover\:ax-bg-accent:hover { background-color: var(--ax-color-accent-hover); }
-.hover\:ax-bg-surface:hover { background-color: var(--ax-color-surface); }
-.hover\:ax-bg-surface-secondary:hover { background-color: var(--ax-color-surface-secondary); }
-.hover\:ax-bg-surface-tertiary:hover { background-color: var(--ax-color-surface-tertiary); }
-.hover\:ax-bg-success:hover { background-color: var(--ax-color-success-hover); }
-.hover\:ax-bg-danger:hover { background-color: var(--ax-color-danger-hover); }
-.hover\:ax-bg-warning:hover { background-color: var(--ax-color-warning-hover); }
-.hover\:ax-bg-info:hover { background-color: var(--ax-color-info-hover); }
+.hover\:ax-bg-primary:hover { background-color: color-mix(in srgb, var(--ax-color-primary) 90%, var(--ax-color-dark)); color: var(--ax-color-light); }
+.hover\:ax-bg-secondary:hover { background-color: color-mix(in srgb, var(--ax-color-secondary) 90%, var(--ax-color-dark)); color: var(--ax-color-light); }
+.hover\:ax-bg-surface:hover { background-color: var(--ax-color-surface); color: var(--ax-color-default); }
+.hover\:ax-bg-success:hover { background-color: color-mix(in srgb, var(--ax-color-success) 90%, var(--ax-color-dark)); color: var(--ax-color-light); }
+.hover\:ax-bg-danger:hover { background-color: color-mix(in srgb, var(--ax-color-danger) 90%, var(--ax-color-dark)); color: var(--ax-color-light); }
+.hover\:ax-bg-warning:hover { background-color: color-mix(in srgb, var(--ax-color-warning) 90%, var(--ax-color-dark)); color: var(--ax-color-light); }
+.hover\:ax-bg-info:hover { background-color: color-mix(in srgb, var(--ax-color-info) 90%, var(--ax-color-dark)); color: var(--ax-color-light); }
 
 .hover\:ax-bg-gray-50:hover { background-color: var(--ax-color-gray-50); }
 .hover\:ax-bg-gray-100:hover { background-color: var(--ax-color-gray-100); }
@@ -49,23 +45,22 @@
 .hover\:ax-bg-gray-700:hover { background-color: var(--ax-color-gray-700); }
 .hover\:ax-bg-gray-800:hover { background-color: var(--ax-color-gray-800); }
 .hover\:ax-bg-gray-900:hover { background-color: var(--ax-color-gray-900); }
-.hover\:ax-bg-white:hover { background-color: var(--ax-color-white); }
-.hover\:ax-bg-black:hover { background-color: var(--ax-color-black); }
+.hover\:ax-bg-light:hover { background-color: var(--ax-color-light); color: var(--ax-color-dark); }
+.hover\:ax-bg-dark:hover { background-color: var(--ax-color-dark); color: var(--ax-color-light); }
 .hover\:ax-bg-transparent:hover { background-color: transparent; }
 
 /* ----------------------------------------
    Hover - Text Colors
    ---------------------------------------- */
 
-.hover\:ax-text-primary:hover { color: var(--ax-color-primary-hover); }
-.hover\:ax-text-secondary:hover { color: var(--ax-color-secondary-hover); }
-.hover\:ax-text-accent:hover { color: var(--ax-color-accent-hover); }
-.hover\:ax-text-danger:hover { color: var(--ax-color-danger-hover); }
-.hover\:ax-text-success:hover { color: var(--ax-color-success-hover); }
-.hover\:ax-text-warning:hover { color: var(--ax-color-warning-hover); }
-.hover\:ax-text-info:hover { color: var(--ax-color-info-hover); }
-.hover\:ax-text-white:hover { color: var(--ax-color-white); }
-.hover\:ax-text-black:hover { color: var(--ax-color-black); }
+.hover\:ax-text-primary:hover { color: color-mix(in srgb, var(--ax-color-primary) 90%, var(--ax-color-dark)); }
+.hover\:ax-text-secondary:hover { color: color-mix(in srgb, var(--ax-color-secondary) 90%, var(--ax-color-dark)); }
+.hover\:ax-text-danger:hover { color: color-mix(in srgb, var(--ax-color-danger) 90%, var(--ax-color-dark)); }
+.hover\:ax-text-success:hover { color: color-mix(in srgb, var(--ax-color-success) 90%, var(--ax-color-dark)); }
+.hover\:ax-text-warning:hover { color: color-mix(in srgb, var(--ax-color-warning) 90%, var(--ax-color-dark)); }
+.hover\:ax-text-info:hover { color: color-mix(in srgb, var(--ax-color-info) 90%, var(--ax-color-dark)); }
+.hover\:ax-text-light:hover { color: var(--ax-color-light); }
+.hover\:ax-text-dark:hover { color: var(--ax-color-dark); }
 .hover\:ax-text-muted:hover { color: var(--ax-color-text-muted); }
 .hover\:ax-text-gray-900:hover { color: var(--ax-color-gray-900); }
 .hover\:ax-text-gray-700:hover { color: var(--ax-color-gray-700); }
@@ -77,8 +72,6 @@
 
 .hover\:ax-border-primary:hover { border-color: var(--ax-color-primary); }
 .hover\:ax-border-secondary:hover { border-color: var(--ax-color-border-secondary); }
-.hover\:ax-border-secondary-light:hover { border-color: var(--ax-color-border-secondary-light); }
-.hover\:ax-border-accent:hover { border-color: var(--ax-color-accent); }
 .hover\:ax-border-gray-300:hover { border-color: var(--ax-color-gray-300); }
 .hover\:ax-border-gray-400:hover { border-color: var(--ax-color-gray-400); }
 .hover\:ax-border-transparent:hover { border-color: transparent; }
@@ -111,7 +104,7 @@
 .focus-visible\:ax-outline:focus-visible {
   outline: none;
   outline-offset: 0px;
-  box-shadow: 0 0 0 2px var(--ax-color-primary-light, #38bdf8);
+  box-shadow: 0 0 0 2px var(--ax-color-primary-light);
   border-radius: 2px;
 }
 
@@ -126,7 +119,7 @@
 
 .focus-visible\:ax-ring-offset-2:focus-visible {
   --ax-ring-offset-width: 2px;
-  --ax-ring-offset-shadow: 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, #ffffff);
+  --ax-ring-offset-shadow: 0 0 0 var(--ax-ring-offset-width) var(--ax-ring-offset-color, var(--ax-color-surface));
 }
 
 /* ----------------------------------------
@@ -140,9 +133,6 @@
 .active\:ax-scale-95:active { scale: 0.95; }
 .active\:ax-scale-98:active { scale: 0.98; }
 .active\:ax-scale-100:active { scale: 1; }
-
-.active\:ax-bg-primary-active:active { background-color: var(--ax-color-primary-active); }
-.active\:ax-bg-surface-tertiary:active { background-color: var(--ax-color-surface-tertiary); }
 
 /* ----------------------------------------
    Disabled
@@ -183,7 +173,7 @@
 
 .selection\:ax-bg-primary::selection {
   background-color: var(--ax-color-primary);
-  color: var(--ax-color-on-primary, var(--ax-color-white));
+  color: var(--ax-color-light);
 }
 
 /* ----------------------------------------
@@ -196,11 +186,9 @@
 .group:hover .group-hover\:ax-block { display: block; }
 .group:hover .group-hover\:ax-hidden { display: none; }
 .group:hover .group-hover\:ax-flex { display: flex; }
-.group:hover .group-hover\:ax-text-primary { color: var(--ax-color-primary-hover); }
-.group:hover .group-hover\:ax-text-accent { color: var(--ax-color-accent-hover); }
-.group:hover .group-hover\:ax-text-white { color: var(--ax-color-white); }
-.group:hover .group-hover\:ax-bg-primary { background-color: var(--ax-color-primary-hover); }
-.group:hover .group-hover\:ax-bg-surface-secondary { background-color: var(--ax-color-surface-secondary); }
+.group:hover .group-hover\:ax-text-primary { color: var(--ax-color-primary); }
+.group:hover .group-hover\:ax-text-light { color: var(--ax-color-light); }
+.group:hover .group-hover\:ax-bg-primary { background-color: var(--ax-color-primary); }
 .group:hover .group-hover\:ax-scale-105 { scale: 1.05; }
 .group:hover .group-hover\:ax-scale-100 { scale: 1; }
 .group:hover .group-hover\:ax-translate-x-1 { translate: var(--ax-space-1) 0; }

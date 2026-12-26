@@ -5,7 +5,7 @@ import AXNoResults from '@/reusables/ax-no-results/ax-no-results';
 import AXPageHeader from '@/reusables/ax-page-header/ax-page-header';
 import AXPageLoader from '@/reusables/ax-page-loader/ax-page-loader';
 import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
-import { formatGMTDateTime } from '@/global';
+import { formatGMTDateTime, returnDashesIfNull } from '@/global';
 import { fetchPointOfContactsAll } from './services';
 import { I_PointOfContacts } from './types';
 
@@ -77,7 +77,7 @@ export const PagePointsOfContacts = () => {
                             href={`mailto:${item.user.email}`}
                             className="ax-text-sm ax-font-medium ax-text-primary ax-no-underline hover:ax-underline ax-truncate"
                           >
-                            {item.user.email}
+                            {returnDashesIfNull(item.user.email)}
                           </a>
                         </div>
                       )}

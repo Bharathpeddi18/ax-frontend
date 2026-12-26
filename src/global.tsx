@@ -28,3 +28,7 @@ export const formatStringToDate = (value: string): Date => {
 
     return date
 };
+
+export const returnDashesIfNull = (data: any) => {
+  return data ? data : '--'
+}

@@ -94,11 +94,7 @@ export const PagePolicyMemosGuidelines = () => {
         propsPageTitle="Policy Memos & Guidelines"
         propsLeftContent={
           <div className="ax-flex ax-items-center ax-gap-1">
-            <Icon
-              name="folder2-open"
-              size={20}
-              className="ax-text-primary"
-            />
+            <Icon name="folder2-open" size={20} className="ax-text-primary" />
 
             <h2
               className="ax-text-lg ax-font-semibold ax-text-primary"
@@ -152,15 +148,7 @@ export const PagePolicyMemosGuidelines = () => {
               propsBody={
                 <>
                   <div className="ax-flex ax-items-center">
-                    <Icon
-                      name={
-                        item.type === 'folder'
-                          ? 'folder-fill'
-                          : 'file-earmark-text'
-                      }
-                      size={24}
-                      className="ax-text-primary"
-                    />
+                    <Icon name={item.type === 'folder' ? 'folder-fill' : 'file-earmark-text'} size={24} className="ax-text-primary" />
                   </div>
 
                   <div className="ax-flex ax-flex-1 ax-flex-col ax-gap-1 ax-min-w-0">

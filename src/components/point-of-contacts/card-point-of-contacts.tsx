@@ -9,6 +9,7 @@ import { KEYS_CACHE_TAN_STACK } from '@/constants/keys-cache-tan-stack';
 import { fetchPointOfContactsAll } from './services';
 import { I_PointOfContacts } from './types';
 import { useMemo } from 'react';
+import { returnDashesIfNull } from '@/global';
 
 export const CardPointOfContact = () => {
   const navigate = useNavigate();
@@ -60,11 +61,7 @@ export const CardPointOfContact = () => {
               className="ax-flex ax-items-center ax-gap-4 ax-py-3"
             >
               <div className="ax-flex ax-items-center ax-justify-center ax-w-12 ax-h-12 ax-rounded-full ax-bg-primary-light ax-text-primary ax-flex-shrink-0">
-                <Icon
-                  name="person"
-                  size={22}
-                  className="ax-text-primary"
-                />
+                <Icon name="person" size={22} className="ax-text-primary" />
               </div>
 
               <div className="ax-flex ax-flex-col ax-min-w-0 ax-gap-0.5">
@@ -72,27 +69,19 @@ export const CardPointOfContact = () => {
 
 
                 <div className="ax-flex ax-items-center ax-gap-1-5">
-                  <Icon
-                    name="briefcase"
-                    size={12}
-                    className="ax-text-gray-500 ax-flex-shrink-0"
-                  />
+                  <Icon name="briefcase" size={12} className="ax-text-gray-500 ax-flex-shrink-0" />
                   <span className="ax-text-sm ax-font-medium ax-text-gray-500 ax-truncate">
                     {item.user.designation}
                   </span>
                 </div>
 
                 <div className="ax-flex ax-items-center ax-gap-1-5">
-                  <Icon
-                    name="envelope"
-                    size={12}
-                    className="ax-text-primary ax-flex-shrink-0"
-                  />
+                  <Icon name="envelope" size={12} className="ax-text-primary ax-flex-shrink-0" />
                   <a
                     href={`mailto:${item.user.email}`}
                     className="ax-text-sm ax-font-medium ax-text-primary ax-no-underline hover:ax-underline ax-truncate"
                   >
-                    {item.user.email}
+                    {returnDashesIfNull(item.user.email)}
                   </a>
                 </div>
               </div>

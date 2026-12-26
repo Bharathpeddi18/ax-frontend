@@ -1,5 +1,6 @@
 .ax-calendar {
     --fc-breezy-primary: var(--ax-color-primary);
+    --fc-breezy-background: var(--ax-color-surface)
 }
 
 .ax-calendar .fc-breezy-yg7{

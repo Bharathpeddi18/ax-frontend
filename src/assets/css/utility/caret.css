@@ -2,33 +2,98 @@
    Caret Utilities
    ======================================== */
 
-.ax-caret-transparent { caret-color: transparent; }
-.ax-caret-current { caret-color: currentColor; }
-.ax-caret-inherit { caret-color: inherit; }
+.ax-caret-transparent {
+   caret-color: transparent;
+}
+
+.ax-caret-current {
+   caret-color: currentColor;
+}
+
+.ax-caret-inherit {
+   caret-color: inherit;
+}
 
 /* ========================================
    Caret Color Tokens
    ======================================== */
 
-.ax-caret-light { caret-color: var(--ax-color-light); }
-.ax-caret-dark { caret-color: var(--ax-color-dark); }
+.ax-caret-light {
+   caret-color: var(--ax-color-light);
+}
 
-.ax-caret-primary { caret-color: var(--ax-color-primary); }
-.ax-caret-secondary { caret-color: var(--ax-color-secondary); }
-.ax-caret-default { caret-color: var(--ax-color-default); }
-.ax-caret-success { caret-color: var(--ax-color-success); }
-.ax-caret-warning { caret-color: var(--ax-color-warning); }
-.ax-caret-danger { caret-color: var(--ax-color-danger); }
-.ax-caret-info { caret-color: var(--ax-color-info); }
-.ax-caret-link { caret-color: var(--ax-color-link); }
+.ax-caret-dark {
+   caret-color: var(--ax-color-dark);
+}
 
-.ax-caret-red { caret-color: var(--ax-color-red); }
-.ax-caret-orange { caret-color: var(--ax-color-orange); }
-.ax-caret-yellow { caret-color: var(--ax-color-yellow); }
-.ax-caret-green { caret-color: var(--ax-color-green); }
-.ax-caret-teal { caret-color: var(--ax-color-teal); }
-.ax-caret-cyan { caret-color: var(--ax-color-cyan); }
-.ax-caret-indigo { caret-color: var(--ax-color-indigo); }
-.ax-caret-purple { caret-color: var(--ax-color-purple); }
-.ax-caret-pink { caret-color: var(--ax-color-pink); }
-.ax-caret-brown { caret-color: var(--ax-color-brown); }
+.ax-caret-primary {
+   caret-color: var(--ax-color-primary);
+}
+
+.ax-caret-secondary {
+   caret-color: var(--ax-color-secondary);
+}
+
+.ax-caret-default {
+   caret-color: var(--ax-color-default);
+}
+
+.ax-caret-success {
+   caret-color: var(--ax-color-success);
+}
+
+.ax-caret-warning {
+   caret-color: var(--ax-color-warning);
+}
+
+.ax-caret-danger {
+   caret-color: var(--ax-color-danger);
+}
+
+.ax-caret-info {
+   caret-color: var(--ax-color-info);
+}
+
+.ax-caret-link {
+   caret-color: var(--ax-color-link);
+}
+
+.ax-caret-red {
+   caret-color: var(--ax-color-red);
+}
+
+.ax-caret-orange {
+   caret-color: var(--ax-color-orange);
+}
+
+.ax-caret-yellow {
+   caret-color: var(--ax-color-yellow);
+}
+
+.ax-caret-green {
+   caret-color: var(--ax-color-green);
+}
+
+.ax-caret-teal {
+   caret-color: var(--ax-color-teal);
+}
+
+.ax-caret-cyan {
+   caret-color: var(--ax-color-cyan);
+}
+
+.ax-caret-indigo {
+   caret-color: var(--ax-color-indigo);
+}
+
+.ax-caret-purple {
+   caret-color: var(--ax-color-purple);
+}
+
+.ax-caret-pink {
+   caret-color: var(--ax-color-pink);
+}
+
+.ax-caret-brown {
+   caret-color: var(--ax-color-brown);
+}

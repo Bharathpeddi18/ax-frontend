@@ -2,28 +2,90 @@
    Accent Color Utilities
    ======================================== */
 
-.ax-accent-auto { accent-color: auto; }
-.ax-accent-current { accent-color: currentColor; }
+.ax-accent-auto {
+   accent-color: auto;
+}
 
-.ax-accent-light { accent-color: var(--ax-color-light); }
-.ax-accent-dark { accent-color: var(--ax-color-dark); }
+.ax-accent-current {
+   accent-color: currentColor;
+}
 
-.ax-accent-primary { accent-color: var(--ax-color-primary); }
-.ax-accent-secondary { accent-color: var(--ax-color-secondary); }
-.ax-accent-default { accent-color: var(--ax-color-default); }
-.ax-accent-success { accent-color: var(--ax-color-success); }
-.ax-accent-warning { accent-color: var(--ax-color-warning); }
-.ax-accent-danger { accent-color: var(--ax-color-danger); }
-.ax-accent-info { accent-color: var(--ax-color-info); }
-.ax-accent-link { accent-color: var(--ax-color-link); }
+.ax-accent-light {
+   accent-color: var(--ax-color-light);
+}
 
-.ax-accent-red { accent-color: var(--ax-color-red); }
-.ax-accent-orange { accent-color: var(--ax-color-orange); }
-.ax-accent-yellow { accent-color: var(--ax-color-yellow); }
-.ax-accent-green { accent-color: var(--ax-color-green); }
-.ax-accent-teal { accent-color: var(--ax-color-teal); }
-.ax-accent-cyan { accent-color: var(--ax-color-cyan); }
-.ax-accent-indigo { accent-color: var(--ax-color-indigo); }
-.ax-accent-purple { accent-color: var(--ax-color-purple); }
-.ax-accent-pink { accent-color: var(--ax-color-pink); }
-.ax-accent-brown { accent-color: var(--ax-color-brown); }
+.ax-accent-dark {
+   accent-color: var(--ax-color-dark);
+}
+
+.ax-accent-primary {
+   accent-color: var(--ax-color-primary);
+}
+
+.ax-accent-secondary {
+   accent-color: var(--ax-color-secondary);
+}
+
+.ax-accent-default {
+   accent-color: var(--ax-color-default);
+}
+
+.ax-accent-success {
+   accent-color: var(--ax-color-success);
+}
+
+.ax-accent-warning {
+   accent-color: var(--ax-color-warning);
+}
+
+.ax-accent-danger {
+   accent-color: var(--ax-color-danger);
+}
+
+.ax-accent-info {
+   accent-color: var(--ax-color-info);
+}
+
+.ax-accent-link {
+   accent-color: var(--ax-color-link);
+}
+
+.ax-accent-red {
+   accent-color: var(--ax-color-red);
+}
+
+.ax-accent-orange {
+   accent-color: var(--ax-color-orange);
+}
+
+.ax-accent-yellow {
+   accent-color: var(--ax-color-yellow);
+}
+
+.ax-accent-green {
+   accent-color: var(--ax-color-green);
+}
+
+.ax-accent-teal {
+   accent-color: var(--ax-color-teal);
+}
+
+.ax-accent-cyan {
+   accent-color: var(--ax-color-cyan);
+}
+
+.ax-accent-indigo {
+   accent-color: var(--ax-color-indigo);
+}
+
+.ax-accent-purple {
+   accent-color: var(--ax-color-purple);
+}
+
+.ax-accent-pink {
+   accent-color: var(--ax-color-pink);
+}
+
+.ax-accent-brown {
+   accent-color: var(--ax-color-brown);
+}

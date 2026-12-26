@@ -95,10 +95,7 @@ export const AXInputPassword = ({
       tabIndex={-1}
       aria-label={showPassword ? 'Hide password' : 'Show password'}
     >
-      <Icon
-        name={showPassword ? 'eye-slash' : 'eye'}
-        className="ax-input-password-icon"
-      />
+      <Icon name={showPassword ? 'eye-slash' : 'eye'} className="ax-input-password-icon" />
     </button>
   );
 

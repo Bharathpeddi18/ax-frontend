@@ -6,8 +6,8 @@ export const Header = () => {
   return (
     <header className="ax-header">
       <div className="ax-header-right">
-          <HeaderNotifications />
-          <HeaderProfile />
+        <HeaderNotifications />
+        <HeaderProfile />
       </div>
     </header>
   );

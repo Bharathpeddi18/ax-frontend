@@ -71,15 +71,7 @@ export const CardPolicyMemosGuidelines = () => {
               key={item.id}
               className="ax-flex ax-items-center ax-gap-2 ax-py-3"
             >
-              <Icon
-                name={
-                  item.type === 'folder'
-                    ? 'folder-fill'
-                    : 'file-earmark-text'
-                }
-                size={20}
-                className="ax-text-primary"
-              />
+              <Icon name={item.type === 'folder' ? 'folder-fill' : 'file-earmark-text'} size={20} className="ax-text-primary" />
               <Link to={KEYS_ROUTER.POLICY_MEMOS_AND_GUIDELINES} className="ax-line-clamp-1 ax-text-sm ax-font-semibold ax-text-primary">{item.title}</Link>
             </div>
           ))
